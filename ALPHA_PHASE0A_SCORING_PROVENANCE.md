@@ -100,3 +100,60 @@ whichever genuine-PESTLE-fetching process was contributing the other ~96.8% of h
   without corroboration — the pinned-fixture README and the live V2 droplet checkout were both used as
   independent confirmation that the `alpha=1.0` call is not merely today's code but has been the deployed
   configuration since at least 2026-09-30 (v1) / 2026-10-20 (v2).
+
+## WP1B — September 23 operational investigation (time-boxed)
+
+Resolved directly from `git log`/`git show`, no droplet access needed; well within the ~30-minute box.
+
+**Found: commit `b689ed81f099b187acff398965e7b1096cb52c07`, "Deploy validated cost-aware config: H4,
+majors, spread-floored stop," 2026-09-23T21:23:43+01:00 (≈2026-09-23T20:23:43Z) — a few hours after the
+last genuine-PESTLE record (2026-09-23T17:58:26Z), same day.** This commit:
+
+- Adds `live_scanner.py` (a new, periodic REST-poll scanner — H4 bars, OANDA closed candles only) and its
+  systemd units `setup/live-scanner.service` / `setup/live-scanner.timer` (fires every 30 minutes).
+- Reverts `src/dashboard_data.py`'s `DEFAULT_PAIRS` from a 28-pair cross matrix back to the original 7
+  majors.
+- Repoints `setup/performance-scorer.service`'s `After=` dependency from `signal-scanner.service` to
+  `live-scanner.service`.
+- Its own commit message states the new config is **"tech-only (no PESTLE — untested at this scope)"**,
+  deployed because a cost-aware backtest (n=75) found it was "the first configuration in this project to
+  survive real transaction costs" (cost-adjusted win_rate=0.56, avg_r=+0.026) — explicitly **replacing**
+  `streaming_scanner.py`'s prior "tick-driven M30/28-pair setup," which fetched a genuine
+  `pestle["pestle_score"]` and blended it via `combine_signal()`'s default 0.6/0.4.
+
+**Answers:**
+
+1. **Which process generated the last genuine PESTLE-weighted signal?** `streaming_scanner.py`'s
+   tick-driven, 28-pair, PricingStream-based scanner (real PESTLE, default alpha=0.6).
+2. **Why did it stop?** It was **deliberately replaced**, same day, by `live_scanner.py` — a different,
+   validated, tech-only configuration — per the commit above. Not an outage, not a crash, not a Signal
+   Engine failure.
+3. **Was the cessation intentional?** **Yes**, unambiguously — a tested, documented, deliberate deployment
+   decision (backtested n=75 before being shipped), not an accident.
+4. **Does the process remain operational?** `streaming_scanner.py` itself does not (no commits to it since
+   2026-08-27; it was superseded, not merely paused — confirmed by the retired `streaming-scanner` systemd
+   unit no longer existing). Its *replacement*, `live_scanner.py`, does remain operational: `live-scanner.timer`
+   is `active`/`waiting` on the droplet right now, firing every 30 minutes exactly as configured in this
+   commit; `live-scanner.service` itself shows `inactive`/`dead` between runs, which is expected,
+   unremarkable behavior for a timer-triggered oneshot unit, not evidence of failure.
+5. **Was the original combined strategy intentionally superseded by the technical-only observers?**
+   Two separate things point the same direction for different reasons, and should not be conflated: (a)
+   `live_scanner.py` superseded `streaming_scanner.py` on 2026-09-23 specifically because PESTLE was
+   untested/unvalidated at the 28-pair scope and dropping it was part of a cost-viability fix — this is a
+   dashboard/live-signal-path decision; (b) the V1/V2 `observe.py` research observers (WP1) have been
+   tech-only (`alpha=1.0`) since their own inception (Sept 30 / Oct 20), independent of this commit
+   entirely. Both converge on "technical-only," but via unrelated mechanisms.
+6. **Does historical dashboard performance combine materially different strategies?** **Yes.** Records
+   before 2026-09-23 came from a different bar timeframe (M30 tick-driven vs. H4 periodic), a different
+   pair universe (28-pair cross matrix vs. 7 majors), and a different scoring blend (real 0.6/0.4 PESTLE
+   blend vs. tech-only) than records after. Any performance metric computed across that boundary is
+   averaging two genuinely different strategies, not a like-for-like series — this matters directly for
+   WP4's hypothesis framing (see Resource management note there).
+7. **Is Codex's "inactive scanner" finding relevant?** **Yes, and now fully explained.** `streaming-scanner`
+   isn't just inactive — it was retired by this commit in favor of `live_scanner.py`/`live-scanner.timer`.
+   Codex's observation that "the inactive scanner meant current collection could not be confirmed from
+   runtime observations" is the correct symptom of exactly this intentional replacement, not a separate
+   unexplained outage.
+
+No scanner was restarted, reactivated, repaired, or reconfigured in the course of this investigation — it
+was resolved entirely from git history.
