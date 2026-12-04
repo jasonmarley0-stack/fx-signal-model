@@ -39,10 +39,16 @@ PARQUET_ROOT = DATA_ROOT / "parquet"
 MANIFEST_PATH = DATA_ROOT / "manifest.json"
 CONFLICTS_PATH = DATA_ROOT / "conflicts.json"
 
-CHUNK_DAYS = {"H4": 30, "H1": 15, "M15": 5, "M5": 2, "M1": 1}
+CHUNK_DAYS = {"H4": 30, "H1": 15, "M30": 10, "M15": 5, "M5": 2, "M1": 1}
+# M30 added for WP10/WP13: Control A's legacy outcome scorer
+# (performance_scorer.py's score_trade_outcome()) specifically requires
+# M30, which was not otherwise in scope for the 5-year H4/H1 pull or the
+# M15/M5/M1 pilot. Acquired narrowly -- per-signal 30h outcome windows,
+# never a blanket 5-year M30 pull -- per "additional finer-granularity
+# data only where required for the canonical historical controls."
 RATE_LIMIT_SLEEP_SECONDS = 0.5
-EXPECTED_STEP = {"H4": timedelta(hours=4), "H1": timedelta(hours=1), "M15": timedelta(minutes=15),
-                 "M5": timedelta(minutes=5), "M1": timedelta(minutes=1)}
+EXPECTED_STEP = {"H4": timedelta(hours=4), "H1": timedelta(hours=1), "M30": timedelta(minutes=30),
+                 "M15": timedelta(minutes=15), "M5": timedelta(minutes=5), "M1": timedelta(minutes=1)}
 REQUIRED_COLUMNS = {"open", "high", "low", "close"}
 
 
@@ -330,7 +336,12 @@ def query_range(pair: str, granularity: str, start: datetime, end: datetime) -> 
             frames.append(pd.read_parquet(path))
     if not frames:
         return pd.DataFrame()
+    # Defensive dedup on read, not just on write: if a duplicate timestamp
+    # ever ends up on disk (e.g. a future bug, a manually-edited file,
+    # cross-month overlap), a caller must never silently receive two rows
+    # for the same instant -- caught during this phase's own smoke test.
     df = pd.concat(frames).sort_index()
+    df = df[~df.index.duplicated(keep="last")]
     return df[(df.index >= start) & (df.index < end)]
 
 

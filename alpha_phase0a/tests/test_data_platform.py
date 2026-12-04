@@ -239,3 +239,18 @@ def test_session_aware_gap_classification_distinguishes_weekend_from_unexplained
 
     report = dp.validate_dataset("EURUSD", "H4")
     assert any(g["classification"] == "weekend_closure" for g in report["gap_detail"])
+
+
+def test_query_range_dedups_even_if_duplicate_timestamps_exist_on_disk():
+    """Defensive dedup on READ, not just on write -- caught during Phase 2
+    WP12 smoke testing when a cross-month overlap produced duplicate rows."""
+    idx = pd.date_range(datetime(2026, 1, 30, 22, 0, tzinfo=timezone.utc), periods=4, freq="4h")
+    df = pd.DataFrame({"open": 1.0, "high": 1.001, "low": 0.999, "close": 1.0005}, index=idx)
+    path1 = dp._parquet_path("EURUSD", "H4", "2026-01")
+    path2 = dp._parquet_path("EURUSD", "H4", "2026-02")
+    dp._atomic_write_parquet(df, path1)
+    dp._atomic_write_parquet(df, path2)  # deliberately wrong -- same rows written to both months
+    result = dp.query_range("EURUSD", "H4", datetime(2026, 1, 1, tzinfo=timezone.utc),
+                            datetime(2026, 3, 1, tzinfo=timezone.utc))
+    assert not result.index.duplicated().any()
+    assert len(result) == 4  # not 8
