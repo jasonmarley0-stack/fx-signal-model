@@ -9,3 +9,4 @@ cache/
 cache_asof/
 output_wp5a/*.json
 cache_wp5a/
+data_platform/parquet/

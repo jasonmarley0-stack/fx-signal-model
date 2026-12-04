@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "pair": "EURUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-01T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-11T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 43,
+      "content_sha256": "e579df811530550a06ffc8888058d1b7a785654e7da1a54e283efd0f73820f86",
+      "fetched_at_utc": "2026-12-04T19:42:04.941588+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H1",
+      "chunk_start_utc": "2026-10-01T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-16T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 264,
+      "content_sha256": "d967796335e23ee46a7e5c56e5c2e564f7e562c048e1075b72bcc3a9e3944f9b",
+      "fetched_at_utc": "2026-12-04T19:42:28.426894+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H1",
+      "chunk_start_utc": "2026-10-16T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-31T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 261,
+      "content_sha256": "b3cc456be2bf62c0f936187093af63d3a44c3b675369ce007a4e35d6638ba4aa",
+      "fetched_at_utc": "2026-12-04T19:42:29.305902+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H1",
+      "chunk_start_utc": "2026-10-31T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-15T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 240,
+      "content_sha256": "3ffa4b582e0c673e9a116f4db912964b385dd12d9e8b41607ba7ff51a0c79e93",
+      "fetched_at_utc": "2026-12-04T19:42:32.837478+00:00",
+      "error": null
+    }
+  ]
+}

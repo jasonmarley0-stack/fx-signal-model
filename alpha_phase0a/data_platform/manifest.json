@@ -1,0 +1,280 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "pair": "EURUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-01T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-11T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 43,
+      "content_sha256": "e579df811530550a06ffc8888058d1b7a785654e7da1a54e283efd0f73820f86",
+      "fetched_at_utc": "2026-12-04T19:42:04.941588+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H1",
+      "chunk_start_utc": "2026-10-01T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-16T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 264,
+      "content_sha256": "d967796335e23ee46a7e5c56e5c2e564f7e562c048e1075b72bcc3a9e3944f9b",
+      "fetched_at_utc": "2026-12-04T19:42:28.426894+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H1",
+      "chunk_start_utc": "2026-10-16T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-31T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 261,
+      "content_sha256": "b3cc456be2bf62c0f936187093af63d3a44c3b675369ce007a4e35d6638ba4aa",
+      "fetched_at_utc": "2026-12-04T19:42:29.305902+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H1",
+      "chunk_start_utc": "2026-10-31T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-15T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 240,
+      "content_sha256": "3ffa4b582e0c673e9a116f4db912964b385dd12d9e8b41607ba7ff51a0c79e93",
+      "fetched_at_utc": "2026-12-04T19:42:32.837478+00:00",
+      "error": null
+    },
+    {
+      "pair": "EURUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-09-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-05T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 121,
+      "content_sha256": "49a81a9809a1d992b9677029d9d7cc080824f84b88213b3c2b26a055b83c93bf",
+      "fetched_at_utc": "2026-12-04T19:42:59.952665+00:00",
+      "error": null
+    },
+    {
+      "pair": "EURUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-10-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "e9de2314044bf3db10215292e9d493c52e5e1892be8d9ecc96cbc9dd54707ad9",
+      "fetched_at_utc": "2026-12-04T19:43:00.766603+00:00",
+      "error": null
+    },
+    {
+      "pair": "EURUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-04T00:00:00+00:00",
+      "chunk_end_utc": "2026-12-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "74c06a94b8fd02b3fea5cd2105189696ba6cd732985cf3a32e61f518cae91d28",
+      "fetched_at_utc": "2026-12-04T19:43:01.815278+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-09-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-05T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 121,
+      "content_sha256": "f38bcc59b2d5b298774d157e07351690f6471364af193ad223727d3c18370b45",
+      "fetched_at_utc": "2026-12-04T19:43:05.857232+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-10-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "7510ad3c8d6bd1fc3f6d06a299abdba31ffe3f06fc465616650c6865a229d7aa",
+      "fetched_at_utc": "2026-12-04T19:43:06.622240+00:00",
+      "error": null
+    },
+    {
+      "pair": "GBPUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-04T00:00:00+00:00",
+      "chunk_end_utc": "2026-12-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "5b43843eb77a987f95a82582aaf2ed82cbebe6ec34a4ca197899fda1d39e688c",
+      "fetched_at_utc": "2026-12-04T19:43:07.308059+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDJPY",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-09-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-05T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 121,
+      "content_sha256": "c1ed73d6c3f2e720567627b86e8f6677a036cab1fe7cadce7f97cdc381e949ea",
+      "fetched_at_utc": "2026-12-04T19:43:09.036513+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDJPY",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-10-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "216b28c3afdaba25af7be5cf637f690b41e43b731b9c53b26790d1a0c22ec978",
+      "fetched_at_utc": "2026-12-04T19:43:10.306465+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDJPY",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-04T00:00:00+00:00",
+      "chunk_end_utc": "2026-12-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "c7f3184b1e05abb0a8d85afd187570b942230c0000036841cc2f9a6f6cb22ecb",
+      "fetched_at_utc": "2026-12-04T19:43:11.073074+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDCHF",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-09-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-05T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 121,
+      "content_sha256": "75d030394febd8079c5890778b4edb349f85d274c1e1aefd24767e0a36f9c511",
+      "fetched_at_utc": "2026-12-04T19:43:13.012633+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDCHF",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-10-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "43c862fa1fcac000a88205de4372fa05de08581faadcb241732279fdfb21f3a8",
+      "fetched_at_utc": "2026-12-04T19:43:13.764625+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDCHF",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-04T00:00:00+00:00",
+      "chunk_end_utc": "2026-12-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "5856b4f398e625625f63905d09c0204de4e355a21760e861f6c079631f6eb9f0",
+      "fetched_at_utc": "2026-12-04T19:43:14.538201+00:00",
+      "error": null
+    },
+    {
+      "pair": "AUDUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-09-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-05T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 121,
+      "content_sha256": "157c5fde763ec9b064aff7e7c425ff0070a90597ed3a0ce91aa746b9b007a42b",
+      "fetched_at_utc": "2026-12-04T19:43:16.423510+00:00",
+      "error": null
+    },
+    {
+      "pair": "AUDUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-10-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "a0cf3dee8a360b32b0b132e8e467e1cdf9c355bfbbcb47787d042819f88074e0",
+      "fetched_at_utc": "2026-12-04T19:43:17.242149+00:00",
+      "error": null
+    },
+    {
+      "pair": "AUDUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-04T00:00:00+00:00",
+      "chunk_end_utc": "2026-12-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "a253488f60db15a728cdf264759653e7bb9ff37c1baae9e43f699e098cd6e8fa",
+      "fetched_at_utc": "2026-12-04T19:43:17.949641+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDCAD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-09-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-05T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 121,
+      "content_sha256": "8ced2358e942cfa59fa71363d34c7f02bc0c35dad0a44e8b00499f1bd017b01e",
+      "fetched_at_utc": "2026-12-04T19:43:20.300263+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDCAD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-10-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "8166ca51318fa1d7c526d89cc811b6e4781468ef8696269ec52eefff40cfac00",
+      "fetched_at_utc": "2026-12-04T19:43:21.036742+00:00",
+      "error": null
+    },
+    {
+      "pair": "USDCAD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-04T00:00:00+00:00",
+      "chunk_end_utc": "2026-12-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "dbf66535a9b1312582a2a0a334f82d7548afb6518de805dd7b95576005797f2f",
+      "fetched_at_utc": "2026-12-04T19:43:21.798923+00:00",
+      "error": null
+    },
+    {
+      "pair": "NZDUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-09-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-10-05T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 121,
+      "content_sha256": "d541b9efac852bcd6a7c5840c5d551069ac011a57936e9afe5504ddcc68ea1d1",
+      "fetched_at_utc": "2026-12-04T19:43:23.568191+00:00",
+      "error": null
+    },
+    {
+      "pair": "NZDUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-10-05T00:00:00+00:00",
+      "chunk_end_utc": "2026-11-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "f3261ccb8e0588a9c5b3e99587efb7b583df0f07a89faa66bbe37641bde5d412",
+      "fetched_at_utc": "2026-12-04T19:43:24.363000+00:00",
+      "error": null
+    },
+    {
+      "pair": "NZDUSD",
+      "granularity": "H4",
+      "chunk_start_utc": "2026-11-04T00:00:00+00:00",
+      "chunk_end_utc": "2026-12-04T00:00:00+00:00",
+      "status": "ok",
+      "row_count": 133,
+      "content_sha256": "eff951b83f5a832d1a5dc952502b294f0cebee7d9bee464e20c41a4680ea104f",
+      "fetched_at_utc": "2026-12-04T19:43:25.116825+00:00",
+      "error": null
+    }
+  ]
+}
