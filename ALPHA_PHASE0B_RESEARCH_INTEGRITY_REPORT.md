@@ -84,3 +84,73 @@ A portability bug was also found and fixed while writing these tests: OANDA's ra
 with an explicit truncate-to-microseconds parse (`asof_candles._parse_oanda_time`) rather than relying on
 that version difference — confirmed to produce identical results on the droplet (reran unaffected; Python
 3.12's own behavior was already correct, this just stops depending on it implicitly).
+
+## WP2 — Historical measurement integrity: a reusable module, not a one-off fix
+
+**`alpha_phase0a/measurement.py` is new, shared infrastructure** — every function is written to be
+imported by future research phases (explicitly required: "ensure the corrected measurement methodology
+is reusable... rather than being specific to the recent 14 signals"), not re-derived per study. Each of
+the ten issues management identified maps to a specific function, cited by number in that function's own
+docstring so the correction stays traceable:
+
+1. **Pending / incomplete-evidence / market-closure / neither-barrier-observed, as distinct states**
+   (`classify_window`) — a single source of truth, never inferred ad hoc at a call site.
+2. **Sufficiency from gap analysis, never candle count** (`find_evidence_gaps`) — classifies every gap
+   between consecutive observations as ordinary S5 cadence, a real data gap, or a likely closure, by
+   width, not by how many bars exist overall.
+3. **Boundary-safe entry/deadline handling** (`boundary_safe_bars`) — a bar is only "in-horizon" if its
+   own open is at or after entry and its close is at or before the deadline; boundary-straddling bars are
+   split out, never merged in or silently dropped. **This directly explains WP3's root cause** (below):
+   the straddling bar WP3 found is exactly the case this function exists to exclude.
+4. **Same-candle ambiguity preserved** (`chronological_first_barrier`) — unchanged precedence (stop wins
+   a same-bar ambiguity, matching `performance_scorer.py`'s own convention) but now computed only from
+   boundary-safe bars.
+5. **Full-horizon vs. while-open excursions, kept separate** (`excursions`, called twice per signal) —
+   Phase 0A's single MFE/MAE figure conflated genuine open-trade risk with price action that happened
+   after the trade would already have closed.
+6. **Bid/ask convention, unchanged and now centralized** (`_exit_side_for_direction`) — long exits use
+   bid, short exits use ask, exactly as specified, in one place rather than re-asserted per function.
+7. **Indicative vs. executable entry price, now separated** (`executable_entry_estimate`) — the stored
+   `entry` field is an indicative mid price from the H4 decision bar, never a fill price. A real entry
+   side bug was caught while testing this: long entries buy at the **ask**, not the bid (the opposite of
+   the exit convention) — an early version of this function reused the exit-side helper for entries and
+   a dedicated test (`test_executable_entry_is_separate_from_indicative_and_uses_correct_side`) caught it
+   before it reached any output.
+8. **Fixed-horizon prices, backward-only** (`fixed_horizon_price`) — Phase 0A picked the *nearest* bar to
+   each horizon instant, which could pull in a bar slightly *after* it (future information for an
+   "as of this horizon" feature). Now the latest bar at or before the instant, never after.
+9. **Explicit freshness tolerance** (same function, `FRESHNESS_TOLERANCE_SECONDS=120`) — every horizon
+   price reports its own staleness in seconds and a `stale` flag; a 120s-old value is reported as stale
+   rather than silently used as if current.
+10. **Chronological first-barrier ordering for corroboration** (`chronological_first_barrier`) — Phase
+    0A's corroboration check asked "was the claimed level ever reached anywhere in the window," which can
+    agree with a wrong outcome if the other barrier was actually hit first. The corrected check scans
+    forward in time and returns the first barrier genuinely touched, in order — this is also exactly what
+    surfaces the WP3 finding below, rather than independently.
+
+**18 new tests** (`alpha_phase0a/tests/test_measurement.py`) cover all ten points individually, including
+one that directly demonstrates the bug this function set would have missed (many candles with one hidden
+gap is not "sufficient evidence" just because the count is large). Full suite: `pytest
+alpha_phase0a/tests/ -q` → **33 passed**.
+
+### Re-scored result: `ALPHA_CORRECTED_RECENT_TRADE_FORENSICS.csv`
+
+Running the corrected module against all 14 signals (reusing WP1's as-of-time pre-entry bars) changes the
+picture substantially from Phase 0A's forensics:
+
+| window_state | count |
+|---|---|
+| resolved | 5 |
+| incomplete_evidence | 8 |
+| pending | 1 |
+
+**Only 5 of 14 signals are genuinely resolved under the corrected methodology — the other 9 "unresolved"
+signals from Phase 0A are reclassified, 8 as `incomplete_evidence` (a real, unexplained S5 data gap
+somewhere in the window — Phase 0A's raw bar counts, in the thousands, masked this) and 1 as `pending`
+(its horizon hadn't elapsed at extraction time, already known from Phase 0A). Phase 0A's forensics
+narrative treated all 8 of these as confidently "reached neither barrier" — that confidence was not
+earned: a large bar count does not imply gap-free coverage, which is precisely point 2 above.** None of
+the 5 `resolved` signals' outcomes changed from Phase 0A's own first-barrier determination.
+
+Full reconciliation against Phase 0A, and which specific hypotheses this invalidates, is in the
+Reconciliation section at the end of this report (added after WP4).

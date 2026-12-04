@@ -1,0 +1,55 @@
+{
+  "signal": {
+    "logged_at": "2026-11-30T10:00:27.526825+00:00",
+    "pair": "USDJPY",
+    "direction": "long",
+    "confidence": "medium",
+    "combined_score": 0.5,
+    "tech_score": 0.5,
+    "pestle_score": 0.0,
+    "entry": 159.758,
+    "stop_loss_range": [
+      158.90300000000002,
+      159.18800000000002
+    ],
+    "take_profit_range": [
+      160.252,
+      160.328
+    ],
+    "reason": "tech=+0.50, pestle=+0.00, combined=+0.50",
+    "window": null,
+    "stop": 159.18800000000002,
+    "target": 160.328,
+    "outcome": "target",
+    "exit_price": 160.328,
+    "r_multiple": 1.0,
+    "directional_horizon_hours": 24,
+    "directional_outcome": "correct",
+    "directional_price": 159.771
+  },
+  "fresh_score_trade_outcome": {
+    "stop": 159.18800000000002,
+    "target": 160.328,
+    "outcome": "target",
+    "exit_price": 160.328,
+    "r_multiple": 1.0
+  },
+  "m30_bar_count": 61,
+  "m30_max_high": 160.383,
+  "m30_bars_touching_target": 1,
+  "s5_bar_count": 414,
+  "s5_max_high": 160.383,
+  "s5_bars_touching_target": 131,
+  "s5_touch_timestamps": [
+    "2026-12-01 16:06:40+00:00",
+    "2026-12-01 16:06:45+00:00",
+    "2026-12-01 16:06:50+00:00",
+    "2026-12-01 16:06:55+00:00",
+    "2026-12-01 16:07:00+00:00",
+    "2026-12-01 16:07:05+00:00",
+    "2026-12-01 16:07:10+00:00",
+    "2026-12-01 16:07:25+00:00",
+    "2026-12-01 16:07:30+00:00",
+    "2026-12-01 16:07:40+00:00"
+  ]
+}
