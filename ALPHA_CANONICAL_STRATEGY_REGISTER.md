@@ -77,10 +77,12 @@ below alongside every other dimension requested.
 - **Signal eligibility — pairs**: `DEFAULT_PAIRS` = the 7 original majors (reverted from the 28-pair
   cross matrix in the same commit that introduced A3).
 - **Scanner cadence**: `live-scanner.timer`, `OnUnitActiveSec=30min` (every 30 minutes; `OnBootSec=2min`).
-- **Duplicate suppression**: not independently line-traced in this pass (budget); `live_scanner.py` was
-  introduced in the same commit that documents reusing the established dedup pattern, but this was not
-  re-confirmed character-for-character against the source the way A1/A2/A4 were. Flagged as inferred,
-  not verified, pending a follow-up read if this distinction becomes load-bearing for later research.
+- **Duplicate suppression — completed (Phase 1/WP8)**: directly confirmed by reading `main()`
+  (`live_scanner.py:142-185`). A persistent per-pair direction store (`load_state()`/`save_state()`,
+  `STATE_PATH`, atomic write-then-replace) holds the last-fired direction for each pair; a decision is
+  only logged/alerted (`log_signal`/`push_alert`) when `sig.direction != prev` for that pair. This is
+  structurally identical to A4's `fire_if_new_transition()` (direction-change only, confidence-tier
+  wobble never fires a duplicate), just inlined rather than factored into a named function.
 - **Entry/ATR/spread-floor/stop-target/horizon/outcome methodology**: identical mechanisms to A1/A2
   (same shared `combine_signal()`, `atr()`, `score_trade_outcome()`), so the WP3 boundary defect and the
   WP4 spread-floor-dominance finding both apply to A3 as well.

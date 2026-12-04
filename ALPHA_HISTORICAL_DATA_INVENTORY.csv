@@ -1,0 +1,22 @@
+pair,granularity,source,years_checked,bars_returned_in_2day_probe,availability_conclusion,notes
+EURUSD,H4,OANDA practice (fetch_oanda_candles),5,12,available,confirmed via direct bounded probe 5y back
+EURUSD,H4,OANDA practice (fetch_oanda_candles),3,13,available,confirmed via direct bounded probe 3y back
+EURUSD,H4,OANDA practice (fetch_oanda_candles),1,7,available,confirmed via direct bounded probe 1y back
+EURUSD,H1,OANDA practice (fetch_oanda_candles),5,4,available,6h probe window; non-empty at 5y
+EURUSD,H1,OANDA practice (fetch_oanda_candles),3,7,available,6h probe window
+EURUSD,M15,OANDA practice (fetch_oanda_candles),5,15,available,6h probe window
+EURUSD,M15,OANDA practice (fetch_oanda_candles),3,25,available,6h probe window
+EURUSD,M5,OANDA practice (fetch_oanda_candles),5,44,available,6h probe window
+EURUSD,M5,OANDA practice (fetch_oanda_candles),3,73,available,6h probe window
+EURUSD,M1,OANDA practice (fetch_oanda_candles),5,194,available,6h probe window
+EURUSD,M1,OANDA practice (fetch_oanda_candles),3,345,available,6h probe window
+EURUSD,S5,OandaPracticeSource,0,n/a,available_but_not_depth_probed,confirmed usable for bounded recent windows only (WP2/WP5A); multi-year S5 depth deliberately not probed per the explicit instruction against indiscriminate S5 acquisition
+GBPUSD,H4-M1,OANDA practice (fetch_oanda_candles),n/a,n/a,assumed_available,same platform/instrument class as EURUSD; not independently re-probed per pair (reasonable generalization across majors, not verified per-pair)
+USDJPY,H4-M1,OANDA practice (fetch_oanda_candles),n/a,n/a,assumed_available,same basis as GBPUSD
+USDCHF,H4-M1,OANDA practice (fetch_oanda_candles),n/a,n/a,assumed_available,same basis as GBPUSD
+AUDUSD,H4-M1,OANDA practice (fetch_oanda_candles),n/a,n/a,assumed_available,same basis as GBPUSD
+USDCAD,H4-M1,OANDA practice (fetch_oanda_candles),n/a,n/a,assumed_available,same basis as GBPUSD
+NZDUSD,H4-M1,OANDA practice (fetch_oanda_candles),n/a,n/a,assumed_available,same basis as GBPUSD
+ALL_7_MAJORS,bid/ask (historical),OandaPracticeSource (S5),0,n/a,available_bounded,confirmed directly in WP5A -- 5-day S5 bid/ask sample pulled cleanly for all 7 pairs with zero request errors
+ALL_7_MAJORS,market session/closure,none (heuristic only),n/a,n/a,partially_available,no calendar/holiday feed integrated; only the standard Fri 21:00-Sun 21:00 UTC weekly closure heuristic exists (measurement.py); early closes and holidays are NOT covered
+ALL_7_MAJORS,point-in-time PESTLE/fundamental evidence,Signal Engine (local),n/a,n/a,not_available_historically,see ALPHA_HISTORICAL_DATA_INVENTORY's own narrative note below -- evidence is collected forward from whenever ingestion began, not retrievable for arbitrary past dates
