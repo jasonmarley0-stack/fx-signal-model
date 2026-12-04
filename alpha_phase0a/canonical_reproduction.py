@@ -66,7 +66,18 @@ def reproduce_pair(pair: str, start, end) -> list[dict]:
         sig = combine_signal(pair=pair, entry=entry_price_substitute, atr_value=atr_value,
                              tech_score=tech_score, pestle_score=PESTLE_SCORE, alpha=ALPHA)
 
-        fired = last_fired_direction is not None and sig.direction != last_fired_direction
+        # performance_scorer.py's own docstring: "every fired (non-no_trade)
+        # signal in signals_log/" gets scored -- a transition INTO no_trade
+        # is a real direction change that live_scanner.py would log, but it
+        # is never a tradeable signal (combine_signal() gives it
+        # stop=target=entry, zero risk/reward) and production's own
+        # pipeline excludes it before scoring. Excluding it here too was
+        # missed in the first pass and caught by an implausible ~15% win
+        # rate across the whole historical sample -- a no_trade "signal"
+        # trivially registers as an immediate stop-hit once risk=0,
+        # which was silently inflating the apparent loss rate.
+        fired = (last_fired_direction is not None and sig.direction != last_fired_direction
+                and sig.direction != "no_trade")
         last_fired_direction = sig.direction
 
         results.append({
