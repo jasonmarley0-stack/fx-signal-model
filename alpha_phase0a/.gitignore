@@ -1,0 +1,8 @@
+# Raw extraction output (183MB across 14 files) and the OANDA response
+# cache are read-only, locally-reproducible artifacts -- not duplicated
+# into git history, same pattern as independent_reconstruction/data and
+# independent_reconstruction/input. SHA-256 of each output file is
+# recorded in ALPHA_EVIDENCE_MANIFEST.md; re-run extract_signal_evidence.py
+# against the same cache (or re-fetch live) to reproduce.
+output/
+cache/
