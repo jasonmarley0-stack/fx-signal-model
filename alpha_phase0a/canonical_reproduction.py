@@ -28,6 +28,7 @@ from __future__ import annotations
 import csv
 import json
 import sys
+from datetime import timedelta
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -69,7 +70,18 @@ def reproduce_pair(pair: str, start, end) -> list[dict]:
         last_fired_direction = sig.direction
 
         results.append({
-            "pair": pair, "bar_close_utc": str(bar_time), "tech_score": tech_score, "atr": atr_value,
+            # bar_time (scored.index[i]) is OANDA's own H4 bar OPEN time,
+            # not its close -- confirmed directly and fixed here after it
+            # caused a real, caught bug downstream (run_controls.py had
+            # treated an earlier "bar_close_utc" field holding this same
+            # open time as the actual decision instant, producing a
+            # spurious 0.0% directional "accuracy" at the 4h horizon,
+            # since that effectively asked for the price at the SAME
+            # instant as entry_price_substitute itself). Both the true
+            # open and the true close are stored now, explicitly labeled,
+            # so this cannot silently recur.
+            "pair": pair, "bar_open_utc": str(bar_time), "bar_close_utc": str(bar_time + timedelta(hours=4)),
+            "tech_score": tech_score, "atr": atr_value,
             "entry_price_substitute": entry_price_substitute, "direction": sig.direction,
             "confidence": sig.confidence, "combined_score": sig.combined_score,
             "stop_loss_range": list(sig.stop_loss_range), "take_profit_range": list(sig.take_profit_range),
