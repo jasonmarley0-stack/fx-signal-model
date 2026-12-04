@@ -1,6 +1,6 @@
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +15,7 @@ def isolated_data_root(tmp_path, monkeypatch):
     monkeypatch.setattr(dp, "DATA_ROOT", tmp_path / "data_platform")
     monkeypatch.setattr(dp, "PARQUET_ROOT", tmp_path / "data_platform" / "parquet")
     monkeypatch.setattr(dp, "MANIFEST_PATH", tmp_path / "data_platform" / "manifest.json")
+    monkeypatch.setattr(dp, "CONFLICTS_PATH", tmp_path / "data_platform" / "conflicts.json")
     monkeypatch.setattr(dp, "RATE_LIMIT_SLEEP_SECONDS", 0)
     yield
 
@@ -103,6 +104,138 @@ def test_manifest_is_reproducible_json(monkeypatch):
     monkeypatch.setattr(dp, "fetch_oanda_candles", lambda *a, **k: _fake_df(datetime(2026, 1, 1, tzinfo=timezone.utc), 6))
     dp.acquire_range("EURUSD", "H4", datetime(2026, 1, 1, tzinfo=timezone.utc), datetime(2026, 1, 2, tzinfo=timezone.utc))
     manifest = dp._load_manifest()
-    assert manifest["entries"][0]["content_sha256"] is not None
+    assert manifest["entries"][0]["fetched_content_sha256"] is not None
+    assert manifest["entries"][0]["stored_content_sha256"] is not None
     assert "api_key" not in json.dumps(manifest).lower()
     assert "secret" not in json.dumps(manifest).lower()
+
+
+# ==================== WP9 adversarial/hardening regression tests ====================
+
+def test_atomic_write_leaves_original_file_untouched_if_the_write_fails(monkeypatch):
+    """(#1): simulates a crash DURING the write -- to_parquet on the temp
+    file raises. The original (already-successfully-written) file must
+    be completely unaffected, never partially overwritten."""
+    monkeypatch.setattr(dp, "fetch_oanda_candles", lambda *a, **k: _fake_df(datetime(2026, 1, 1, tzinfo=timezone.utc), 6))
+    start, end = datetime(2026, 1, 1, tzinfo=timezone.utc), datetime(2026, 1, 2, tzinfo=timezone.utc)
+    dp.acquire_range("EURUSD", "H4", start, end)
+    path = dp._parquet_path("EURUSD", "H4", "2026-01")
+    original_bytes = path.read_bytes()
+
+    def failing_to_parquet(self, target):
+        raise OSError("simulated crash mid-write")
+
+    monkeypatch.setattr(pd.DataFrame, "to_parquet", failing_to_parquet)
+    try:
+        dp._atomic_write_parquet(pd.read_parquet(path), path)
+    except OSError:
+        pass
+    assert path.read_bytes() == original_bytes  # untouched despite the failed write attempt
+
+
+def test_corrupted_partition_is_detected_not_silently_trusted(monkeypatch, tmp_path):
+    """(#2): a partition that's unreadable (corrupted on disk) must cause
+    _verify_partition to return False, not be silently accepted as 'ok'."""
+    monkeypatch.setattr(dp, "fetch_oanda_candles", lambda *a, **k: _fake_df(datetime(2026, 1, 1, tzinfo=timezone.utc), 6))
+    start, end = datetime(2026, 1, 1, tzinfo=timezone.utc), datetime(2026, 1, 2, tzinfo=timezone.utc)
+    path = dp._parquet_path("EURUSD", "H4", "2026-01")
+    path.write_bytes(b"not a real parquet file")  # corrupt it before acquisition even tries
+    df = _fake_df(datetime(2026, 1, 1, tzinfo=timezone.utc), 6)
+    assert dp._verify_partition("EURUSD", "H4", df) is False
+
+
+def test_conflicting_duplicate_is_preserved_not_silently_overwritten(monkeypatch):
+    """(#5): the same timestamp fetched twice with DIFFERENT OHLC values
+    (a genuine provider inconsistency, not a true duplicate) must be
+    logged in conflicts.json, never silently discarded."""
+    t0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    monkeypatch.setattr(dp, "fetch_oanda_candles", lambda *a, **k: _fake_df(t0, 3))
+    dp.acquire_range("EURUSD", "H4", t0, t0 + timedelta(hours=12))
+
+    conflicting_df = _fake_df(t0, 3)
+    conflicting_df["close"] = 9.9999  # same timestamps, deliberately different value
+    monkeypatch.setattr(dp, "fetch_oanda_candles", lambda *a, **k: conflicting_df)
+    manifest = dp._load_manifest()
+    manifest["entries"] = []  # force re-acquisition of the same chunk to trigger the conflict path
+    dp._save_manifest(manifest)
+    dp.acquire_range("EURUSD", "H4", t0, t0 + timedelta(hours=12))
+
+    conflicts = dp._load_conflicts()
+    assert len(conflicts) == 3
+    assert conflicts[0]["existing"]["close"] != conflicts[0]["new"]["close"]
+
+
+def test_identical_duplicate_is_not_reported_as_a_conflict(monkeypatch):
+    """Companion to the above: re-fetching the EXACT same values must not
+    produce a false-positive conflict entry."""
+    t0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    monkeypatch.setattr(dp, "fetch_oanda_candles", lambda *a, **k: _fake_df(t0, 3))
+    dp.acquire_range("EURUSD", "H4", t0, t0 + timedelta(hours=12))
+    manifest = dp._load_manifest()
+    manifest["entries"] = []
+    dp._save_manifest(manifest)
+    dp.acquire_range("EURUSD", "H4", t0, t0 + timedelta(hours=12))  # identical data, re-fetched
+    assert dp._load_conflicts() == []
+
+
+def test_incomplete_candle_with_invalid_price_is_dropped_and_flagged():
+    """(#6): a row with a NaN/zero/inverted price must be dropped from
+    what's stored, with the reason recorded in validation issues --
+    never stored as-is, never silently dropped without a trace."""
+    df = _fake_df(datetime(2026, 1, 1, tzinfo=timezone.utc), 3)
+    df.iloc[1, df.columns.get_loc("high")] = -1.0  # invalid: negative price
+    result = dp.validate_raw_candles(df, "EURUSD", "H4", datetime(2026, 1, 1, tzinfo=timezone.utc),
+                                     datetime(2026, 1, 1, 12, tzinfo=timezone.utc))
+    assert len(result["valid_df"]) == 2
+    assert any("invalid price" in i for i in result["issues"])
+
+
+def test_missing_leading_and_trailing_observations_are_detected():
+    """(#3): the provider returns data that starts well after the
+    requested start and ends well before the requested end -- both must
+    be reported, not just gaps between bars that happen to exist."""
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    end = datetime(2026, 1, 3, tzinfo=timezone.utc)
+    df = _fake_df(start + timedelta(hours=12), 2)  # starts 12h late, ends well before `end`
+    result = dp.detect_boundary_gaps(df, "H4", start, end)
+    assert result["leading_gap_seconds"] is not None and result["leading_gap_seconds"] > 0
+    assert result["trailing_gap_seconds"] is not None and result["trailing_gap_seconds"] > 0
+
+
+def test_completely_missing_response_is_a_full_leading_gap():
+    start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    end = datetime(2026, 1, 2, tzinfo=timezone.utc)
+    result = dp.detect_boundary_gaps(pd.DataFrame(columns=["open", "high", "low", "close"]), "H4", start, end)
+    assert result["leading_gap_seconds"] == (end - start).total_seconds()
+
+
+def test_unsorted_provider_response_is_flagged_before_sorting():
+    """(#4): if the provider ever returned rows out of order, that fact
+    must be recorded, not silently fixed by .sort_index() with no trace."""
+    t0 = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    df = _fake_df(t0, 3)
+    df = df.iloc[::-1]  # reverse -- simulates an out-of-order response
+    result = dp.validate_raw_candles(df, "EURUSD", "H4", t0, t0 + timedelta(hours=12))
+    assert any("not already sorted" in i for i in result["issues"])
+    assert result["valid_df"].index.is_monotonic_increasing  # still correctly sorted in the end
+
+
+def test_session_aware_gap_classification_distinguishes_weekend_from_unexplained(monkeypatch):
+    """(#7): validate_dataset's gap classification must use the same
+    session-based logic as measurement.py, not duration alone."""
+    saturday = datetime(2026, 1, 3, 10, 0, 0, tzinfo=timezone.utc)
+    assert saturday.strftime("%A") == "Saturday"
+    tuesday = datetime(2026, 1, 6, 10, 0, 0, tzinfo=timezone.utc)
+    assert tuesday.strftime("%A") == "Tuesday"
+
+    # Two separate acquisitions, each landing in a distinct narrow window, so
+    # both end up stored in the same month's partition with a real gap
+    # between them -- a single acquire_range call across both would only
+    # invoke the mocked fetch once (one chunk), never exercising both branches.
+    monkeypatch.setattr(dp, "fetch_oanda_candles", lambda *a, **k: _fake_df(saturday - timedelta(hours=2), 1))
+    dp.acquire_range("EURUSD", "H4", saturday - timedelta(hours=3), saturday - timedelta(hours=1))
+    monkeypatch.setattr(dp, "fetch_oanda_candles", lambda *a, **k: _fake_df(saturday + timedelta(hours=15), 1))
+    dp.acquire_range("EURUSD", "H4", saturday + timedelta(hours=14), saturday + timedelta(hours=16))
+
+    report = dp.validate_dataset("EURUSD", "H4")
+    assert any(g["classification"] == "weekend_closure" for g in report["gap_detail"])

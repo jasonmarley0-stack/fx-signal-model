@@ -9,4 +9,8 @@ cache/
 cache_asof/
 output_wp5a/*.json
 cache_wp5a/
-data_platform/parquet/
+# data_platform/parquet/ and manifest.json are NOT excluded here, unlike
+# the large S5 bundles above -- WP10's full 5-year H4+H1 dataset across 7
+# pairs is estimated (and later confirmed) small enough to commit
+# directly, which better serves "include... dataset manifests and
+# shareable aggregate evidence" than hash-only exclusion would.
