@@ -296,8 +296,23 @@ def classify_window(signal: dict, candles: list[dict], signal_time: datetime, ho
     if horizon_end > now:
         return {"window_state": "pending", "detail": f"horizon ends {horizon_end.isoformat()}, after now ({now.isoformat()})"}
     if not in_horizon:
-        return {"window_state": "incomplete_evidence", "detail": "no in-horizon observations at all",
-                "unexplained_gaps": None, "closure_gaps": None}
+        # (Phase 3 WP15 #3): a completely empty window was always called
+        # "incomplete_evidence" before this fix, even when the entire
+        # entry-to-deadline span is itself affirmatively explained by the
+        # known weekly closure (e.g. a signal firing right at Friday close,
+        # whose full 30h+ horizon falls inside the weekend) -- caught when
+        # 38 real, fully-matured historical signals were being silently
+        # dropped upstream rather than classified at all. An unexplained
+        # empty window (a genuine data/retrieval gap) is still
+        # "incomplete_evidence"; a closure-explained one gets its own,
+        # affirmative state, exactly mirroring the non-empty case below.
+        if is_within_known_weekly_closure(signal_time, horizon_end):
+            return {"window_state": "neither_barrier_observed_with_closure",
+                    "detail": "no observations at all, but the full entry-to-deadline span is a weekly closure",
+                    "unexplained_gaps": 0, "closure_gaps": 1}
+        return {"window_state": "incomplete_evidence", "detail": "no in-horizon observations at all, "
+                "and the span is not explained by the known weekly closure",
+                "unexplained_gaps": 1, "closure_gaps": 0}
 
     gaps = find_evidence_gaps(in_horizon, entry_time=signal_time, horizon_end=horizon_end)
     unexplained = [g for g in gaps if g.classification == "unexplained_gap"]

@@ -302,3 +302,27 @@ def test_breach_bar_excursion_is_reported_as_a_bound_not_a_timed_point():
     # the breach bar's own extreme must not have become the point-estimate MFE
     assert result["mfe_r_multiple"] is None or result["mfe_r_multiple"] < result["breach_bar_bound_r"]["favorable_r"]
 
+
+
+def test_empty_window_fully_inside_weekend_closure_is_not_incomplete_evidence():
+    """(Phase 3 WP15 #3): a signal firing right at Friday close whose
+    entire 30h+ horizon falls inside the weekend had no bars at all, and
+    was previously always called 'incomplete_evidence' -- even though the
+    full span is affirmatively explained by the known weekly closure.
+    Caught when 38 real, fully-matured historical signals were being
+    silently dropped upstream instead of classified."""
+    friday_close = datetime(2026, 1, 2, 22, 0, 0, tzinfo=timezone.utc)
+    assert friday_close.strftime("%A") == "Friday"
+    signal = {"direction": "long", "entry": 1.0, "stop": 0.99, "target": 1.01}
+    horizon_end = friday_close + timedelta(hours=30)  # lands Sunday 04:00, still within the weekly closure
+    result = m.classify_window(signal, [], friday_close, horizon_end, now=horizon_end + timedelta(hours=1))
+    assert result["window_state"] == "neither_barrier_observed_with_closure"
+
+
+def test_empty_window_not_explained_by_closure_is_still_incomplete_evidence():
+    tuesday = datetime(2026, 1, 6, 10, 0, 0, tzinfo=timezone.utc)
+    assert tuesday.strftime("%A") == "Tuesday"
+    signal = {"direction": "long", "entry": 1.0, "stop": 0.99, "target": 1.01}
+    horizon_end = tuesday + timedelta(hours=30)
+    result = m.classify_window(signal, [], tuesday, horizon_end, now=horizon_end + timedelta(hours=1))
+    assert result["window_state"] == "incomplete_evidence"
