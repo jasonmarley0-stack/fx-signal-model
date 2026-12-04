@@ -6,3 +6,4 @@
 # against the same cache (or re-fetch live) to reproduce.
 output/
 cache/
+cache_asof/

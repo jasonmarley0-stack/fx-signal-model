@@ -1,0 +1,1233 @@
+{
+  "signal": {
+    "logged_at": "2026-12-02T14:06:06.629566+00:00",
+    "pair": "EURUSD",
+    "direction": "short",
+    "confidence": "medium",
+    "combined_score": -0.5,
+    "tech_score": -0.5,
+    "pestle_score": 0.0,
+    "entry": 1.08482,
+    "stop_loss_range": [
+      1.08852,
+      1.0903699999999998
+    ],
+    "take_profit_range": [
+      1.0811199999999999,
+      1.0816133333333333
+    ],
+    "reason": "tech=-0.50, pestle=+0.00, combined=-0.50",
+    "window": null,
+    "stop": 1.08852,
+    "target": 1.0811199999999999,
+    "outcome": "target",
+    "exit_price": 1.0811199999999999,
+    "r_multiple": 1.0,
+    "directional_horizon_hours": 24,
+    "directional_outcome": "correct",
+    "directional_price": 1.08139
+  },
+  "pre_entry_bars_h4_asof": [
+    {
+      "open_utc": "2026-11-02T14:00:00+00:00",
+      "close_utc": "2026-11-02T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12145,
+      "high": 1.12222,
+      "low": 1.11899,
+      "close": 1.1205
+    },
+    {
+      "open_utc": "2026-11-02T18:00:00+00:00",
+      "close_utc": "2026-11-02T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.1205,
+      "high": 1.12066,
+      "low": 1.1187,
+      "close": 1.11874
+    },
+    {
+      "open_utc": "2026-11-02T22:00:00+00:00",
+      "close_utc": "2026-11-03T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.1191,
+      "high": 1.11976,
+      "low": 1.11838,
+      "close": 1.11857
+    },
+    {
+      "open_utc": "2026-11-03T02:00:00+00:00",
+      "close_utc": "2026-11-03T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11858,
+      "high": 1.11949,
+      "low": 1.1177,
+      "close": 1.11926
+    },
+    {
+      "open_utc": "2026-11-03T06:00:00+00:00",
+      "close_utc": "2026-11-03T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11926,
+      "high": 1.12067,
+      "low": 1.11843,
+      "close": 1.1191
+    },
+    {
+      "open_utc": "2026-11-03T10:00:00+00:00",
+      "close_utc": "2026-11-03T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.1191,
+      "high": 1.12014,
+      "low": 1.11752,
+      "close": 1.11922
+    },
+    {
+      "open_utc": "2026-11-03T14:00:00+00:00",
+      "close_utc": "2026-11-03T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11921,
+      "high": 1.11985,
+      "low": 1.11752,
+      "close": 1.11947
+    },
+    {
+      "open_utc": "2026-11-03T18:00:00+00:00",
+      "close_utc": "2026-11-03T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11946,
+      "high": 1.11995,
+      "low": 1.11882,
+      "close": 1.11915
+    },
+    {
+      "open_utc": "2026-11-03T22:00:00+00:00",
+      "close_utc": "2026-11-04T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.119,
+      "high": 1.12632,
+      "low": 1.11865,
+      "close": 1.12404
+    },
+    {
+      "open_utc": "2026-11-04T02:00:00+00:00",
+      "close_utc": "2026-11-04T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12406,
+      "high": 1.126,
+      "low": 1.12245,
+      "close": 1.12362
+    },
+    {
+      "open_utc": "2026-11-04T06:00:00+00:00",
+      "close_utc": "2026-11-04T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12362,
+      "high": 1.12632,
+      "low": 1.12222,
+      "close": 1.12575
+    },
+    {
+      "open_utc": "2026-11-04T10:00:00+00:00",
+      "close_utc": "2026-11-04T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12576,
+      "high": 1.12731,
+      "low": 1.12368,
+      "close": 1.126
+    },
+    {
+      "open_utc": "2026-11-04T14:00:00+00:00",
+      "close_utc": "2026-11-04T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.126,
+      "high": 1.12668,
+      "low": 1.12132,
+      "close": 1.12354
+    },
+    {
+      "open_utc": "2026-11-04T18:00:00+00:00",
+      "close_utc": "2026-11-04T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12354,
+      "high": 1.12397,
+      "low": 1.12148,
+      "close": 1.12289
+    },
+    {
+      "open_utc": "2026-11-04T22:00:00+00:00",
+      "close_utc": "2026-11-05T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12284,
+      "high": 1.12584,
+      "low": 1.1228,
+      "close": 1.12548
+    },
+    {
+      "open_utc": "2026-11-05T02:00:00+00:00",
+      "close_utc": "2026-11-05T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12549,
+      "high": 1.12682,
+      "low": 1.12502,
+      "close": 1.12602
+    },
+    {
+      "open_utc": "2026-11-05T06:00:00+00:00",
+      "close_utc": "2026-11-05T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12602,
+      "high": 1.12668,
+      "low": 1.12292,
+      "close": 1.12316
+    },
+    {
+      "open_utc": "2026-11-05T10:00:00+00:00",
+      "close_utc": "2026-11-05T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12316,
+      "high": 1.12354,
+      "low": 1.12128,
+      "close": 1.12194
+    },
+    {
+      "open_utc": "2026-11-05T14:00:00+00:00",
+      "close_utc": "2026-11-05T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12194,
+      "high": 1.12411,
+      "low": 1.1203,
+      "close": 1.12398
+    },
+    {
+      "open_utc": "2026-11-05T18:00:00+00:00",
+      "close_utc": "2026-11-05T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12397,
+      "high": 1.12442,
+      "low": 1.12154,
+      "close": 1.12186
+    },
+    {
+      "open_utc": "2026-11-05T22:00:00+00:00",
+      "close_utc": "2026-11-06T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12194,
+      "high": 1.12347,
+      "low": 1.12094,
+      "close": 1.12096
+    },
+    {
+      "open_utc": "2026-11-06T02:00:00+00:00",
+      "close_utc": "2026-11-06T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12096,
+      "high": 1.12128,
+      "low": 1.11911,
+      "close": 1.11963
+    },
+    {
+      "open_utc": "2026-11-06T06:00:00+00:00",
+      "close_utc": "2026-11-06T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11964,
+      "high": 1.1199,
+      "low": 1.11674,
+      "close": 1.11711
+    },
+    {
+      "open_utc": "2026-11-06T10:00:00+00:00",
+      "close_utc": "2026-11-06T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11712,
+      "high": 1.118,
+      "low": 1.11442,
+      "close": 1.11451
+    },
+    {
+      "open_utc": "2026-11-06T14:00:00+00:00",
+      "close_utc": "2026-11-06T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11452,
+      "high": 1.11603,
+      "low": 1.11311,
+      "close": 1.11451
+    },
+    {
+      "open_utc": "2026-11-06T18:00:00+00:00",
+      "close_utc": "2026-11-06T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11452,
+      "high": 1.11494,
+      "low": 1.11362,
+      "close": 1.11407
+    },
+    {
+      "open_utc": "2026-11-08T22:00:00+00:00",
+      "close_utc": "2026-11-09T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11431,
+      "high": 1.11581,
+      "low": 1.11385,
+      "close": 1.11557
+    },
+    {
+      "open_utc": "2026-11-09T02:00:00+00:00",
+      "close_utc": "2026-11-09T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11556,
+      "high": 1.11607,
+      "low": 1.11512,
+      "close": 1.11595
+    },
+    {
+      "open_utc": "2026-11-09T06:00:00+00:00",
+      "close_utc": "2026-11-09T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11596,
+      "high": 1.11934,
+      "low": 1.11589,
+      "close": 1.11926
+    },
+    {
+      "open_utc": "2026-11-09T10:00:00+00:00",
+      "close_utc": "2026-11-09T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11927,
+      "high": 1.12028,
+      "low": 1.11858,
+      "close": 1.12004
+    },
+    {
+      "open_utc": "2026-11-09T14:00:00+00:00",
+      "close_utc": "2026-11-09T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12006,
+      "high": 1.12088,
+      "low": 1.119,
+      "close": 1.12032
+    },
+    {
+      "open_utc": "2026-11-09T18:00:00+00:00",
+      "close_utc": "2026-11-09T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12032,
+      "high": 1.12251,
+      "low": 1.12016,
+      "close": 1.12238
+    },
+    {
+      "open_utc": "2026-11-09T22:00:00+00:00",
+      "close_utc": "2026-11-10T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12204,
+      "high": 1.12266,
+      "low": 1.12161,
+      "close": 1.12226
+    },
+    {
+      "open_utc": "2026-11-10T02:00:00+00:00",
+      "close_utc": "2026-11-10T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12224,
+      "high": 1.12304,
+      "low": 1.12168,
+      "close": 1.12244
+    },
+    {
+      "open_utc": "2026-11-10T06:00:00+00:00",
+      "close_utc": "2026-11-10T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12244,
+      "high": 1.12514,
+      "low": 1.12232,
+      "close": 1.12266
+    },
+    {
+      "open_utc": "2026-11-10T10:00:00+00:00",
+      "close_utc": "2026-11-10T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.12267,
+      "high": 1.12288,
+      "low": 1.11787,
+      "close": 1.11865
+    },
+    {
+      "open_utc": "2026-11-10T14:00:00+00:00",
+      "close_utc": "2026-11-10T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11864,
+      "high": 1.11946,
+      "low": 1.11453,
+      "close": 1.11564
+    },
+    {
+      "open_utc": "2026-11-10T18:00:00+00:00",
+      "close_utc": "2026-11-10T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11564,
+      "high": 1.11674,
+      "low": 1.11537,
+      "close": 1.11647
+    },
+    {
+      "open_utc": "2026-11-10T22:00:00+00:00",
+      "close_utc": "2026-11-11T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11652,
+      "high": 1.11698,
+      "low": 1.11587,
+      "close": 1.11689
+    },
+    {
+      "open_utc": "2026-11-11T02:00:00+00:00",
+      "close_utc": "2026-11-11T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.1169,
+      "high": 1.11702,
+      "low": 1.1159,
+      "close": 1.11604
+    },
+    {
+      "open_utc": "2026-11-11T06:00:00+00:00",
+      "close_utc": "2026-11-11T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11604,
+      "high": 1.11605,
+      "low": 1.11316,
+      "close": 1.11382
+    },
+    {
+      "open_utc": "2026-11-11T10:00:00+00:00",
+      "close_utc": "2026-11-11T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11383,
+      "high": 1.11428,
+      "low": 1.11046,
+      "close": 1.11046
+    },
+    {
+      "open_utc": "2026-11-11T14:00:00+00:00",
+      "close_utc": "2026-11-11T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.11046,
+      "high": 1.11046,
+      "low": 1.10826,
+      "close": 1.10928
+    },
+    {
+      "open_utc": "2026-11-11T18:00:00+00:00",
+      "close_utc": "2026-11-11T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10928,
+      "high": 1.10947,
+      "low": 1.10864,
+      "close": 1.10898
+    },
+    {
+      "open_utc": "2026-11-11T22:00:00+00:00",
+      "close_utc": "2026-11-12T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10918,
+      "high": 1.11005,
+      "low": 1.10869,
+      "close": 1.10964
+    },
+    {
+      "open_utc": "2026-11-12T02:00:00+00:00",
+      "close_utc": "2026-11-12T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10965,
+      "high": 1.10982,
+      "low": 1.10664,
+      "close": 1.10821
+    },
+    {
+      "open_utc": "2026-11-12T06:00:00+00:00",
+      "close_utc": "2026-11-12T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10818,
+      "high": 1.10958,
+      "low": 1.1071,
+      "close": 1.10945
+    },
+    {
+      "open_utc": "2026-11-12T10:00:00+00:00",
+      "close_utc": "2026-11-12T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10946,
+      "high": 1.11028,
+      "low": 1.10756,
+      "close": 1.10891
+    },
+    {
+      "open_utc": "2026-11-12T14:00:00+00:00",
+      "close_utc": "2026-11-12T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10892,
+      "high": 1.10987,
+      "low": 1.10456,
+      "close": 1.10473
+    },
+    {
+      "open_utc": "2026-11-12T18:00:00+00:00",
+      "close_utc": "2026-11-12T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10472,
+      "high": 1.10574,
+      "low": 1.10467,
+      "close": 1.1056
+    },
+    {
+      "open_utc": "2026-11-12T22:00:00+00:00",
+      "close_utc": "2026-11-13T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10533,
+      "high": 1.10638,
+      "low": 1.10476,
+      "close": 1.10617
+    },
+    {
+      "open_utc": "2026-11-13T02:00:00+00:00",
+      "close_utc": "2026-11-13T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10616,
+      "high": 1.10638,
+      "low": 1.1056,
+      "close": 1.1059
+    },
+    {
+      "open_utc": "2026-11-13T06:00:00+00:00",
+      "close_utc": "2026-11-13T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10592,
+      "high": 1.1073,
+      "low": 1.10522,
+      "close": 1.10592
+    },
+    {
+      "open_utc": "2026-11-13T10:00:00+00:00",
+      "close_utc": "2026-11-13T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.1059,
+      "high": 1.10699,
+      "low": 1.10443,
+      "close": 1.105
+    },
+    {
+      "open_utc": "2026-11-13T14:00:00+00:00",
+      "close_utc": "2026-11-13T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10502,
+      "high": 1.106,
+      "low": 1.10259,
+      "close": 1.10279
+    },
+    {
+      "open_utc": "2026-11-13T18:00:00+00:00",
+      "close_utc": "2026-11-13T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10278,
+      "high": 1.10346,
+      "low": 1.10198,
+      "close": 1.10216
+    },
+    {
+      "open_utc": "2026-11-15T22:00:00+00:00",
+      "close_utc": "2026-11-16T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10261,
+      "high": 1.10282,
+      "low": 1.10174,
+      "close": 1.1024
+    },
+    {
+      "open_utc": "2026-11-16T02:00:00+00:00",
+      "close_utc": "2026-11-16T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.1024,
+      "high": 1.10254,
+      "low": 1.10122,
+      "close": 1.1021
+    },
+    {
+      "open_utc": "2026-11-16T06:00:00+00:00",
+      "close_utc": "2026-11-16T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.1021,
+      "high": 1.10306,
+      "low": 1.10056,
+      "close": 1.10098
+    },
+    {
+      "open_utc": "2026-11-16T10:00:00+00:00",
+      "close_utc": "2026-11-16T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10098,
+      "high": 1.10163,
+      "low": 1.10024,
+      "close": 1.1012
+    },
+    {
+      "open_utc": "2026-11-16T14:00:00+00:00",
+      "close_utc": "2026-11-16T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10122,
+      "high": 1.10194,
+      "low": 1.0998,
+      "close": 1.10045
+    },
+    {
+      "open_utc": "2026-11-16T18:00:00+00:00",
+      "close_utc": "2026-11-16T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10046,
+      "high": 1.10092,
+      "low": 1.09908,
+      "close": 1.09974
+    },
+    {
+      "open_utc": "2026-11-16T22:00:00+00:00",
+      "close_utc": "2026-11-17T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09976,
+      "high": 1.10036,
+      "low": 1.0985,
+      "close": 1.09936
+    },
+    {
+      "open_utc": "2026-11-17T02:00:00+00:00",
+      "close_utc": "2026-11-17T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09934,
+      "high": 1.10132,
+      "low": 1.0991,
+      "close": 1.10114
+    },
+    {
+      "open_utc": "2026-11-17T06:00:00+00:00",
+      "close_utc": "2026-11-17T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10114,
+      "high": 1.10122,
+      "low": 1.09934,
+      "close": 1.1001
+    },
+    {
+      "open_utc": "2026-11-17T10:00:00+00:00",
+      "close_utc": "2026-11-17T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.10009,
+      "high": 1.10015,
+      "low": 1.0968,
+      "close": 1.09823
+    },
+    {
+      "open_utc": "2026-11-17T14:00:00+00:00",
+      "close_utc": "2026-11-17T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09822,
+      "high": 1.10202,
+      "low": 1.09787,
+      "close": 1.102
+    },
+    {
+      "open_utc": "2026-11-17T18:00:00+00:00",
+      "close_utc": "2026-11-17T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.102,
+      "high": 1.10236,
+      "low": 1.09982,
+      "close": 1.09984
+    },
+    {
+      "open_utc": "2026-11-17T22:00:00+00:00",
+      "close_utc": "2026-11-18T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09981,
+      "high": 1.09994,
+      "low": 1.09801,
+      "close": 1.09948
+    },
+    {
+      "open_utc": "2026-11-18T02:00:00+00:00",
+      "close_utc": "2026-11-18T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09948,
+      "high": 1.09954,
+      "low": 1.09808,
+      "close": 1.09827
+    },
+    {
+      "open_utc": "2026-11-18T06:00:00+00:00",
+      "close_utc": "2026-11-18T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09826,
+      "high": 1.09848,
+      "low": 1.096,
+      "close": 1.09754
+    },
+    {
+      "open_utc": "2026-11-18T10:00:00+00:00",
+      "close_utc": "2026-11-18T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09754,
+      "high": 1.09775,
+      "low": 1.09532,
+      "close": 1.09684
+    },
+    {
+      "open_utc": "2026-11-18T14:00:00+00:00",
+      "close_utc": "2026-11-18T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09685,
+      "high": 1.09818,
+      "low": 1.09603,
+      "close": 1.09766
+    },
+    {
+      "open_utc": "2026-11-18T18:00:00+00:00",
+      "close_utc": "2026-11-18T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09766,
+      "high": 1.09809,
+      "low": 1.09623,
+      "close": 1.09743
+    },
+    {
+      "open_utc": "2026-11-18T22:00:00+00:00",
+      "close_utc": "2026-11-19T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09737,
+      "high": 1.09788,
+      "low": 1.09681,
+      "close": 1.09698
+    },
+    {
+      "open_utc": "2026-11-19T02:00:00+00:00",
+      "close_utc": "2026-11-19T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09698,
+      "high": 1.09706,
+      "low": 1.09555,
+      "close": 1.09657
+    },
+    {
+      "open_utc": "2026-11-19T06:00:00+00:00",
+      "close_utc": "2026-11-19T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09658,
+      "high": 1.10004,
+      "low": 1.09632,
+      "close": 1.09925
+    },
+    {
+      "open_utc": "2026-11-19T10:00:00+00:00",
+      "close_utc": "2026-11-19T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09924,
+      "high": 1.10102,
+      "low": 1.09845,
+      "close": 1.0999
+    },
+    {
+      "open_utc": "2026-11-19T14:00:00+00:00",
+      "close_utc": "2026-11-19T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.0999,
+      "high": 1.10052,
+      "low": 1.09716,
+      "close": 1.09784
+    },
+    {
+      "open_utc": "2026-11-19T18:00:00+00:00",
+      "close_utc": "2026-11-19T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09784,
+      "high": 1.09842,
+      "low": 1.09664,
+      "close": 1.09672
+    },
+    {
+      "open_utc": "2026-11-19T22:00:00+00:00",
+      "close_utc": "2026-11-20T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09691,
+      "high": 1.09766,
+      "low": 1.09622,
+      "close": 1.09625
+    },
+    {
+      "open_utc": "2026-11-20T02:00:00+00:00",
+      "close_utc": "2026-11-20T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09627,
+      "high": 1.09815,
+      "low": 1.09612,
+      "close": 1.09784
+    },
+    {
+      "open_utc": "2026-11-20T06:00:00+00:00",
+      "close_utc": "2026-11-20T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09784,
+      "high": 1.099,
+      "low": 1.09633,
+      "close": 1.09713
+    },
+    {
+      "open_utc": "2026-11-20T10:00:00+00:00",
+      "close_utc": "2026-11-20T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09712,
+      "high": 1.10001,
+      "low": 1.09569,
+      "close": 1.09942
+    },
+    {
+      "open_utc": "2026-11-20T14:00:00+00:00",
+      "close_utc": "2026-11-20T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09941,
+      "high": 1.09974,
+      "low": 1.09712,
+      "close": 1.0973
+    },
+    {
+      "open_utc": "2026-11-20T18:00:00+00:00",
+      "close_utc": "2026-11-20T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09729,
+      "high": 1.09736,
+      "low": 1.09614,
+      "close": 1.09679
+    },
+    {
+      "open_utc": "2026-11-22T22:00:00+00:00",
+      "close_utc": "2026-11-23T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09716,
+      "high": 1.09859,
+      "low": 1.09662,
+      "close": 1.09842
+    },
+    {
+      "open_utc": "2026-11-23T02:00:00+00:00",
+      "close_utc": "2026-11-23T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09842,
+      "high": 1.09946,
+      "low": 1.09782,
+      "close": 1.09934
+    },
+    {
+      "open_utc": "2026-11-23T06:00:00+00:00",
+      "close_utc": "2026-11-23T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09932,
+      "high": 1.10058,
+      "low": 1.09734,
+      "close": 1.09734
+    },
+    {
+      "open_utc": "2026-11-23T10:00:00+00:00",
+      "close_utc": "2026-11-23T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09734,
+      "high": 1.09759,
+      "low": 1.09066,
+      "close": 1.0932
+    },
+    {
+      "open_utc": "2026-11-23T14:00:00+00:00",
+      "close_utc": "2026-11-23T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.0932,
+      "high": 1.09472,
+      "low": 1.08812,
+      "close": 1.08847
+    },
+    {
+      "open_utc": "2026-11-23T18:00:00+00:00",
+      "close_utc": "2026-11-23T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08846,
+      "high": 1.09049,
+      "low": 1.08818,
+      "close": 1.0903
+    },
+    {
+      "open_utc": "2026-11-23T22:00:00+00:00",
+      "close_utc": "2026-11-24T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09001,
+      "high": 1.09208,
+      "low": 1.08998,
+      "close": 1.09148
+    },
+    {
+      "open_utc": "2026-11-24T02:00:00+00:00",
+      "close_utc": "2026-11-24T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09148,
+      "high": 1.09174,
+      "low": 1.0906,
+      "close": 1.09084
+    },
+    {
+      "open_utc": "2026-11-24T06:00:00+00:00",
+      "close_utc": "2026-11-24T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09084,
+      "high": 1.09372,
+      "low": 1.08962,
+      "close": 1.09346
+    },
+    {
+      "open_utc": "2026-11-24T10:00:00+00:00",
+      "close_utc": "2026-11-24T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09344,
+      "high": 1.09686,
+      "low": 1.09285,
+      "close": 1.0965
+    },
+    {
+      "open_utc": "2026-11-24T14:00:00+00:00",
+      "close_utc": "2026-11-24T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.0965,
+      "high": 1.09802,
+      "low": 1.09586,
+      "close": 1.09734
+    },
+    {
+      "open_utc": "2026-11-24T18:00:00+00:00",
+      "close_utc": "2026-11-24T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09733,
+      "high": 1.09748,
+      "low": 1.09636,
+      "close": 1.09654
+    },
+    {
+      "open_utc": "2026-11-24T22:00:00+00:00",
+      "close_utc": "2026-11-25T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09656,
+      "high": 1.09668,
+      "low": 1.09555,
+      "close": 1.09582
+    },
+    {
+      "open_utc": "2026-11-25T02:00:00+00:00",
+      "close_utc": "2026-11-25T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09583,
+      "high": 1.0967,
+      "low": 1.09404,
+      "close": 1.09409
+    },
+    {
+      "open_utc": "2026-11-25T06:00:00+00:00",
+      "close_utc": "2026-11-25T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09411,
+      "high": 1.0946,
+      "low": 1.09314,
+      "close": 1.09382
+    },
+    {
+      "open_utc": "2026-11-25T10:00:00+00:00",
+      "close_utc": "2026-11-25T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09381,
+      "high": 1.09544,
+      "low": 1.09337,
+      "close": 1.09396
+    },
+    {
+      "open_utc": "2026-11-25T14:00:00+00:00",
+      "close_utc": "2026-11-25T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09395,
+      "high": 1.09894,
+      "low": 1.0934,
+      "close": 1.09837
+    },
+    {
+      "open_utc": "2026-11-25T18:00:00+00:00",
+      "close_utc": "2026-11-25T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09838,
+      "high": 1.09928,
+      "low": 1.0974,
+      "close": 1.09758
+    },
+    {
+      "open_utc": "2026-11-25T22:00:00+00:00",
+      "close_utc": "2026-11-26T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09747,
+      "high": 1.09778,
+      "low": 1.09649,
+      "close": 1.09662
+    },
+    {
+      "open_utc": "2026-11-26T02:00:00+00:00",
+      "close_utc": "2026-11-26T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09662,
+      "high": 1.09713,
+      "low": 1.09572,
+      "close": 1.09608
+    },
+    {
+      "open_utc": "2026-11-26T06:00:00+00:00",
+      "close_utc": "2026-11-26T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09608,
+      "high": 1.09822,
+      "low": 1.09597,
+      "close": 1.09714
+    },
+    {
+      "open_utc": "2026-11-26T10:00:00+00:00",
+      "close_utc": "2026-11-26T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09713,
+      "high": 1.09852,
+      "low": 1.0967,
+      "close": 1.0985
+    },
+    {
+      "open_utc": "2026-11-26T14:00:00+00:00",
+      "close_utc": "2026-11-26T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09849,
+      "high": 1.09893,
+      "low": 1.09683,
+      "close": 1.0971
+    },
+    {
+      "open_utc": "2026-11-26T18:00:00+00:00",
+      "close_utc": "2026-11-26T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.0971,
+      "high": 1.09726,
+      "low": 1.09684,
+      "close": 1.09692
+    },
+    {
+      "open_utc": "2026-11-26T22:00:00+00:00",
+      "close_utc": "2026-11-27T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09701,
+      "high": 1.09736,
+      "low": 1.0961,
+      "close": 1.09724
+    },
+    {
+      "open_utc": "2026-11-27T02:00:00+00:00",
+      "close_utc": "2026-11-27T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09725,
+      "high": 1.09866,
+      "low": 1.09704,
+      "close": 1.09788
+    },
+    {
+      "open_utc": "2026-11-27T06:00:00+00:00",
+      "close_utc": "2026-11-27T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09787,
+      "high": 1.09826,
+      "low": 1.09558,
+      "close": 1.09612
+    },
+    {
+      "open_utc": "2026-11-27T10:00:00+00:00",
+      "close_utc": "2026-11-27T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09612,
+      "high": 1.09708,
+      "low": 1.09426,
+      "close": 1.09496
+    },
+    {
+      "open_utc": "2026-11-27T14:00:00+00:00",
+      "close_utc": "2026-11-27T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09499,
+      "high": 1.09552,
+      "low": 1.09336,
+      "close": 1.0937
+    },
+    {
+      "open_utc": "2026-11-27T18:00:00+00:00",
+      "close_utc": "2026-11-27T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.0937,
+      "high": 1.09376,
+      "low": 1.09312,
+      "close": 1.0935
+    },
+    {
+      "open_utc": "2026-11-29T22:00:00+00:00",
+      "close_utc": "2026-11-30T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09418,
+      "high": 1.09425,
+      "low": 1.0907,
+      "close": 1.09074
+    },
+    {
+      "open_utc": "2026-11-30T02:00:00+00:00",
+      "close_utc": "2026-11-30T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09075,
+      "high": 1.09249,
+      "low": 1.0904,
+      "close": 1.09192
+    },
+    {
+      "open_utc": "2026-11-30T06:00:00+00:00",
+      "close_utc": "2026-11-30T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.0919,
+      "high": 1.09254,
+      "low": 1.08972,
+      "close": 1.09022
+    },
+    {
+      "open_utc": "2026-11-30T10:00:00+00:00",
+      "close_utc": "2026-11-30T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09022,
+      "high": 1.09105,
+      "low": 1.08884,
+      "close": 1.08936
+    },
+    {
+      "open_utc": "2026-11-30T14:00:00+00:00",
+      "close_utc": "2026-11-30T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08935,
+      "high": 1.08954,
+      "low": 1.0864,
+      "close": 1.08757
+    },
+    {
+      "open_utc": "2026-11-30T18:00:00+00:00",
+      "close_utc": "2026-11-30T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08756,
+      "high": 1.08902,
+      "low": 1.08748,
+      "close": 1.08832
+    },
+    {
+      "open_utc": "2026-11-30T22:00:00+00:00",
+      "close_utc": "2026-12-01T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08834,
+      "high": 1.0893,
+      "low": 1.08816,
+      "close": 1.089
+    },
+    {
+      "open_utc": "2026-12-01T02:00:00+00:00",
+      "close_utc": "2026-12-01T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08902,
+      "high": 1.08971,
+      "low": 1.08865,
+      "close": 1.08872
+    },
+    {
+      "open_utc": "2026-12-01T06:00:00+00:00",
+      "close_utc": "2026-12-01T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08874,
+      "high": 1.09196,
+      "low": 1.08858,
+      "close": 1.09189
+    },
+    {
+      "open_utc": "2026-12-01T10:00:00+00:00",
+      "close_utc": "2026-12-01T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.09186,
+      "high": 1.09256,
+      "low": 1.0894,
+      "close": 1.0896
+    },
+    {
+      "open_utc": "2026-12-01T14:00:00+00:00",
+      "close_utc": "2026-12-01T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08958,
+      "high": 1.08968,
+      "low": 1.08523,
+      "close": 1.08592
+    },
+    {
+      "open_utc": "2026-12-01T18:00:00+00:00",
+      "close_utc": "2026-12-01T22:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08592,
+      "high": 1.08666,
+      "low": 1.0855,
+      "close": 1.08576
+    },
+    {
+      "open_utc": "2026-12-01T22:00:00+00:00",
+      "close_utc": "2026-12-02T02:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08578,
+      "high": 1.08624,
+      "low": 1.08512,
+      "close": 1.08527
+    },
+    {
+      "open_utc": "2026-12-02T02:00:00+00:00",
+      "close_utc": "2026-12-02T06:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08528,
+      "high": 1.08638,
+      "low": 1.08512,
+      "close": 1.08606
+    },
+    {
+      "open_utc": "2026-12-02T06:00:00+00:00",
+      "close_utc": "2026-12-02T10:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08607,
+      "high": 1.08736,
+      "low": 1.08524,
+      "close": 1.08616
+    },
+    {
+      "open_utc": "2026-12-02T10:00:00+00:00",
+      "close_utc": "2026-12-02T14:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08618,
+      "high": 1.08706,
+      "low": 1.08422,
+      "close": 1.08448
+    }
+  ],
+  "pre_entry_bars_h4_excluded_lookahead": [
+    {
+      "open_utc": "2026-12-02T14:00:00+00:00",
+      "close_utc": "2026-12-02T18:00:00+00:00",
+      "complete_at_fetch_time": true,
+      "open": 1.08449,
+      "high": 1.08622,
+      "low": 1.08316,
+      "close": 1.08406,
+      "excluded_reason": "close_after_asof_time",
+      "asof_time": "2026-12-02T14:06:06.629566+00:00"
+    }
+  ]
+}
