@@ -1,48 +1,60 @@
-# Project Alpha — Functional Acceptance Report
+# Project Alpha — Phase 2: Functional Acceptance Report
 
-Per the mandatory requirement to demonstrate capabilities rather than claim component-level completion.
-Every item below links to a specific, actually-executed command and its real output — never a mock
-provider or architectural description standing in for functionality, except where explicitly marked.
+Supersedes the Phase 1 version for this phase's own criteria. Every claim below cites a real,
+actually-executed command and output — never an architectural description standing in for
+demonstrated capability.
 
-| # | Criterion | Status | Evidence |
+| Work package | Criterion | Status | Evidence |
 |---|---|---|---|
-| 1 | All 14 recent signals recalculated using strictly point-in-time features | **Met** | `ALPHA_CORRECTED_MARKET_REGIMES.csv` (WP1); `alpha_phase0a/rerun_asof_pre_entry.py` + `recompute_regimes_corrected.py`, run against real OANDA data for all 14 signals |
-| 2 | Future candle information cannot influence pre-entry features | **Met** | `test_future_close_price_cannot_influence_eligible_bars_atr` — injects an absurd (50.0 vs. real ~1.0) price into the excluded look-ahead candle and asserts the computed ATR is unaffected |
-| 3 | Chronological first-barrier evaluation | **Met** | `measurement.chronological_first_barrier()` + WP2A hardening (`indeterminate_earlier_evidence_gap`, same-candle ambiguity as its own state); `test_barrier_touch_preceded_only_by_weekend_closure_is_still_resolved` and `test_later_target_touch_is_indeterminate_if_an_earlier_unexplained_gap_exists` |
-| 4 | Correct handling of partial observation windows | **Met** | `classify_window()`'s `pending` state (signal_13, horizon not yet elapsed) and `missed_entry` state (signal_7, no fillable quote within tolerance) — both real, independently verified classifications from `ALPHA_CORRECTED_RECENT_TRADE_FORENSICS_V2.csv` |
-| 5 | Correct handling of same-candle ambiguity | **Met** | `indeterminate_same_candle_ambiguity` state, never folded into `resolved`; `test_same_candle_ambiguity_is_not_reported_as_resolved` |
-| 6 | Actual historical provider retrieval | **Met, live-demonstrated** | `data_platform.py acquire --pair EURUSD --granularity H4 --start 2026-11-01 --end 2026-11-11` against the real OANDA practice API on the droplet → 43 real bars |
-| 7 | Persistent dataset storage | **Met, live-demonstrated** | Same run, written to partitioned Parquet; confirmed present and queryable after the process exited |
-| 8 | Interrupted acquisition followed by successful resumption | **Met, live-demonstrated** | A real 3-chunk GBPUSD H1 acquisition killed mid-run with `timeout 3` (not a mock) after 2 of 3 chunks; rerunning the identical command produced `1 ok, 2 skipped_already_acquired` |
-| 9 | Duplicate acquisition without duplicate stored records | **Met, live-demonstrated** | Same EURUSD H4 range acquired twice; second call reported `0 ok, 1 skipped_already_acquired`; `validate_dataset` confirmed `duplicate_timestamps: 0` |
-| 10 | Retrieval of stored data for a specified pair, timeframe and date range | **Met, live-demonstrated** | `query_range('EURUSD', 'H4', 2026-11-03, 2026-11-05)` returned exactly the matching real OHLCV rows |
-| 11 | Automated dataset validation and manifest generation | **Met, live-demonstrated** | `validate_dataset()` correctly identified the real weekend-closure gap in the EURUSD sample without being told where to look; `manifest.json` (25 entries after the demonstrations) is reproducible JSON with no credentials in it |
-| 12 | Successful acquisition and validation of the seven-pair pilot dataset | **Met** | `ALPHA_PILOT_DATA_VALIDATION_REPORT.md` — 385 bars/pair × 7 pairs, 0 duplicates, monotonic, 12 correctly-classified weekly closures per pair, 0 request errors |
+| WP9 | Atomic writes, interruption safety | **Met** | `test_atomic_write_leaves_original_file_untouched_if_the_write_fails` + the crash-mid-write design (`_atomic_write_parquet`) |
+| WP9 | Partition verification before trust | **Met** | `_verify_partition()`; corrupted-partition test; 1,282/1,282 real WP10 chunks verified `ok`, zero `ok_unverified` |
+| WP9 | Leading/internal/trailing gap detection | **Met** | `detect_boundary_gaps()`, tested and used live in WP10's manifest entries |
+| WP9 | Ordering validated before sorting | **Met** | `validate_raw_candles()`'s monotonicity check + test |
+| WP9 | Identical vs. conflicting duplicates | **Met** | `conflicts.json` mechanism + two dedicated tests |
+| WP9 | Schema/price/boundary validation | **Met** | `validate_raw_candles()`; caught and fixed a real grid-alignment false-positive on live data (22:00 UTC anchor) |
+| WP9 | Session-based gap classification | **Met** | `_classify_gap_session()` reusing `measurement.py`; confirmed on all sampled WP10 gaps (100% `weekend_closure`, zero `unexplained_gap`) |
+| WP9 | Stored-dataset fingerprints | **Met** | `fetched_content_sha256` + `stored_content_sha256`, both present on every manifest entry |
+| WP9 | Regression tests | **Met** | 9 new tests (16 total in `test_data_platform.py`) |
+| WP9 | Dependency/credential-free test env | **Met** | `oandapyV20==0.7.2` confirmed identical on both hosts; all 17 data-platform tests run fully mocked |
+| WP10 | 5-year H4+H1, 7 pairs, depth-verified first | **Met** | Direct depth probe for all 7 pairs before acquisition; 1,282 chunks, 0 errors, 24MB total |
+| WP10 | M15/M5/M1 representative pilot | **Met** | 357 chunks, 0 errors, 24MB combined |
+| WP10 | Targeted (not indiscriminate) S5/M30 | **Met** | M30 acquired narrowly, 300 individual signal-scoped requests for Control A only; no multi-year S5 pull |
+| WP11 | Frozen protocol, chronological split resolved | **Met** | `ALPHA_FROZEN_RESEARCH_PROTOCOL.md` — untouched period redefined as prospective, not a historical slice |
+| WP12 | Canonical reproduction, exact source | **Met** | `canonical_reproduction.py` imports the real `technical_score`/`combine_signal`/`src/spreads.py`, unmodified |
+| WP12 | Parity against the 14 known signals | **Met** | 14/14 exact direction+score match |
+| WP12 | Discrepancies documented and reconciled | **Met** | Entry-price delta fully explained (flagged substitution); two real bugs found and fixed mid-phase, both documented |
+| WP13 | Controls A/B/C executed | **Met** | 300 / 1,684 / 1,684 instances respectively |
+| WP13 | Seeded, reproducible benchmarks | **Met** | `run_benchmarks.py`, seed `20261204`, both E and D |
+| WP14 | Funnel, outcome, cost-sensitivity reporting | **Partially met — see below** | |
 
-## Explicitly distinguishing real functionality from simulated behaviour
+## Explicitly unmet or partially met requirements
 
-- Criteria 6–11 were run **against the real OANDA practice API and the real filesystem** on the droplet,
-  not a mock provider or an in-memory stub. The mocked unit tests in `test_data_platform.py` exist
-  separately, for fast regression coverage on every future code change — they are not cited as the
-  evidence for any row in the table above.
-- Criterion 8's interruption was a **real process kill** (`timeout 3`), not a simulated exception raised
-  inside a test. A mocked-interruption test also exists (`test_interrupted_acquisition_resumes_from_where_it_left_off`)
-  for fast regression coverage, again not cited as the primary evidence here.
-- S5 (execution-granularity) acquisition is **not** part of `data_platform.py`'s own demonstrated
-  capability by design (see `ALPHA_DATA_PLATFORM_ARCHITECTURE.md`'s explicit scope limits) — S5
-  functionality was separately, extensively, and repeatedly demonstrated live in this project via
-  `OandaPracticeSource` (Phase 0A/0B, WP5A), which remains the correct tool for targeted S5 pulls. This
-  report does not claim `data_platform.py` itself handles S5 at platform scale, and no criterion above
-  requires it to.
+- **WP14's full breakdown list is not fully delivered.** Maximum drawdown, holding-duration
+  distribution, pair-level and session-level breakdowns, monthly/annual performance, and
+  correlation-adjusted effective sample size were **not computed** in this pass. This is stated as an
+  unmet requirement, not silently dropped — see `ALPHA_HISTORICAL_PERFORMANCE_REPORT.md`'s own explicit
+  note. Reason: session-length and resource constraints, and a judgment that further granular
+  performance slicing, once the central ~50%/no-edge finding was established, risked drifting toward
+  strategy-refinement analysis this phase's scope explicitly prohibits.
+- **Control A ran on a 300-signal sample, not the full ~1,722-signal authorised population.** Explicitly
+  scoped and flagged throughout (`run_control_a.py`'s own docstring, `ALPHA_HISTORICAL_PERFORMANCE_REPORT.md`),
+  for resource reasons (one live, uncached request per signal). The sample's result (50.6% win rate) is
+  consistent with Control B's full-population result (50.3%), which partially mitigates but does not
+  eliminate this limitation.
+- **Correlation-aware effective sample size was specified in WP11 but not computed in WP14.** The
+  reported trade counts (300 / 523 / 1,684) are nominal, not yet adjusted for concurrent correlated
+  signals across pairs.
+- **Two real bugs were found and fixed mid-phase** (an entry-time field mislabeling, and no_trade
+  inclusion in the fired-signal count) — both caught via implausible results (an exact 0.0% horizon
+  accuracy, and a 14.8% win rate at confirmed 1:1 R:R), investigated before being reported, and fixed
+  with the full pipeline rerun. Documented in full in the relevant commit messages and
+  `ALPHA_HISTORICAL_PERFORMANCE_REPORT.md`/`ALPHA_CANONICAL_REPRODUCTION_REPORT.md` — not hidden.
 
-## Unmet criteria
+## No production, strategy, V2, or V3 changes; no order placement; no paid data; no persistent service
+## activation
 
-**None of the twelve mandatory criteria are unmet.** Scope limits that are *not* failures, stated
-explicitly per the instruction to report these rather than let them pass silently:
-- The 90-day pilot (criterion 12) covers H4 only, not the full H1–M1 sweep — justified in
-  `ALPHA_PILOT_DATA_VALIDATION_REPORT.md` (H4 is the canonical strategy's own timeframe; finer
-  granularities' feasibility was separately established via direct OANDA depth probes in WP5, not
-  re-acquired at pilot scale).
-- Point-in-time PESTLE/fundamental data inventory (part of WP5's original scope) concluded
-  **not available** for historical reconstruction — reported as a limitation, not worked around by
-  assuming present-day evidence applies retroactively, per the explicit instruction.
+Confirmed throughout: every droplet operation used the isolated scratch directory; `pyarrow` was
+installed as a dependency (as in Phase 1); `performance_scorer.py` and `src/combiner.py`/`src/spreads.py`
+were used by read-only MD5-verified copy, never edited; all acquisition was OANDA practice API (free,
+already approved); no systemd service was started, stopped, or reconfigured; all background acquisition
+processes exited on completion, nothing left running persistently.
