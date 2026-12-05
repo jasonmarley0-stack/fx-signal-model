@@ -70,7 +70,7 @@ Supersedes the Phase 2 manifest for everything Phase 3 touched (history on branc
 
 ## Data
 
-OANDA practice mid-price candles, 7 pairs: H4/H1 2021-12-05 → 2026-12-03; M15/M5/M1 pilot 2026-11-04 → 2026-12-03 (30 days). Stored as partitioned Parquet in `alpha_phase0a/data_platform/parquet/` (24 MB, committed to the repository, manifest `manifest.json`; Phase 2 manifest lists its fingerprints). **The zip does not re-bundle the Parquet data** (it is in git); it bundles code, tests, outputs, reports and this evidence. No data was acquired in Phase 3.
+OANDA practice mid-price candles, 7 pairs: H4/H1 2021-12-05 → 2026-12-03; M15/M5/M1 pilot 2026-11-04 → 2026-12-03 (30 days). Stored as partitioned Parquet in `alpha_phase0a/data_platform/parquet/` (24 MB, committed to the repository, manifest `manifest.json`; Phase 2 manifest lists its fingerprints). **The zip does not re-bundle the Parquet data** (it is in git); it bundles code (including the read-only `src/` modules the research code imports), tests, outputs, reports and this evidence; unzip, supply the Parquet from git, and run the tests from the zip root. No data was acquired in Phase 3.
 
 ## Reproduction
 
