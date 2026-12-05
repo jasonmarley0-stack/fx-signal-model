@@ -1,0 +1,75 @@
+{
+  "convention": {
+    "id": "CSC",
+    "version": "1.0.0"
+  },
+  "data_required": "H1 mid candles aggregated to NY trading-day bars. Warm-up 61 trading days.",
+  "entry_eligibility": "CSC entry rule and pair-lock.",
+  "execution_price": "Long at ask, short at bid, modelled spread per CSC.",
+  "expected_costs": "Same spread arithmetic as TC-1 (about 0.006-0.013 R at p50; 0.022-0.140 R static). Financing over about five trading days; direction-dependent.",
+  "fails_when": "Reversals, regime changes, event-driven shocks that end the trend; shallow trends that merely oscillate.",
+  "family": "trend_continuation",
+  "holding_and_exit": "Time exit at 18:00 New York on the 5th valid trading day after entry. Stop 2.0 x ATR14 from Stage 2.",
+  "hypothesis": "Within an established trend, a closing retracement of at least one ATR from the 5-day closing extreme is followed, over the next five trading days, by resumption of the trend, before costs.",
+  "id": "TC-2",
+  "minimum_sample": "Stage 1 requires at least 150 fired and entered signals and an effective sample size of at least 100; otherwise the outcome is INCONCLUSIVE_UNDERPOWERED, which does not advance and is never rescued by loosening the rule. Stage 3 folds with fewer than 20 trades are uninformative. Stage 4 requires an effective sample size of at least 500 prospective trades, whose calendar duration is not assumed. Ceiling: about 940 decision days per pair in the Stage 1-3 window after a 61-day warm-up; the joint trend-and-pullback event is expected to be rare, so INCONCLUSIVE_UNDERPOWERED is a real possibility and is an acceptable outcome.",
+  "name": "Pullback continuation inside an established 60-day trend",
+  "parameters": {
+    "horizon_days": 5,
+    "pullback_depth_atr": 1.0,
+    "pullback_window_days": 5,
+    "sigma_window_days": 60,
+    "trend_lookback_days": 60,
+    "trend_z_threshold": 1.0
+  },
+  "point_in_time": "Daily bars closed at the 17:00 New York decision instant only.",
+  "primary_benchmark": "E_timing (same pair, same direction, same half-year).",
+  "primary_metric": "Stage 1: mean gross signed R at 5 trading days. Stage 2: net profit factor and net mean R.",
+  "prior_exposure_disclosure": "The programme previously examined canonical A3 (H4 trend-plus-pattern, 4-30 hour horizons) and a naive H1 MA20/50 trend benchmark and found no measurable edge over 2021-12-05..2026-06-04. That is research exposure to short-horizon trend-following behaviour in the same price history. This hypothesis uses daily bars and a multi-day horizon, a different measurement scale, but its outcomes are not independent of that history. All Stage 1-3 results will be labelled research-exposed. No outcome of this hypothesis has been computed, inspected or estimated in specification development; parameter values are conventional units stated with their rationale, not tuned to any data.",
+  "rationale_economic": "Persistent flows can retrace temporarily as short-term participants take profit or provide liquidity; if the underlying driver persists the retracement is transient and the trend resumes from a better price. The opposing hypothesis, that a retracement marks trend failure, is what the test can reject or support.",
+  "rationale_statistical": "Conditioning on both trend strength and a retracement depth defines a narrow, interpretable event. Its incremental value over the trend state alone is measured by a named secondary benchmark.",
+  "references": [
+    "Moskowitz, Ooi and Pedersen (2012), Time series momentum, Journal of Financial Economics",
+    "Park and Irwin (2007), What do we know about the profitability of technical analysis?, Journal of Economic Surveys"
+  ],
+  "references_note": "Orientation only, listed from memory of the literature; must be verified against the primary sources before any claim relies on them. No performance figure is quoted.",
+  "rejection_criteria": "Reject at Stage 1 on any CSC stage1 failure (labels REJECT_NO_EFFECT, REJECT_BELOW_COST, INCONCLUSIVE_UNDERPOWERED), and record REJECT_REVERSE_EFFECT if Delta < 0 with a Holm-adjusted p below 0.05 (never converted into a reversed strategy). Reject at Stage 2 or Stage 3 on any CSC criterion. Also reject if the pullback condition does not add value over the trend-state-only secondary benchmark at Stage 1 in point estimate (descriptive flag, reported to management, not a rejection by itself).",
+  "risk_normalisation": "1R = D = 2.0 x ATR14 at decision.",
+  "secondary_benchmark": "Descriptive only: fresh entries of the 60-day trend state alone, without the pullback requirement.",
+  "sensitivity": [
+    {
+      "parameter": "trend_lookback_days",
+      "values": [
+        40,
+        60,
+        90
+      ]
+    },
+    {
+      "parameter": "pullback_depth_atr",
+      "values": [
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "parameter": "horizon_days",
+      "values": [
+        5,
+        10
+      ]
+    }
+  ],
+  "signal": [
+    "z60_d = ln(C_d / C_{d-60}) / (sigma60_d * sqrt(60))",
+    "Up-trend pullback depth: P_up_d = (max(C_{d-4..d}) - C_d) / ATR14_d; down-trend: P_dn_d = (C_d - min(C_{d-4..d})) / ATR14_d",
+    "S_d = +1 if z60_d >= +1.0 and P_up_d >= 1.0; S_d = -1 if z60_d <= -1.0 and P_dn_d >= 1.0; otherwise 0",
+    "Fires on fresh transitions per CSC; direction = S_d (the direction of the trend)"
+  ],
+  "statistics": "Unit of analysis: one signal-trade. Stage 1 primary comparison: Delta = mean over signals of (gross R minus the benchmark expectation e_i) at the primary horizon, on the Stage 1-3 window 2021-12-05..2026-06-04; two-sided paired moving-block-bootstrap p-value (5-day blocks over calendar days, 10,000 resamples, seed 20261206), Holm-adjusted across the Stage 1 family of 8 primary comparisons. Also reported: 95% interval, variance-ratio effective sample size, block-length sensitivity (1, 2, 3, 5, 10, 20 days), Benjamini-Hochberg q (descriptive). ",
+  "status_note": "Specification text. Becomes binding only after Gate E approval; any later change requires a new version and a new SHA-256.",
+  "timeframe_and_cadence": "Daily bars; one decision per pair per trading day at 17:00 America/New_York, Monday to Thursday.",
+  "version": "1.0.0",
+  "works_when": "Strong trends with orderly pullbacks and persistent drivers."
+}

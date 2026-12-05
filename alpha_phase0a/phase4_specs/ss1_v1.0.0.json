@@ -1,0 +1,73 @@
+{
+  "convention": {
+    "id": "CSC",
+    "version": "1.0.0"
+  },
+  "data_required": "H1 mid candles for EURUSD, GBPUSD, USDCHF. No daily-warm-up beyond the 14-day ATR used for R.",
+  "entry_eligibility": "Scheduled entry bar must exist (open within 60 s of 08:00 London) else missed_entry; no added 60-minute buffer because the schedule is known in advance; one trade per pair per day.",
+  "execution_price": "Short at bid, long at ask at the scheduled open, modelled spread per CSC. Opening-hour spread is the key cost uncertainty.",
+  "expected_costs": "One full modelled spread per round trip, about 0.006-0.013 R at p50 spreads (0.022-0.140 R static); negligible financing (intraday, no roll). Because the expected gross effect is small in R, cost dominance is the principal risk.",
+  "fails_when": "Event-driven sessions, USD-trend-dominated days, DST-mismatch weeks that shift the London/New York overlap, thin holiday sessions.",
+  "family": "session_behaviour",
+  "holding_and_exit": "Time exit at the open of the H1 bar starting 13:00 London time (5 hours). Stop 2.0 x ATR14 from Stage 2 (not expected to be reached intraday).",
+  "hypothesis": "During the five hours from 08:00 to 13:00 London time, EUR, GBP and CHF depreciate against the USD on average relative to other equally long windows in the same trading day, before costs.",
+  "id": "SS-1",
+  "minimum_sample": "Stage 1 requires at least 150 fired and entered signals and an effective sample size of at least 100; otherwise the outcome is INCONCLUSIVE_UNDERPOWERED, which does not advance and is never rescued by loosening the rule. Stage 3 folds with fewer than 20 trades are uninformative. Stage 4 requires an effective sample size of at least 500 prospective trades, whose calendar duration is not assumed. Ceiling: 3 pairs x about 1,170 trading days = about 3,500 windows; the effective sample size is far smaller because the three pairs and adjacent days are dependent.",
+  "name": "European-hours depreciation of EUR, GBP and CHF against USD",
+  "parameters": {
+    "directions": {
+      "EURUSD": "short",
+      "GBPUSD": "short",
+      "USDCHF": "long"
+    },
+    "hold_hours": 5,
+    "pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "USDCHF"
+    ],
+    "window_end_london": "13:00",
+    "window_start_london": "08:00"
+  },
+  "point_in_time": "The schedule is fixed in advance and uses no market information; R uses ATR14 of the most recent closed NY trading day.",
+  "primary_benchmark": "E_placebo_window: mean signed R of the 9 admissible same-length windows of the same pair and direction in the same NY trading day (start hours 23:00, 00:00, 01:00, 02:00, 03:00, 13:00, 14:00, 15:00, 16:00 London).",
+  "primary_metric": "Stage 1: mean gross signed R of the 5-hour window. Stage 2: net profit factor and net mean R.",
+  "prior_exposure_disclosure": "A3 results (including A3 session-slot breakdowns) were examined, but no signal of this hypothesis was ever computed. The seven-pair H1 history has been read by the programme for A3 and benchmark purposes, so all Stage 1-3 results are research-exposed and cannot qualify a candidate. No outcome of this hypothesis has been computed, inspected or estimated in specification development; parameter values are conventional units stated with their rationale, not tuned to any data.",
+  "rationale_economic": "Intraday FX return patterns related to local trading hours have been documented: a currency tends to depreciate during its own home-market hours and appreciate during foreign hours, attributed to the timing of customer flows. The effect is reported to be small in size; the cost arithmetic makes success unlikely, and this hypothesis is included mainly to eliminate a plausible session story cheaply at Stage 1.",
+  "rationale_statistical": "Because the direction is fixed in calendar time rather than signalled, the correct null is other windows of equal length in the same day (a placebo-window benchmark), not zero: a fixed-direction USD trend over 2021-2026 would otherwise be mistaken for a session effect.",
+  "references": [
+    "Breedon and Ranaldo (2013), Intraday patterns in FX returns and order flow, Journal of Money, Credit and Banking",
+    "Andersen and Bollerslev (1997), Intraday periodicity and volatility persistence in financial markets, Journal of Empirical Finance"
+  ],
+  "references_note": "Orientation only, listed from memory of the literature; must be verified against the primary sources before any claim relies on them. No performance figure is quoted.",
+  "rejection_criteria": "Reject at Stage 1 on any CSC stage1 failure (labels REJECT_NO_EFFECT, REJECT_BELOW_COST, INCONCLUSIVE_UNDERPOWERED), and record REJECT_REVERSE_EFFECT if Delta < 0 with a Holm-adjusted p below 0.05 (never converted into a reversed strategy). Reject at Stage 2 or Stage 3 on any CSC criterion. Also reject if the Stage 1 effect depends on a single pair, or if it does not exceed the mean modelled round-trip cost (REJECT_BELOW_COST).",
+  "risk_normalisation": "1R = D = 2.0 x ATR14 of the most recent closed NY trading day; the expected move in a 5-hour window is a small fraction of 1R.",
+  "secondary_benchmark": "Descriptive only: the same windows with the opposite direction.",
+  "sensitivity": [
+    {
+      "parameter": "window_start_london",
+      "values": [
+        "07:00",
+        "08:00",
+        "09:00"
+      ]
+    },
+    {
+      "parameter": "hold_hours",
+      "values": [
+        3,
+        5,
+        7
+      ]
+    }
+  ],
+  "signal": [
+    "No signal: each Monday-Friday trading day, enter the stated direction at the open of the H1 bar starting 08:00 Europe/London and exit at the open of the H1 bar starting 13:00 Europe/London",
+    "Direction: short EURUSD, short GBPUSD, long USDCHF (i.e. short the European home currency against USD in every case)"
+  ],
+  "statistics": "Unit of analysis: one signal-trade. Stage 1 primary comparison: Delta = mean over signals of (gross R minus the benchmark expectation e_i) at the primary horizon, on the Stage 1-3 window 2021-12-05..2026-06-04; two-sided paired moving-block-bootstrap p-value (5-day blocks over calendar days, 10,000 resamples, seed 20261206), Holm-adjusted across the Stage 1 family of 8 primary comparisons. Also reported: 95% interval, variance-ratio effective sample size, block-length sensitivity (1, 2, 3, 5, 10, 20 days), Benjamini-Hochberg q (descriptive). Pairs on the same day share the USD factor; the calendar-day block bootstrap treats them as one cluster.",
+  "status_note": "Specification text. Becomes binding only after Gate E approval; any later change requires a new version and a new SHA-256.",
+  "timeframe_and_cadence": "H1 bars; one trade per pair per Monday-Friday trading day at the scheduled London times.",
+  "version": "1.0.0",
+  "works_when": "Persistent home-hours customer flow; stable intraday seasonality."
+}
