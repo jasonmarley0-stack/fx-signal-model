@@ -1,0 +1,252 @@
+{
+  "family_size": 33,
+  "n_levels_total_development": 41,
+  "unadjusted_p_lt_0.05_observed": 1,
+  "unadjusted_p_lt_0.05_expected_under_null": 1.6500000000000001,
+  "min_unadjusted_p": 0.0302,
+  "min_holm_p": 0.9966,
+  "min_bh_q": 0.495,
+  "n_dev_survivors_after_holm": 0,
+  "survivors": [],
+  "tercile_cut_points_from_development": {
+    "tech_score_magnitude": [
+      0.5,
+      0.5
+    ],
+    "trend_strength": [
+      0.4795658853154257,
+      1.0403638031309002
+    ],
+    "spread_to_atr": [
+      0.19879989731287961,
+      0.38481597945656826
+    ]
+  },
+  "best_and_worst_unadjusted_levels_EXPLORATORY": {
+    "lowest_p": [
+      {
+        "dimension": "trend_strength",
+        "level": "high",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 271,
+        "mean_r30": 0.16429460722468836,
+        "ci_low": 0.01613879292091222,
+        "ci_high": 0.3028120988278102,
+        "p_two_sided": 0.0302,
+        "n_day_clusters": 162,
+        "effective_sample_size": 183.73148184009946,
+        "accuracy_30h": 0.5239852398523985,
+        "median_r30": 0.013513513513542031,
+        "p_holm": 0.9966,
+        "q_bh": 0.495
+      },
+      {
+        "dimension": "trend_alignment_20bar",
+        "level": "opposed",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 80,
+        "mean_r30": 0.17704270292239405,
+        "ci_low": -0.0020643620193866556,
+        "ci_high": 0.35777354189778204,
+        "p_two_sided": 0.0514,
+        "n_day_clusters": 70,
+        "effective_sample_size": 68.63095215295688,
+        "accuracy_30h": 0.575,
+        "median_r30": 0.12010141595753346,
+        "p_holm": 1.0,
+        "q_bh": 0.495
+      },
+      {
+        "dimension": "day_of_week",
+        "level": "Tuesday",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 206,
+        "mean_r30": 0.14212778715505028,
+        "ci_low": -0.0026253286418899914,
+        "ci_high": 0.29364568318142653,
+        "p_two_sided": 0.0546,
+        "n_day_clusters": 94,
+        "effective_sample_size": 156.4625821050271,
+        "accuracy_30h": 0.5339805825242718,
+        "median_r30": 0.027483720153610253,
+        "p_holm": 1.0,
+        "q_bh": 0.495
+      }
+    ],
+    "highest_mean": [
+      {
+        "dimension": "pair",
+        "level": "EURUSD",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 125,
+        "mean_r30": 0.23804964712346216,
+        "ci_low": -0.06668171299895688,
+        "ci_high": 0.5223747917130958,
+        "p_two_sided": 0.1224,
+        "n_day_clusters": 109,
+        "effective_sample_size": 98.39657035410882,
+        "accuracy_30h": 0.584,
+        "median_r30": 0.18648648648650795,
+        "p_holm": 1.0,
+        "q_bh": 0.5770285714285714
+      },
+      {
+        "dimension": "trend_alignment_20bar",
+        "level": "opposed",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 80,
+        "mean_r30": 0.17704270292239405,
+        "ci_low": -0.0020643620193866556,
+        "ci_high": 0.35777354189778204,
+        "p_two_sided": 0.0514,
+        "n_day_clusters": 70,
+        "effective_sample_size": 68.63095215295688,
+        "accuracy_30h": 0.575,
+        "median_r30": 0.12010141595753346,
+        "p_holm": 1.0,
+        "q_bh": 0.495
+      },
+      {
+        "dimension": "trend_strength",
+        "level": "high",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 271,
+        "mean_r30": 0.16429460722468836,
+        "ci_low": 0.01613879292091222,
+        "ci_high": 0.3028120988278102,
+        "p_two_sided": 0.0302,
+        "n_day_clusters": 162,
+        "effective_sample_size": 183.73148184009946,
+        "accuracy_30h": 0.5239852398523985,
+        "median_r30": 0.013513513513542031,
+        "p_holm": 0.9966,
+        "q_bh": 0.495
+      }
+    ],
+    "lowest_mean": [
+      {
+        "dimension": "day_of_week",
+        "level": "Thursday",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 132,
+        "mean_r30": -0.06840433908359331,
+        "ci_low": -0.2719511352482597,
+        "ci_high": 0.1266201758457947,
+        "p_two_sided": 0.507,
+        "n_day_clusters": 83,
+        "effective_sample_size": 114.7456089296805,
+        "accuracy_30h": 0.45454545454545453,
+        "median_r30": -0.035840707964600774,
+        "p_holm": 1.0,
+        "q_bh": 0.7746750000000001
+      },
+      {
+        "dimension": "pair",
+        "level": "NZDUSD",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 122,
+        "mean_r30": -0.038710176306835355,
+        "ci_low": -0.10005658280922405,
+        "ci_high": 0.01972858773893506,
+        "p_two_sided": 0.201,
+        "n_day_clusters": 112,
+        "effective_sample_size": 94.75332825660608,
+        "accuracy_30h": 0.45901639344262296,
+        "median_r30": -0.04622641509434221,
+        "p_holm": 1.0,
+        "q_bh": 0.6093999999999999
+      },
+      {
+        "dimension": "session_slot",
+        "level": "slot_18_new_york",
+        "period": "development",
+        "status": "tested_in_family",
+        "n": 144,
+        "mean_r30": -0.020712349709386554,
+        "ci_low": -0.21380763340626086,
+        "ci_high": 0.1649621475622682,
+        "p_two_sided": 0.825,
+        "n_day_clusters": 97,
+        "effective_sample_size": 106.14274262282638,
+        "accuracy_30h": 0.5069444444444444,
+        "median_r30": 0.009270440251558067,
+        "p_holm": 1.0,
+        "q_bh": 0.95431875
+      }
+    ]
+  },
+  "validation_examined_levels": 0,
+  "level_counts_by_dimension": {
+    "pair": {
+      "AUDUSD": 120,
+      "EURUSD": 125,
+      "GBPUSD": 111,
+      "NZDUSD": 122,
+      "USDCAD": 105,
+      "USDCHF": 119,
+      "USDJPY": 111
+    },
+    "direction": {
+      "long": 429,
+      "short": 384
+    },
+    "tech_score_magnitude": {
+      "low": 813
+    },
+    "session_slot": {
+      "slot_02_asia": 103,
+      "slot_06_asia_london_open": 128,
+      "slot_10_london": 192,
+      "slot_14_london_ny_overlap": 155,
+      "slot_18_new_york": 144,
+      "slot_22_rollover_asia_open": 91
+    },
+    "volatility_regime": {
+      "high": 252,
+      "low": 319,
+      "mid": 219,
+      "unavailable": 23
+    },
+    "trend_strength": {
+      "high": 271,
+      "low": 271,
+      "mid": 271
+    },
+    "trend_alignment_20bar": {
+      "aligned": 733,
+      "flat": 0,
+      "opposed": 80
+    },
+    "momentum_6bar": {
+      "aligned": 781,
+      "opposed": 32
+    },
+    "spread_to_atr": {
+      "high": 271,
+      "low": 271,
+      "mid": 271
+    },
+    "day_of_week": {
+      "Monday": 230,
+      "Thursday": 132,
+      "Tuesday": 206,
+      "Wednesday": 245
+    },
+    "calendar_year": {
+      "2021": 5,
+      "2022": 263,
+      "2023": 294,
+      "2024": 251,
+      "2025": 0,
+      "2026": 0
+    }
+  }
+}

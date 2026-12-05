@@ -1,0 +1,347 @@
+{
+  "variants": {
+    "full_canonical": {
+      "weights": {
+        "orb": 0.5,
+        "trend": 0.3,
+        "pattern": 0.2
+      },
+      "n_fired_all_periods": 1897,
+      "dev_n_signals": 813,
+      "dev_n_eligible_any_horizon": 1126,
+      "dev_accuracy_4h": 0.49822380106571934,
+      "dev_accuracy_12h": 0.51953125,
+      "dev_accuracy_30h": 0.5166051660516605,
+      "status": "tested",
+      "dev_mean_r30": 0.06133603752491436,
+      "dev_ci_low": -0.02965026207783363,
+      "dev_ci_high": 0.1480331478750756,
+      "dev_p": 0.1786,
+      "dev_ess": 473.6646939962187,
+      "dev_day_clusters": 385,
+      "dev_p_holm": 1.0,
+      "credible_candidate": false
+    },
+    "orb_only": {
+      "weights": {
+        "orb": 1.0,
+        "trend": 0.0,
+        "pattern": 0.0
+      },
+      "n_fired_all_periods": 0,
+      "dev_n_signals": 0,
+      "status": "no_signals_ever_fire"
+    },
+    "trend_only": {
+      "weights": {
+        "orb": 0.0,
+        "trend": 1.0,
+        "pattern": 0.0
+      },
+      "n_fired_all_periods": 4524,
+      "dev_n_signals": 1954,
+      "dev_n_eligible_any_horizon": 2657,
+      "dev_accuracy_4h": 0.5069627399322544,
+      "dev_accuracy_12h": 0.503513848697809,
+      "dev_accuracy_30h": 0.5040941658137155,
+      "status": "tested",
+      "dev_mean_r30": 0.02228516141536184,
+      "dev_ci_low": -0.040533063647363664,
+      "dev_ci_high": 0.08425519675940939,
+      "dev_p": 0.493,
+      "dev_ess": 853.7041682383173,
+      "dev_day_clusters": 544,
+      "minus_full_diff": -0.03905087610955254,
+      "minus_full_ci_low": -0.09805661909035877,
+      "minus_full_ci_high": 0.02223307737877142,
+      "minus_full_p": 0.2042,
+      "dev_p_holm": 1.0,
+      "minus_full_p_holm": 0.7290000000000001,
+      "credible_candidate": false
+    },
+    "pattern_only": {
+      "weights": {
+        "orb": 0.0,
+        "trend": 0.0,
+        "pattern": 1.0
+      },
+      "n_fired_all_periods": 11870,
+      "dev_n_signals": 5263,
+      "dev_n_eligible_any_horizon": 6919,
+      "dev_accuracy_4h": 0.5044810638912981,
+      "dev_accuracy_12h": 0.49882389838482044,
+      "dev_accuracy_30h": 0.5048451453543606,
+      "status": "tested",
+      "dev_mean_r30": 0.005842555978251695,
+      "dev_ci_low": -0.0193294115981957,
+      "dev_ci_high": 0.030465009074872203,
+      "dev_p": 0.6534,
+      "dev_ess": 5124.13731746439,
+      "dev_day_clusters": 614,
+      "minus_full_diff": -0.05549348154666266,
+      "minus_full_ci_low": -0.1342169477225557,
+      "minus_full_ci_high": 0.026344297910845593,
+      "minus_full_p": 0.1816,
+      "dev_p_holm": 1.0,
+      "minus_full_p_holm": 0.7290000000000001,
+      "credible_candidate": false
+    },
+    "loo_zero_no_orb": {
+      "weights": {
+        "orb": 0.0,
+        "trend": 0.3,
+        "pattern": 0.2
+      },
+      "n_fired_all_periods": 1897,
+      "dev_n_signals": 813,
+      "dev_n_eligible_any_horizon": 1126,
+      "dev_accuracy_4h": 0.49822380106571934,
+      "dev_accuracy_12h": 0.51953125,
+      "dev_accuracy_30h": 0.5166051660516605,
+      "status": "tested",
+      "dev_mean_r30": 0.06133603752491436,
+      "dev_ci_low": -0.02965026207783363,
+      "dev_ci_high": 0.1480331478750756,
+      "dev_p": 0.1786,
+      "dev_ess": 473.6646939962187,
+      "dev_day_clusters": 385,
+      "minus_full_diff": 0.0,
+      "minus_full_ci_low": 0.0,
+      "minus_full_ci_high": 0.0,
+      "minus_full_p": 1.0,
+      "dev_p_holm": 1.0,
+      "minus_full_p_holm": 1.0,
+      "credible_candidate": false
+    },
+    "loo_zero_no_trend": {
+      "weights": {
+        "orb": 0.5,
+        "trend": 0.0,
+        "pattern": 0.2
+      },
+      "n_fired_all_periods": 0,
+      "dev_n_signals": 0,
+      "status": "no_signals_ever_fire"
+    },
+    "loo_zero_no_pattern": {
+      "weights": {
+        "orb": 0.5,
+        "trend": 0.3,
+        "pattern": 0.0
+      },
+      "n_fired_all_periods": 0,
+      "dev_n_signals": 0,
+      "status": "no_signals_ever_fire"
+    },
+    "loo_renorm_no_orb": {
+      "weights": {
+        "orb": 0.0,
+        "trend": 0.6,
+        "pattern": 0.4
+      },
+      "n_fired_all_periods": 12269,
+      "dev_n_signals": 5433,
+      "dev_n_eligible_any_horizon": 7170,
+      "dev_accuracy_4h": 0.5080206444413446,
+      "dev_accuracy_12h": 0.4946824673351565,
+      "dev_accuracy_30h": 0.5039572979937419,
+      "status": "tested",
+      "dev_mean_r30": 0.003116039508738976,
+      "dev_ci_low": -0.02546737767842614,
+      "dev_ci_high": 0.03153463931915596,
+      "dev_p": 0.8348,
+      "dev_ess": 3972.6199038258355,
+      "dev_day_clusters": 615,
+      "minus_full_diff": -0.05821999801617538,
+      "minus_full_ci_low": -0.13355242442891022,
+      "minus_full_ci_high": 0.020376164664752318,
+      "minus_full_p": 0.1458,
+      "dev_p_holm": 1.0,
+      "minus_full_p_holm": 0.7290000000000001,
+      "credible_candidate": false
+    },
+    "loo_renorm_no_trend": {
+      "weights": {
+        "orb": 0.7142857142857143,
+        "trend": 0.0,
+        "pattern": 0.28571428571428575
+      },
+      "n_fired_all_periods": 0,
+      "dev_n_signals": 0,
+      "status": "no_signals_ever_fire"
+    },
+    "loo_renorm_no_pattern": {
+      "weights": {
+        "orb": 0.625,
+        "trend": 0.37499999999999994,
+        "pattern": 0.0
+      },
+      "n_fired_all_periods": 4524,
+      "dev_n_signals": 1954,
+      "dev_n_eligible_any_horizon": 2657,
+      "dev_accuracy_4h": 0.5069627399322544,
+      "dev_accuracy_12h": 0.503513848697809,
+      "dev_accuracy_30h": 0.5040941658137155,
+      "status": "tested",
+      "dev_mean_r30": 0.02228516141536184,
+      "dev_ci_low": -0.040533063647363664,
+      "dev_ci_high": 0.08425519675940939,
+      "dev_p": 0.493,
+      "dev_ess": 853.7041682383173,
+      "dev_day_clusters": 544,
+      "minus_full_diff": -0.03905087610955254,
+      "minus_full_ci_low": -0.09805661909035877,
+      "minus_full_ci_high": 0.02223307737877142,
+      "minus_full_p": 0.2042,
+      "dev_p_holm": 1.0,
+      "minus_full_p_holm": 0.7290000000000001,
+      "credible_candidate": false
+    }
+  },
+  "credible_candidates": [],
+  "validation_examined_variants": [],
+  "validation_results": {},
+  "diagnostics": {
+    "n_development_decision_bars": 31206,
+    "n_with_fresh_30h_price": 23647,
+    "eligibility_nonzero_share": {
+      "orb": 0.0,
+      "trend": 0.22428379157854259,
+      "pattern": 0.24450426200089725
+    },
+    "value_counts": {
+      "orb": {
+        "0.0": 31206
+      },
+      "trend": {
+        "0.0": 24207,
+        "1.0": 3740,
+        "-1.0": 3259
+      },
+      "pattern": {
+        "0.0": 23576,
+        "1.0": 3051,
+        "-1.0": 2879,
+        "0.8": 700,
+        "-0.8": 666,
+        "0.9": 123,
+        "-0.9": 112,
+        "0.25": 27,
+        "-0.25": 26,
+        "-0.2": 22,
+        "0.2": 21,
+        "-0.1": 2,
+        "0.12": 1
+      }
+    },
+    "sign_agreement": {
+      "orb_vs_trend": {
+        "both_nonzero": 0,
+        "agree": 0,
+        "disagree": 0,
+        "only_first_nonzero": 0,
+        "only_second_nonzero": 6999,
+        "neither": 24207
+      },
+      "orb_vs_pattern": {
+        "both_nonzero": 0,
+        "agree": 0,
+        "disagree": 0,
+        "only_first_nonzero": 0,
+        "only_second_nonzero": 7630,
+        "neither": 23576
+      },
+      "trend_vs_pattern": {
+        "both_nonzero": 1479,
+        "agree": 1193,
+        "disagree": 286,
+        "only_first_nonzero": 5520,
+        "only_second_nonzero": 6151,
+        "neither": 18056
+      }
+    },
+    "pearson_corr": {
+      "orb~trend": null,
+      "orb~pattern": null,
+      "trend~pattern": 0.1263169940467206
+    },
+    "spearman_corr": {
+      "orb~trend": null,
+      "orb~pattern": null,
+      "trend~pattern": 0.1252839017028555
+    },
+    "bar_level_aligned_forward_30h_atr": {
+      "orb": {
+        "n_trades": 0,
+        "note": "component (almost) never non-zero -> no estimate"
+      },
+      "trend": {
+        "n_trades": 5175,
+        "point_estimate": 0.03323480879714495,
+        "ci_low": -0.12380455712396035,
+        "ci_high": 0.18658306901738916,
+        "p_two_sided_vs_zero": 0.6916,
+        "effective_sample_size": 644.7522626624967
+      },
+      "pattern": {
+        "n_trades": 5805,
+        "point_estimate": 0.015929838889207123,
+        "ci_low": -0.047458950515044625,
+        "ci_high": 0.07925696354227758,
+        "p_two_sided_vs_zero": 0.633,
+        "effective_sample_size": 4077.250857977524
+      }
+    },
+    "ols_forward_30h_atr_on_components": {
+      "regressors_used": [
+        "trend",
+        "pattern"
+      ],
+      "dropped_constant_regressors": [
+        "orb"
+      ],
+      "n": 23647,
+      "coefficients": {
+        "intercept": {
+          "coef": 0.017643140534000373,
+          "ci_low": -0.03367242928264984,
+          "ci_high": 0.06827380310841275,
+          "p_two_sided": 0.51
+        },
+        "trend": {
+          "coef": 0.030794378733777026,
+          "ci_low": -0.1253741238050589,
+          "ci_high": 0.18730165624948117,
+          "p_two_sided": 0.7213333333333334
+        },
+        "pattern": {
+          "coef": 0.007419228407087747,
+          "ci_low": -0.05644479539973223,
+          "ci_high": 0.0701886303094221,
+          "p_two_sided": 0.83
+        }
+      }
+    },
+    "direction_determining_among_canonical_fired_dev_signals": {
+      "orb": {
+        "n_dev_fired_signals": 1155,
+        "direction_unchanged_share": 1.0,
+        "signal_disappears_share": 0.0,
+        "direction_flips_share": 0.0
+      },
+      "trend": {
+        "n_dev_fired_signals": 1155,
+        "direction_unchanged_share": 0.0,
+        "signal_disappears_share": 1.0,
+        "direction_flips_share": 0.0
+      },
+      "pattern": {
+        "n_dev_fired_signals": 1155,
+        "direction_unchanged_share": 0.0,
+        "signal_disappears_share": 1.0,
+        "direction_flips_share": 0.0
+      }
+    }
+  },
+  "frozen_rule": "dev mean R30 > 0 with Holm-adjusted p < 0.05 across tested variants AND variant-minus-full difference > 0 with Holm-adjusted p < 0.05; only such a variant is then evaluated, once, on VALIDATION evidence"
+}
