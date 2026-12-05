@@ -254,3 +254,18 @@ def test_query_range_dedups_even_if_duplicate_timestamps_exist_on_disk():
                             datetime(2026, 3, 1, tzinfo=timezone.utc))
     assert not result.index.duplicated().any()
     assert len(result) == 4  # not 8
+
+
+def test_query_range_includes_next_month_when_end_is_early_in_that_month_and_start_is_late_in_the_day():
+    """Phase 3 regression: the month cursor kept start's time-of-day, so a query starting at 21:00
+    and ending 05:00 on the 1st of the next month skipped that next month's partition entirely
+    (cursor landed on the 1st at 21:00 > end), silently turning real bars into an evidence gap."""
+    jul = pd.DataFrame({"open": 1.0, "high": 1.001, "low": 0.999, "close": 1.0005},
+                       index=pd.date_range(datetime(2025, 7, 31, 20, tzinfo=timezone.utc), periods=4, freq="1h"))
+    aug = pd.DataFrame({"open": 1.0, "high": 1.001, "low": 0.999, "close": 1.0005},
+                       index=pd.date_range(datetime(2025, 8, 1, 0, tzinfo=timezone.utc), periods=6, freq="1h"))
+    dp._atomic_write_parquet(jul, dp._parquet_path("EURUSD", "H1", "2025-07"))
+    dp._atomic_write_parquet(aug, dp._parquet_path("EURUSD", "H1", "2025-08"))
+    got = dp.query_range("EURUSD", "H1", datetime(2025, 7, 30, 21, tzinfo=timezone.utc),
+                         datetime(2025, 8, 1, 5, tzinfo=timezone.utc))
+    assert len(got) == 4 + 5  # all of July's rows, plus August's 00:00-04:00

@@ -1,0 +1,29 @@
+{
+  "real_signals": {
+    "n": 14,
+    "all_direction_and_score_match": true,
+    "logged_minus_bar_close_seconds": {
+      "min": 27.526825,
+      "median": 192.37625400000002,
+      "max": 1245.364876
+    },
+    "logged_minus_bar_open_seconds_if_bar_close_were_really_the_open": {
+      "min": 14427.526825,
+      "max": 15645.364876
+    },
+    "all_logged_within_30min_after_bar_close": true
+  },
+  "all_signals": {
+    "n": 1897,
+    "distinct_close_minus_open": [
+      "4:00:00"
+    ]
+  },
+  "entry_alignment_all_non_missed_signals": {
+    "n_checked": 1680,
+    "first_H1_bar_starts_exactly_at_bar_close": 1680,
+    "H4_close_equals_close_of_last_H1_bar_before_bar_close_within_0p01R": 1680,
+    "n_with_that_H1_bar": 1680,
+    "max_abs_entry_vs_last_H1_close_in_R": 0.0
+  }
+}

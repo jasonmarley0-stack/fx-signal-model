@@ -325,7 +325,7 @@ def _verify_partition(pair: str, granularity: str, just_written_df: pd.DataFrame
 
 def query_range(pair: str, granularity: str, start: datetime, end: datetime) -> pd.DataFrame:
     months = set()
-    cursor = start.replace(day=1)
+    cursor = start.replace(day=1, hour=0, minute=0, second=0, microsecond=0)
     while cursor <= end:
         months.add(_month_key(cursor))
         cursor = (cursor.replace(day=28) + timedelta(days=4)).replace(day=1)

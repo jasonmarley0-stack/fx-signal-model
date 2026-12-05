@@ -56,3 +56,32 @@ def test_non_overlapping_cis_are_detected():
     a = {"ci_low": -0.1, "ci_high": 0.0}
     b = {"ci_low": 0.5, "ci_high": 0.6}
     assert bb.cis_overlap(a, b) is False
+
+
+def test_mbb_summary_reports_ess_as_variance_ratio_not_cluster_count():
+    import random
+    rng = random.Random(1)
+    rows = [{"bar_close_utc": f"2026-01-{(i // 3) + 1:02d}T00:00:00+00:00", "r": rng.gauss(0, 1)} for i in range(90)]
+    out = bb.mbb_mean_summary(rows, "r", block_days=1, n_resamples=3000)
+    assert out["n_trades"] == 90 and out["n_day_clusters_nonempty"] == 30
+    # i.i.d. data: ESS should land near n_trades, and certainly not equal the 30 clusters by construction
+    assert 50 < out["effective_sample_size"] < 160
+
+
+def test_positively_autocorrelated_days_shrink_ess_as_block_length_grows():
+    # a slow-moving daily level (strong serial dependence) plus noise
+    rows = []
+    for d in range(1, 29):
+        level = 1.0 if d <= 14 else -1.0
+        for k in range(3):
+            rows.append({"bar_close_utc": f"2026-02-{d:02d}T0{k}:00:00+00:00", "r": level + 0.1 * k})
+    short = bb.mbb_mean_summary(rows, "r", block_days=1, n_resamples=3000)
+    long_ = bb.mbb_mean_summary(rows, "r", block_days=7, n_resamples=3000)
+    assert long_["effective_sample_size"] < short["effective_sample_size"]
+    assert (long_["ci_high"] - long_["ci_low"]) > (short["ci_high"] - short["ci_low"])
+
+
+def test_paired_difference_is_near_zero_for_identical_samples():
+    rows = [{"bar_close_utc": f"2026-03-{d:02d}T00:00:00+00:00", "r": float(d % 5)} for d in range(1, 29)]
+    out = bb.paired_day_block_difference(rows, rows, "r", block_days=3, n_resamples=500)
+    assert abs(out["point_difference"]) < 1e-12 and abs(out["ci_low"]) < 1e-9 and abs(out["ci_high"]) < 1e-9
