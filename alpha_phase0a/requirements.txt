@@ -1,0 +1,7 @@
+# Project Alpha research environment (versions used to produce the Gate D results; Python 3.9)
+numpy==2.0.2
+pandas==2.3.3
+pyarrow==21.0.0
+pytest==8.4.2
+oandapyV20==0.7.2   # data acquisition only; every analysis script and test runs offline on the stored Parquet
+# scipy is intentionally NOT required (rank correlations and tests are implemented in-repo)
