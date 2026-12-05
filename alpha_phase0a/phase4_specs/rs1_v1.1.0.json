@@ -1,0 +1,242 @@
+{
+  "amendments": [
+    {
+      "id": 1,
+      "title": "Bootstrap block length for overlapping multi-day returns"
+    },
+    {
+      "id": 2,
+      "title": "Primary statistical test: null-centred paired block bootstrap"
+    },
+    {
+      "id": 3,
+      "title": "Prospective qualification as one pre-specified final evaluation"
+    },
+    {
+      "id": 4,
+      "title": "Daily-bar completeness against expected session evidence"
+    },
+    {
+      "id": 5,
+      "title": "Closure-delayed exits and missed entries need affirmative closure evidence"
+    },
+    {
+      "id": 6,
+      "title": "Risk definition and stop anchor"
+    },
+    {
+      "id": 7,
+      "title": "Primary slippage and financing assumptions; modelled versus observed"
+    },
+    {
+      "id": 8,
+      "title": "Unified outcome categories, coverage and missingness sensitivity"
+    },
+    {
+      "id": 9,
+      "title": "Sample boundaries and purging of complete trade horizons"
+    },
+    {
+      "id": 10,
+      "title": "London / New York daylight-saving mismatch weeks"
+    },
+    {
+      "id": 11,
+      "title": "Stage 3 folds, concentration denominators, negative and near-zero contributions"
+    },
+    {
+      "id": 12,
+      "title": "Literature references verified; family-level versus exact-specification evidence"
+    },
+    {
+      "id": 13,
+      "title": "Prospective qualification feasibility"
+    },
+    {
+      "id": "C-1",
+      "title": "Pair-lock is outcome-independent"
+    },
+    {
+      "id": "C-2",
+      "title": "E_cross_section direction is USD-relative"
+    },
+    {
+      "id": "C-3",
+      "title": "Freshness needs a defined previous state"
+    },
+    {
+      "id": "C-4",
+      "title": "Scheduled exits count weekday dates"
+    },
+    {
+      "id": "C-5",
+      "title": "Mismatch-week trades are retained and flagged"
+    },
+    {
+      "id": "C-6",
+      "title": "E_timing pool excludes the signal's own information window (found by validation)"
+    }
+  ],
+  "convention": {
+    "id": "CSC",
+    "version": "1.1.0"
+  },
+  "data_required": "H1 mid candles of all seven pairs aggregated to NY trading-day bars; no cross rates are used. Warm-up 21 trading days.",
+  "entry_eligibility": "CSC entry rule at Monday 18:00 New York; a leg re-selected in consecutive weeks is closed and re-opened (no netting; costs charged twice); pair-lock to nominal exit applies. A missing entry bar is MISSED_ENTRY only with affirmative closure evidence, otherwise UNRESOLVED_ENTRY_GAP (CSC 1.1.0).",
+  "execution_price": "Long at ask, short at bid, modelled spread per CSC.",
+  "expected_costs": "Same per-leg spread arithmetic as TC-1; two legs per week double the per-week cost; financing over five trading days is direction-dependent. Primary assumptions: slippage 0.5 x spread per fill; financing = policy-rate differential + 1% p.a., adverse; all modelled (evidence grade MODELLED_*), never presented as observed.",
+  "fails_when": "USD-dominated, one-factor markets in which all legs move together; abrupt rotation or risk-off reversals.",
+  "family": "relative_currency_strength",
+  "feasibility": {
+    "duration_reading": "Years needed for 500 effective prospective trades = 500 x design effect / (structural maximum x utilisation). Utilisation 1.0 is unattainable for a signal rule and gives a hard lower bound; durations of years are expected.",
+    "estimated_dependence": "NOT_ESTIMATED; scenario design effects 1.5, 2 and 3 are illustrative (A3 economic baseline: 1.45-1.93). Measured at Stage 1.",
+    "illustrative_qualification_duration": [
+      {
+        "design_effect": 1.5,
+        "illustrative_months": 86.5,
+        "illustrative_years": 7.21,
+        "trades_needed_for_ess_500": 750.0,
+        "utilisation_of_structural_max": 1.0
+      },
+      {
+        "design_effect": 1.5,
+        "illustrative_months": 173.1,
+        "illustrative_years": 14.42,
+        "trades_needed_for_ess_500": 750.0,
+        "utilisation_of_structural_max": 0.5
+      },
+      {
+        "design_effect": 1.5,
+        "illustrative_months": 346.2,
+        "illustrative_years": 28.85,
+        "trades_needed_for_ess_500": 750.0,
+        "utilisation_of_structural_max": 0.25
+      },
+      {
+        "design_effect": 2.0,
+        "illustrative_months": 115.4,
+        "illustrative_years": 9.62,
+        "trades_needed_for_ess_500": 1000.0,
+        "utilisation_of_structural_max": 1.0
+      },
+      {
+        "design_effect": 2.0,
+        "illustrative_months": 230.8,
+        "illustrative_years": 19.23,
+        "trades_needed_for_ess_500": 1000.0,
+        "utilisation_of_structural_max": 0.5
+      },
+      {
+        "design_effect": 2.0,
+        "illustrative_months": 461.5,
+        "illustrative_years": 38.46,
+        "trades_needed_for_ess_500": 1000.0,
+        "utilisation_of_structural_max": 0.25
+      },
+      {
+        "design_effect": 3.0,
+        "illustrative_months": 173.1,
+        "illustrative_years": 14.42,
+        "trades_needed_for_ess_500": 1500.0,
+        "utilisation_of_structural_max": 1.0
+      },
+      {
+        "design_effect": 3.0,
+        "illustrative_months": 346.2,
+        "illustrative_years": 28.85,
+        "trades_needed_for_ess_500": 1500.0,
+        "utilisation_of_structural_max": 0.5
+      },
+      {
+        "design_effect": 3.0,
+        "illustrative_months": 692.3,
+        "illustrative_years": 57.69,
+        "trades_needed_for_ess_500": 1500.0,
+        "utilisation_of_structural_max": 0.25
+      }
+    ],
+    "measured_frequency": "NOT_COMPUTED_PENDING_STAGE1 (to be reported per pair-year from the Stage 1 sample at Gate G)",
+    "structural_maximum_basis": "52 Mondays x 2 legs",
+    "structural_maximum_note": "An upper bound set by the pair-lock or the schedule alone. The realised frequency is determined by the signal rule and has NOT been computed (no hypothesis has been run on real data); it is expected to be a fraction of this bound.",
+    "structural_maximum_trades_per_year": 104.0
+  },
+  "holding_and_exit": "Time exit at 18:00 New York on the 5th valid trading day after entry (the following Monday). Stop 2.0 x ATR14 per leg from Stage 2. A closure-delayed exit requires affirmative closure evidence for every expected hour to the first real open (CSC 1.1.0); otherwise the outcome is unresolved.",
+  "hypothesis": "Over the following five trading days, the currency with the strongest trailing 20-day performance against the equal-weight eight-currency basket outperforms the USD, and the currency with the weakest underperforms it, before costs.",
+  "id": "RS-1",
+  "minimum_sample": "Stage 1 requires at least 150 fired and entered signals and an effective sample size of at least 100; otherwise the outcome is INCONCLUSIVE_UNDERPOWERED, which does not advance and is never rescued by loosening the rule. Stage 3 folds with fewer than 20 trades are uninformative. Stage 4 requires an effective sample size of at least 500 prospective trades, whose calendar duration is not assumed. Ceiling: about 235 Monday decisions times at most 2 legs, i.e. at most about 470 legs in the Stage 1-3 window; effective sample size will be materially smaller because legs on a date share the USD factor. The effective warm-up is one day longer than the longest lookback (clarification C-3). Outcome coverage and benchmark coverage must each be at least 0.95 (INCONCLUSIVE_MISSINGNESS otherwise). Trading-day validity follows CSC 1.1.0 daily_bar_validity: windows containing an INVALID_DATA_LOSS day yield no signal.",
+  "name": "Weekly cross-sectional currency momentum on USD legs",
+  "parameters": {
+    "decision_weekday": "Monday",
+    "horizon_days": 5,
+    "legs_per_side": 1,
+    "lookback_days": 20
+  },
+  "point_in_time": "All seven daily bars closed at the Monday 17:00 New York decision instant.",
+  "primary_benchmark": "E_cross_section: same decision date, K = 100 draws of one of the other six USD pairs with the same USD-relative orientation as the leg (clarification C-2, requires management confirmation); the literal pair-sign reading is descriptive only.",
+  "primary_metric": "Stage 1: mean gross signed R per leg at 5 trading days. Stage 2: net profit factor and net mean R per leg.",
+  "prior_exposure_disclosure": "A3 results (including A3 session-slot breakdowns) were examined, but no signal of this hypothesis was ever computed. The seven-pair H1 history has been read by the programme for A3 and benchmark purposes, so all Stage 1-3 results are research-exposed and cannot qualify a candidate. No outcome of this hypothesis has been computed, inspected or estimated in specification development; parameter values are conventional units stated with their rationale, not tuned to any data.",
+  "rationale_economic": "Cross-sectional currency momentum is described in the literature as a return premium for buying recent winners and selling recent losers, attributed to gradual information diffusion and slow-moving macro adjustment. With only seven USD pairs stored, the strength ranking can be built, but the trades are executable only against the USD; this is an acknowledged limitation and the reason a second relative-strength hypothesis is not proposed.",
+  "rationale_statistical": "Ranking against the basket removes the common USD factor from the selection (but not from the executed USD legs), and the same-date cross-sectional benchmark controls the date-level USD factor in the test.",
+  "references": [
+    "Menkhoff, Sarno, Schmeling and Schrimpf (2012), Currency momentum strategies, Journal of Financial Economics 106(3), 660-684",
+    "Asness, Moskowitz and Pedersen (2013), Value and momentum everywhere, Journal of Finance 68(3), 929-985"
+  ],
+  "references_note": "Verified against bibliographic and abstract records (not full texts). The evidence is family-level, not evidence for this exact specification, which is untested. ",
+  "references_verification": [
+    {
+      "caveat": "Horizons and portfolio construction differ from RS-1; profits reported concentrated in high-spread, high-idiosyncratic-volatility currencies.",
+      "citation": "Menkhoff, Sarno, Schmeling and Schrimpf (2012), Currency momentum strategies, Journal of Financial Economics 106(3), 660-684",
+      "evidence_type": "family-level (cross-sectional currency momentum, monthly portfolios)",
+      "verified": "bibliographic record and abstract"
+    },
+    {
+      "caveat": "Monthly factors; not a weekly one-leg USD-relative strength rule.",
+      "citation": "Asness, Moskowitz and Pedersen (2013), Value and momentum everywhere, Journal of Finance 68(3), 929-985",
+      "evidence_type": "family-level (cross-asset momentum factor including currencies)",
+      "verified": "bibliographic record and abstract"
+    }
+  ],
+  "rejection_criteria": "Reject at Stage 1 on any CSC stage1 failure (labels REJECT_NO_EFFECT, REJECT_BELOW_COST, INCONCLUSIVE_UNDERPOWERED), and record REJECT_REVERSE_EFFECT if Delta < 0 with a Holm-adjusted p below 0.05 (never converted into a reversed strategy). Reject at Stage 2 or Stage 3 on any CSC criterion. Also reject if more than 50 percent of the gross effect is explained by a single currency at Stage 3.",
+  "risk_normalisation": "1R = D = 2.0 x ATR14 per leg at the decision instant; legs are separate trades with equal risk. Leg correlation is reported through the concentration measures. The nominal D is anchored at the entry mid; executable entry-to-stop is D + s/2; spread is charged once (CSC 1.1.0 risk_normalisation).",
+  "secondary_benchmark": "Descriptive only: each USD pair traded weekly in the direction of the sign of its own 20-day return, with no ranking.",
+  "sensitivity": [
+    {
+      "parameter": "lookback_days",
+      "values": [
+        10,
+        20,
+        40
+      ]
+    },
+    {
+      "parameter": "legs_per_side",
+      "values": [
+        1,
+        2
+      ]
+    },
+    {
+      "parameter": "horizon_days",
+      "values": [
+        5,
+        10
+      ]
+    }
+  ],
+  "signal": [
+    "q_c,d = u_c * ln(C^pair(c)_d / C^pair(c)_{d-20}), with u_c = +1 for EURUSD, GBPUSD, AUDUSD, NZDUSD (currency is the base) and u_c = -1 for USDJPY, USDCHF, USDCAD; q_USD,d = 0",
+    "qbar_d = (1/8) * sum over the 8 currencies of q_c,d ; strength S_c,d = q_c,d - qbar_d",
+    "c_max = argmax S_c,d and c_min = argmin S_c,d (ties broken alphabetically)",
+    "Legs: if c_max != USD, buy c_max against USD (buy EURUSD / GBPUSD / AUDUSD / NZDUSD or sell USDJPY / USDCHF / USDCAD); if c_min != USD, sell c_min against USD; if USD is c_max or c_min, only the other leg is traded"
+  ],
+  "statistics": "Unit of analysis: one signal-trade. Stage 1 primary comparison: Delta = mean over resolved signals of (gross R minus the benchmark expectation e_i), tested by the null-centred paired circular moving-block bootstrap of CSC 1.1.0 (pooled calendar-day axis; primary block length L = 7 calendar days from L = max(5, ceil(1.4 x H)); sensitivity 1, 2, 3, 5, 10, 20, 7, 14, 21; 10,000 resamples; seed 20261206), on the Stage 1-3 window 2021-12-05..2026-06-04 with complete trade horizons inside the window. Holm-adjusted across the Stage 1 family of 8 primary comparisons. Also reported: percentile 95% interval, variance-ratio ESS, Benjamini-Hochberg q (descriptive), Monte Carlo error of the benchmark, PASS_FRAGILE flag, outcome and benchmark coverage and the missingness sensitivity.",
+  "status_note": "Specification text, version 1.1.0 (Gate F). Hypothesis, signal rules and parameters are identical to 1.0.0. Becomes binding for Stage 1 only after Gate F acceptance and Gate G authorisation; any later change requires a new version and a new SHA-256.",
+  "supersedes": {
+    "file": "rs1_v1.0.0.json",
+    "sha256": "9294fd63b0225898b1228615adff66d74a7bc66b795423820b976d327d24bbf2",
+    "version": "1.0.0"
+  },
+  "timeframe_and_cadence": "One decision per week at Monday 17:00 America/New_York (skipped if Monday is not a valid trading day).",
+  "version": "1.1.0",
+  "works_when": "Multi-week dispersion across currencies driven by diverging policy and growth."
+}

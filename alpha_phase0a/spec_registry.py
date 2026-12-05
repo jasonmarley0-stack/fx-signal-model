@@ -1,10 +1,12 @@
 """Project Alpha Phase 4: loader, validator, hasher and renderer for the versioned pre-registered specifications.
 
 This module reads only the specification files in alpha_phase0a/phase4_specs/. It reads no market data and executes no
-strategy: Phase 4 is specification-only until Gate E approval.
+strategy: Phase 4 specifications are executed only on synthetic fixtures until Gate G.
 
-    python alpha_phase0a/spec_registry.py --render    # regenerate ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md
-    python alpha_phase0a/spec_registry.py --hashes    # print SHA-256 of every specification file
+Versions: 1.0.0 (Gate E submission) is retained unmodified as superseded evidence; 1.1.0 (Gate F, Gate E amendments) is the current version.
+
+    python alpha_phase0a/spec_registry.py --render    # regenerate ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md (current version)
+    python alpha_phase0a/spec_registry.py --hashes    # print SHA-256 of every specification file (all versions)
 """
 from __future__ import annotations
 
@@ -18,6 +20,7 @@ REPO = HERE.parent
 SPEC_DIR = HERE / "phase4_specs"
 RENDERED = REPO / "ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md"
 
+CURRENT_VERSION = "1.1.0"
 FAMILIES = ("trend_continuation", "mean_reversion", "volatility_compression_breakout", "relative_currency_strength", "session_behaviour")
 MAX_PRIMARY_PER_FAMILY = 2
 
@@ -29,6 +32,8 @@ REQUIRED_FIELDS = (
     "primary_benchmark", "secondary_benchmark", "statistics", "minimum_sample", "rejection_criteria", "sensitivity",
     "prior_exposure_disclosure", "references", "references_note",
 )
+# Added in 1.1.0 (Gate E amendments 1-13): versioning, amendment trail, verified references, feasibility.
+REQUIRED_FIELDS_V110 = REQUIRED_FIELDS + ("supersedes", "amendments", "references_verification", "feasibility", "status_note")
 
 
 def canonical_text(obj: dict) -> str:
@@ -39,17 +44,19 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def spec_files() -> list[Path]:
-    return sorted(SPEC_DIR.glob("*_v*.json"))
+def spec_files(version: str | None = None) -> list[Path]:
+    """All specification files (every version) or only those of one version."""
+    pat = f"*_v{version}.json" if version else "*_v*.json"
+    return sorted(SPEC_DIR.glob(pat))
 
 
-def load_common() -> dict:
-    return json.loads((SPEC_DIR / "csc_v1.0.0.json").read_text())
+def load_common(version: str = CURRENT_VERSION) -> dict:
+    return json.loads((SPEC_DIR / f"csc_v{version}.json").read_text())
 
 
-def load_specs() -> list[dict]:
+def load_specs(version: str = CURRENT_VERSION) -> list[dict]:
     out = []
-    for p in spec_files():
+    for p in spec_files(version):
         if p.name.startswith("csc_"):
             continue
         out.append(json.loads(p.read_text()))
@@ -64,7 +71,7 @@ def validate(specs: list[dict], common: dict) -> list[str]:
         problems.append("duplicate hypothesis ids")
     per_family: dict[str, int] = {}
     for s in specs:
-        for f in REQUIRED_FIELDS:
+        for f in (REQUIRED_FIELDS_V110 if s.get("version") != "1.0.0" else REQUIRED_FIELDS):
             v = s.get(f)
             if v in (None, "", [], {}):
                 problems.append(f"{s.get('id')}: missing or empty field {f}")
@@ -92,11 +99,13 @@ def _md_list(items) -> str:
 
 
 def render_markdown(specs: list[dict], common: dict, hashes: dict[str, str]) -> str:
-    out = ["# Project Alpha Phase 4: Pre-registered Strategy Specifications (Gate E submission)", ""]
-    out.append("**Specification only.** No Phase 4 hypothesis has been backtested, inspected on historical data, optimised or run on prospective data. "
+    ver = common["version"]
+    out = [f"# Project Alpha Phase 4: Pre-registered Strategy Specifications (version {ver}, Gate F submission)", ""]
+    out.append(f"**Version {ver}** applies the Gate E conditional-approval amendments to version {common.get('supersedes', {}).get('version', '-')} (retained unmodified as superseded evidence); hypotheses, signal rules and parameters are unchanged. "
+               "**No Phase 4 hypothesis has been run on real market data**, optimised, or run on prospective data; Stage 0 executed them on synthetic fixtures only. "
                "Every value below is a conventional unit stated with its rationale. This document is generated from the hashed JSON files in "
                "`alpha_phase0a/phase4_specs/` by `alpha_phase0a/spec_registry.py --render`; the JSON files are the normative source and their SHA-256 values are in "
-               "`ALPHA_SPECIFICATION_MANIFEST.md`. The specifications bind only after Gate E approval; any later change requires a new version and a new hash.")
+               "`ALPHA_SPECIFICATION_MANIFEST.md`. The specifications bind only after Gate F acceptance and Gate G authorisation; any later change requires a new version and a new hash.")
     out += ["", "## Index", "", "| ID | Family | Name | Primary horizon / window | File SHA-256 (first 16) |", "|---|---|---|---|---|"]
     for s in specs:
         fn = f"{s['id'].lower().replace('-', '')}_v{s['version']}.json"
@@ -106,7 +115,7 @@ def render_markdown(specs: list[dict], common: dict, hashes: dict[str, str]) -> 
     out += ["", f"Shared conventions: `csc_v{common['version']}.json` (SHA-256 `{hashes.get('csc_v' + common['version'] + '.json', '')}`). "
             "Every hypothesis below inherits the CSC exactly as written there; section 0 summarises the CSC for the reader's convenience; the JSON file is normative.", ""]
     out += ["## 0. Common Specification Conventions (CSC) summary", ""]
-    for key in ("clocks", "indicators", "state_and_fresh_signals", "entry", "exit", "position_rules", "risk_normalisation", "costs", "inference", "benchmarks"):
+    for key in ("clocks", "indicators", "state_and_fresh_signals", "entry", "exit", "position_rules", "risk_normalisation", "costs", "inference", "benchmarks", "missingness", "evidence_status", "risk_limits"):
         out += [f"### CSC: {key}", ""]
         for k, v in common[key].items():
             if isinstance(v, list):
@@ -119,6 +128,11 @@ def render_markdown(specs: list[dict], common: dict, hashes: dict[str, str]) -> 
     out += ["### CSC: stage gates (normative text is in `ALPHA_ALTERNATIVE_RESEARCH_PROTOCOL.md`)", ""]
     for st, body in common["stages"].items():
         out.append(f"- **{st}** ({body['name']}): " + "; ".join(f"{k}: {v}" for k, v in body.items() if k != "name"))
+    if common.get("amendment_log"):
+        out += ["", "### CSC: Gate E amendments applied in this version", ""]
+        out += [f"- **Amendment {a['id']} - {a['title']}.** {a['change']}" for a in common["amendment_log"]]
+        out += ["", "### CSC: clarifications of the Gate E text (flagged for management confirmation)", ""]
+        out += [f"- **{c['id']} - {c['title']}.** {c['text']}" for c in common.get("clarifications", [])]
     out += ["", "### CSC: retained qualification thresholds", ""]
     for k, v in common["retained_qualification_thresholds"].items():
         out.append(f"- **{k}**: {v}")
@@ -142,6 +156,15 @@ def render_markdown(specs: list[dict], common: dict, hashes: dict[str, str]) -> 
                 + "; ".join(f"`{x['parameter']}` in {x['values']}" for x in s["sensitivity"]), "",
                 f"**Prior exposure disclosure.** {s['prior_exposure_disclosure']}", "",
                 "**References** (" + s["references_note"] + "): " + "; ".join(s["references"]), ""]
+        if s.get("references_verification"):
+            out += ["**Reference verification and evidence type.**", ""] + [f"- {r['citation']}: verified from {r['verified']}; evidence type: {r['evidence_type']}; caveat: {r['caveat']}" for r in s["references_verification"]] + [""]
+        if s.get("feasibility"):
+            f = s["feasibility"]
+            out += [f"**Prospective qualification feasibility.** Structural maximum {f['structural_maximum_trades_per_year']} trades per year ({f['structural_maximum_basis']}). {f['structural_maximum_note']} "
+                    f"Measured frequency: {f['measured_frequency']}. Dependence: {f['estimated_dependence']}", "",
+                    "| Design effect | Utilisation of structural max | Trades for ESS 500 | Illustrative years |", "|---|---|---|---|"]
+            out += [f"| {r['design_effect']} | {r['utilisation_of_structural_max']} | {r['trades_needed_for_ess_500']:.0f} | {r['illustrative_years']} |" for r in f["illustrative_qualification_duration"]]
+            out += ["", f["duration_reading"], ""]
     return "\n".join(out) + "\n"
 
 

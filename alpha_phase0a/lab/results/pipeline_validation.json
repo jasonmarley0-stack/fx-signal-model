@@ -1,0 +1,458 @@
+{
+  "B": 499,
+  "end": "2024-12-31",
+  "reps_null": 200,
+  "runtime_seconds": 1334,
+  "summary": {
+    "null_common_factor": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.022623978476411417,
+        "mean_n": 76.815,
+        "median_ess": 73.3743349978153,
+        "rejection_rate_p_lt_0.05": 0.105,
+        "rejection_rate_pos_effect": 0.03,
+        "reps": 200,
+        "sd_delta": 0.078400269611997,
+        "valid_p": 200
+      },
+      "RS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.00185615739472179,
+        "mean_n": 302.44,
+        "median_ess": 250.56053592721776,
+        "rejection_rate_p_lt_0.05": 0.055,
+        "rejection_rate_pos_effect": 0.03,
+        "reps": 200,
+        "sd_delta": 0.04730729052281352,
+        "valid_p": 200
+      },
+      "SS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.00010035867375534073,
+        "mean_n": 2301.0,
+        "median_ess": 2282.6291075546096,
+        "rejection_rate_p_lt_0.05": 0.045,
+        "rejection_rate_pos_effect": 0.03,
+        "reps": 200,
+        "sd_delta": 0.0028308795660697784,
+        "valid_p": 200
+      },
+      "SS-2": {
+        "mean_benchmark_coverage": 0.9221066098743294,
+        "mean_delta": 0.008911376427947959,
+        "mean_n": 269.6,
+        "median_ess": 272.784848046049,
+        "rejection_rate_p_lt_0.05": 0.175,
+        "rejection_rate_pos_effect": 0.175,
+        "reps": 200,
+        "sd_delta": 0.011361574174424266,
+        "valid_p": 200
+      },
+      "TC-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.001839003900546737,
+        "mean_n": 172.8,
+        "median_ess": 160.89718092855446,
+        "rejection_rate_p_lt_0.05": 0.035,
+        "rejection_rate_pos_effect": 0.005,
+        "reps": 200,
+        "sd_delta": 0.07189100362534864,
+        "valid_p": 200
+      },
+      "TC-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.005654367520841328,
+        "mean_n": 85.305,
+        "median_ess": 80.42373594696932,
+        "rejection_rate_p_lt_0.05": 0.045,
+        "rejection_rate_pos_effect": 0.015,
+        "reps": 200,
+        "sd_delta": 0.071021647057035,
+        "valid_p": 200
+      },
+      "VB-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.0014247692850120114,
+        "mean_n": 69.305,
+        "median_ess": 67.81974256770386,
+        "rejection_rate_p_lt_0.05": 0.055,
+        "rejection_rate_pos_effect": 0.015,
+        "reps": 200,
+        "sd_delta": 0.12465743161330872,
+        "valid_p": 200
+      },
+      "VB-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.0011989577465832432,
+        "mean_n": 224.075,
+        "median_ess": 209.78949446410917,
+        "rejection_rate_p_lt_0.05": 0.085,
+        "rejection_rate_pos_effect": 0.05,
+        "reps": 200,
+        "sd_delta": 0.048368473610770575,
+        "valid_p": 200
+      }
+    },
+    "null_h1_native": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.017496778576068895,
+        "mean_n": 78.275,
+        "median_ess": 78.7793984877936,
+        "rejection_rate_p_lt_0.05": 0.075,
+        "rejection_rate_pos_effect": 0.02,
+        "reps": 200,
+        "sd_delta": 0.07581878472638737,
+        "valid_p": 200
+      },
+      "RS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.0024420671745320655,
+        "mean_n": 301.69,
+        "median_ess": 262.76507848060197,
+        "rejection_rate_p_lt_0.05": 0.05,
+        "rejection_rate_pos_effect": 0.025,
+        "reps": 200,
+        "sd_delta": 0.04521767934086039,
+        "valid_p": 200
+      },
+      "SS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -5.260494728979714e-06,
+        "mean_n": 2301.0,
+        "median_ess": 2296.800915159012,
+        "rejection_rate_p_lt_0.05": 0.055,
+        "rejection_rate_pos_effect": 0.035,
+        "reps": 200,
+        "sd_delta": 0.003479118218240516,
+        "valid_p": 200
+      },
+      "SS-2": {
+        "mean_benchmark_coverage": 0.9932830545754561,
+        "mean_delta": -0.0005457091924935875,
+        "mean_n": 422.165,
+        "median_ess": 417.49610078333194,
+        "rejection_rate_p_lt_0.05": 0.045,
+        "rejection_rate_pos_effect": 0.03,
+        "reps": 200,
+        "sd_delta": 0.007600842797685663,
+        "valid_p": 200
+      },
+      "TC-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.00048193992319185333,
+        "mean_n": 173.315,
+        "median_ess": 179.1928202462905,
+        "rejection_rate_p_lt_0.05": 0.06,
+        "rejection_rate_pos_effect": 0.035,
+        "reps": 200,
+        "sd_delta": 0.0779255973082905,
+        "valid_p": 200
+      },
+      "TC-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.004412659021147515,
+        "mean_n": 94.19,
+        "median_ess": 94.64801759789206,
+        "rejection_rate_p_lt_0.05": 0.04,
+        "rejection_rate_pos_effect": 0.01,
+        "reps": 200,
+        "sd_delta": 0.06922849235896113,
+        "valid_p": 200
+      },
+      "VB-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.004527476014970785,
+        "mean_n": 74.245,
+        "median_ess": 77.09789649198754,
+        "rejection_rate_p_lt_0.05": 0.07,
+        "rejection_rate_pos_effect": 0.04,
+        "reps": 200,
+        "sd_delta": 0.12398523730011625,
+        "valid_p": 200
+      },
+      "VB-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.005991931532543409,
+        "mean_n": 197.62,
+        "median_ess": 199.18749406833834,
+        "rejection_rate_p_lt_0.05": 0.055,
+        "rejection_rate_pos_effect": 0.025,
+        "reps": 200,
+        "sd_delta": 0.05066608324727806,
+        "valid_p": 200
+      }
+    },
+    "null_h1_native_factor": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.030078176643924984,
+        "mean_n": 78.54,
+        "median_ess": 73.45063074237413,
+        "rejection_rate_p_lt_0.05": 0.065,
+        "rejection_rate_pos_effect": 0.005,
+        "reps": 200,
+        "sd_delta": 0.0823652608120411,
+        "valid_p": 200
+      },
+      "RS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.0024000602249882,
+        "mean_n": 302.38,
+        "median_ess": 247.39941419949878,
+        "rejection_rate_p_lt_0.05": 0.04,
+        "rejection_rate_pos_effect": 0.025,
+        "reps": 200,
+        "sd_delta": 0.04923023897665785,
+        "valid_p": 200
+      },
+      "SS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -6.862048122500393e-05,
+        "mean_n": 2301.0,
+        "median_ess": 2758.0128127167727,
+        "rejection_rate_p_lt_0.05": 0.06,
+        "rejection_rate_pos_effect": 0.025,
+        "reps": 200,
+        "sd_delta": 0.0031935431659796294,
+        "valid_p": 200
+      },
+      "SS-2": {
+        "mean_benchmark_coverage": 0.9918680354962218,
+        "mean_delta": -0.00018105550415289048,
+        "mean_n": 420.67,
+        "median_ess": 372.2841396011307,
+        "rejection_rate_p_lt_0.05": 0.04,
+        "rejection_rate_pos_effect": 0.015,
+        "reps": 200,
+        "sd_delta": 0.007476650392687929,
+        "valid_p": 200
+      },
+      "TC-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.0032021156098930616,
+        "mean_n": 173.385,
+        "median_ess": 161.15376027576184,
+        "rejection_rate_p_lt_0.05": 0.07,
+        "rejection_rate_pos_effect": 0.03,
+        "reps": 200,
+        "sd_delta": 0.0804283920874562,
+        "valid_p": 200
+      },
+      "TC-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.0055455938568832455,
+        "mean_n": 93.25,
+        "median_ess": 86.37710530128317,
+        "rejection_rate_p_lt_0.05": 0.045,
+        "rejection_rate_pos_effect": 0.01,
+        "reps": 200,
+        "sd_delta": 0.0717926685071128,
+        "valid_p": 200
+      },
+      "VB-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.003238731532418876,
+        "mean_n": 73.56,
+        "median_ess": 71.12202963174865,
+        "rejection_rate_p_lt_0.05": 0.035,
+        "rejection_rate_pos_effect": 0.02,
+        "reps": 200,
+        "sd_delta": 0.11554221258219004,
+        "valid_p": 200
+      },
+      "VB-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.010262079008368861,
+        "mean_n": 197.995,
+        "median_ess": 178.0329321545846,
+        "rejection_rate_p_lt_0.05": 0.03,
+        "rejection_rate_pos_effect": 0.025,
+        "reps": 200,
+        "sd_delta": 0.04564181362698207,
+        "valid_p": 200
+      }
+    },
+    "null_iid": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.01905916375408463,
+        "mean_n": 77.775,
+        "median_ess": 79.27644092916356,
+        "rejection_rate_p_lt_0.05": 0.055,
+        "rejection_rate_pos_effect": 0.01,
+        "reps": 200,
+        "sd_delta": 0.0716539228858399,
+        "valid_p": 200
+      },
+      "RS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.0021244221995693406,
+        "mean_n": 301.635,
+        "median_ess": 262.1969033668702,
+        "rejection_rate_p_lt_0.05": 0.05,
+        "rejection_rate_pos_effect": 0.025,
+        "reps": 200,
+        "sd_delta": 0.04317081985405236,
+        "valid_p": 200
+      },
+      "SS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -1.1218763196775317e-05,
+        "mean_n": 2301.0,
+        "median_ess": 2282.0856052536974,
+        "rejection_rate_p_lt_0.05": 0.045,
+        "rejection_rate_pos_effect": 0.035,
+        "reps": 200,
+        "sd_delta": 0.002878392514064502,
+        "valid_p": 200
+      },
+      "SS-2": {
+        "mean_benchmark_coverage": 0.921323287470874,
+        "mean_delta": 0.008259204241974325,
+        "mean_n": 270.02,
+        "median_ess": 273.80638151606405,
+        "rejection_rate_p_lt_0.05": 0.135,
+        "rejection_rate_pos_effect": 0.13,
+        "reps": 200,
+        "sd_delta": 0.010986931992825636,
+        "valid_p": 200
+      },
+      "TC-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.0037796800540903907,
+        "mean_n": 173.775,
+        "median_ess": 178.2353290492972,
+        "rejection_rate_p_lt_0.05": 0.07,
+        "rejection_rate_pos_effect": 0.045,
+        "reps": 200,
+        "sd_delta": 0.07489741528333367,
+        "valid_p": 200
+      },
+      "TC-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.004588918009987632,
+        "mean_n": 84.91,
+        "median_ess": 84.51785494456587,
+        "rejection_rate_p_lt_0.05": 0.035,
+        "rejection_rate_pos_effect": 0.02,
+        "reps": 200,
+        "sd_delta": 0.07251291797906913,
+        "valid_p": 200
+      },
+      "VB-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.01386508468042767,
+        "mean_n": 68.515,
+        "median_ess": 70.95810692997695,
+        "rejection_rate_p_lt_0.05": 0.04,
+        "rejection_rate_pos_effect": 0.02,
+        "reps": 200,
+        "sd_delta": 0.11557992188343758,
+        "valid_p": 200
+      },
+      "VB-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.0025474722771504643,
+        "mean_n": 224.275,
+        "median_ess": 225.7405369312574,
+        "rejection_rate_p_lt_0.05": 0.06,
+        "rejection_rate_pos_effect": 0.03,
+        "reps": 200,
+        "sd_delta": 0.04336840347332059,
+        "valid_p": 200
+      }
+    },
+    "trend": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.4289010184287614,
+        "mean_n": 46.86363636363637,
+        "median_ess": 46.05746168658433,
+        "rejection_rate_p_lt_0.05": 0.9545454545454546,
+        "rejection_rate_pos_effect": 0.0,
+        "reps": 66,
+        "sd_delta": 0.11483836383686064,
+        "valid_p": 66
+      },
+      "RS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.640890523553824,
+        "mean_n": 301.6363636363636,
+        "median_ess": 262.6191778981429,
+        "rejection_rate_p_lt_0.05": 1.0,
+        "rejection_rate_pos_effect": 1.0,
+        "reps": 66,
+        "sd_delta": 0.07391367894966668,
+        "valid_p": 66
+      },
+      "SS-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 3.9945915847237456e-05,
+        "mean_n": 2301.0,
+        "median_ess": 2328.1771601581745,
+        "rejection_rate_p_lt_0.05": 0.06060606060606061,
+        "rejection_rate_pos_effect": 0.045454545454545456,
+        "reps": 66,
+        "sd_delta": 0.0028187494436377252,
+        "valid_p": 66
+      },
+      "SS-2": {
+        "mean_benchmark_coverage": 0.937525225854844,
+        "mean_delta": 0.007925504076506128,
+        "mean_n": 290.07575757575756,
+        "median_ess": 288.7213040919446,
+        "rejection_rate_p_lt_0.05": 0.09090909090909091,
+        "rejection_rate_pos_effect": 0.09090909090909091,
+        "reps": 66,
+        "sd_delta": 0.009269758607503124,
+        "valid_p": 66
+      },
+      "TC-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.4369228787189508,
+        "mean_n": 128.9090909090909,
+        "median_ess": 131.65037400691085,
+        "rejection_rate_p_lt_0.05": 0.9696969696969697,
+        "rejection_rate_pos_effect": 0.9696969696969697,
+        "reps": 66,
+        "sd_delta": 0.10656671961196394,
+        "valid_p": 66
+      },
+      "TC-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.06512469405455691,
+        "mean_n": 149.0,
+        "median_ess": 150.22846512997688,
+        "rejection_rate_p_lt_0.05": 0.16666666666666666,
+        "rejection_rate_pos_effect": 0.015151515151515152,
+        "reps": 66,
+        "sd_delta": 0.07642526137389365,
+        "valid_p": 66
+      },
+      "VB-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.5905509930648573,
+        "mean_n": 89.65151515151516,
+        "median_ess": 89.75464529137287,
+        "rejection_rate_p_lt_0.05": 1.0,
+        "rejection_rate_pos_effect": 1.0,
+        "reps": 66,
+        "sd_delta": 0.14168074568912603,
+        "valid_p": 66
+      },
+      "VB-2": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.2556544518996081,
+        "mean_n": 243.0909090909091,
+        "median_ess": 244.95607969185266,
+        "rejection_rate_p_lt_0.05": 1.0,
+        "rejection_rate_pos_effect": 1.0,
+        "reps": 66,
+        "sd_delta": 0.050875479881558563,
+        "valid_p": 66
+      }
+    }
+  }
+}

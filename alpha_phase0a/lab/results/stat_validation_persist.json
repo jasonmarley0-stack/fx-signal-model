@@ -1,0 +1,86 @@
+{
+  "B": 999,
+  "power": [],
+  "reps": 1000,
+  "seed": 20261208,
+  "size": [
+    {
+      "B": 999,
+      "direction_persistence": 0.95,
+      "h": 5,
+      "lam": 0.6,
+      "mean_delta": -0.0014575252132541792,
+      "mean_n_signals": 217.246,
+      "median_ess": 196.80766291867374,
+      "monte_carlo_se_at_0.05": 0.0069,
+      "name": "persist_dir_factor_h5",
+      "phi": 0.2,
+      "primary_block": 7,
+      "q": 0.035,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.053,
+        "null_centred_L1": 0.058,
+        "null_centred_L14": 0.057,
+        "null_centred_L21": 0.055,
+        "null_centred_L3": 0.06,
+        "null_centred_L5": 0.055,
+        "null_centred_L7": 0.055,
+        "null_centred_primary_L": 0.055
+      },
+      "reps": 1000,
+      "rho": 0.0
+    },
+    {
+      "B": 999,
+      "direction_persistence": 0.95,
+      "h": 10,
+      "lam": 0.6,
+      "mean_delta": 0.001982479149831561,
+      "mean_n_signals": 119.986,
+      "median_ess": 110.6718483199692,
+      "monte_carlo_se_at_0.05": 0.0069,
+      "name": "persist_dir_factor_h10",
+      "phi": 0.2,
+      "primary_block": 14,
+      "q": 0.02,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.058,
+        "null_centred_L1": 0.062,
+        "null_centred_L14": 0.06,
+        "null_centred_L28": 0.058,
+        "null_centred_L3": 0.059,
+        "null_centred_L42": 0.058,
+        "null_centred_L5": 0.057,
+        "null_centred_primary_L": 0.06
+      },
+      "reps": 1000,
+      "rho": 0.0
+    },
+    {
+      "B": 999,
+      "direction_persistence": 0.95,
+      "h": 10,
+      "lam": 0.8,
+      "mean_delta": 0.003557313211866668,
+      "mean_n_signals": 75.405,
+      "median_ess": 69.08169650445771,
+      "monte_carlo_se_at_0.05": 0.0069,
+      "name": "persist_dir_factor_h10_n150",
+      "phi": 0.2,
+      "primary_block": 14,
+      "q": 0.012,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.065,
+        "null_centred_L1": 0.066,
+        "null_centred_L14": 0.061,
+        "null_centred_L28": 0.064,
+        "null_centred_L3": 0.062,
+        "null_centred_L42": 0.064,
+        "null_centred_L5": 0.065,
+        "null_centred_primary_L": 0.061
+      },
+      "reps": 1000,
+      "rho": 0.0
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Project Alpha Phase 4 (WP22): Research Protocol for Alternative Strategies
 
-**Status: proposed for Gate E approval. Nothing in this protocol has been executed.** It operates on the eight hypotheses in `ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md` (hashed JSON in `alpha_phase0a/phase4_specs/`, shared conventions CSC 1.0.0). It extends and, where stated, supersedes `ALPHA_FROZEN_RESEARCH_PROTOCOL.md`; every retained threshold is unchanged.
+**Status (Gate F update): Gate E conditionally approved; specification version 1.1.0 (13 amendments, clarifications C-1..C-6) supersedes 1.0.0 — see `ALPHA_GATE_E_DECISION_REGISTER.md`. Nothing in this protocol has been executed on real data.** It operates on the eight hypotheses in `ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md` (hashed JSON in `alpha_phase0a/phase4_specs/`, shared conventions CSC 1.1.0; version 1.0.0 retained unmodified as superseded evidence). It extends and, where stated, supersedes `ALPHA_FROZEN_RESEARCH_PROTOCOL.md`; every retained threshold is unchanged.
 
 ## 1. Principles
 
@@ -23,7 +23,7 @@ Stage 1 fixes the effect first, on a statistic that needs no stop, target, cost 
 
 ### Stage 1 details
 * Primary comparison per hypothesis: Delta = mean(gross R - benchmark expectation) at the specification's primary horizon, against the named primary benchmark (E_timing, E_placebo_window, E_permutation or E_cross_section as defined in CSC).
-* Test: two-sided paired moving-block bootstrap over calendar days, 5-day blocks, 10,000 resamples, seed 20261206; Holm over all primary comparisons at family-wise alpha 0.05; Benjamini-Hochberg q reported as description; block lengths 1, 2, 3, 5, 10, 20 reported as sensitivity.
+* Test (amended, Gate F): null-centred paired circular moving-block bootstrap over pooled calendar days, block length L = max(5, ceil(1.4 x horizon trading days)) = 7 / 14 / 5 calendar days for 5-day / 10-day / intraday holds, 10,000 resamples, seed 20261206 (the 5-day block of version 1.0.0 is superseded); p = (1 + #{|T*c| >= |dbar|}) / (B + 1); a result whose raw p at 2L or 3L is >= 0.05 is PASS_FRAGILE; overlapping marginal intervals are never a test; ESS = s^2 / bootstrap variance; Holm over all primary comparisons at family-wise alpha 0.05; Benjamini-Hochberg q reported as description; block lengths 1, 2, 3, 5, 10, 20, L, 2L, 3L reported as sensitivity.
 * Descriptive companion output: the date-aligned correlation matrix of signal-level returns across all eight hypotheses, so that overlapping trend-like passes are not mistaken for independent confirmations.
 * Outcome labels: PASS, REJECT_NO_EFFECT, REJECT_REVERSE_EFFECT, REJECT_BELOW_COST, INCONCLUSIVE_UNDERPOWERED. Only PASS advances. A reverse effect is recorded but is never converted into a reversed strategy.
 * The one-sided "Delta > 0" requirement is applied together with a two-sided significance test; the two-sided test is deliberately conservative.
@@ -119,3 +119,11 @@ These measures are reported at Stages 2-4. The limit values are placeholders for
 * A stage never begins before management has approved the preceding gate in `ALPHA_RESOURCE_AND_DECISION_GATE_PLAN.md`.
 * The A3 canonical configuration remains a frozen comparison control and is not modified (see `ALPHA_A3_RESEARCH_CLOSEOUT.md`).
 * No production, V2 or V3 change, order placement or paid-data purchase occurs under this protocol.
+
+## Gate F addendum (binding on Stage 1 only after Gate G)
+
+* **Prospective qualification is a single final evaluation** (amendment 3): the first month-end at which the frozen variance-ratio ESS of prospective net-R trades is >= 500; futility look at ESS 250; no repeated attempt after a failure. Only records with decision time at or after the candidate's own freeze instant count (D3); the R0 historical reserve receives one non-gating look after nomination and may not influence selection or amendments.
+* **Boundaries** (amendment 9): signal decision through nominal exit plus 96 h inside [2021-12-05, 2026-06-05); no outcome, benchmark or cost-calibration read into R0 or the excluded period (`R0AccessError`).
+* **Concurrency and ledger** (D9): at most 2 concurrent frozen candidates; the cumulative ledger (8 hypotheses, all NOT_RUN at Gate F, including future rejected ones) is carried in `ALPHA_ALTERNATIVE_HYPOTHESIS_REGISTER.md`.
+* **Risk** (D5): equal nominal 1R per trade; all risk measures reported; numerical limits are set by management before nomination and freeze; no capital allocation.
+* **Execution of A1-A4** needs explicit Gate G authorisation; only A0 (14 requests) was authorised at Gate E and is blocked (`ALPHA_A0_PROVIDER_PROBE_REPORT.md`).

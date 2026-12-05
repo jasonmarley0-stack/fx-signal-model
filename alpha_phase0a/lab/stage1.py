@@ -1,0 +1,181 @@
+"""Stage 1 screening pipeline (market-behaviour effectiveness) on a supplied MarketData. Stage 0 runs it on SYNTHETIC data only.
+
+Per hypothesis: signals -> pair-lock -> boundary purge -> stop-free measurement -> primary benchmark -> paired differences -> null-centred
+block-bootstrap test at the horizon-dependent block length (+ sensitivity) -> Holm across the family -> label.
+Real-data execution is blocked in boundaries.real_data_guard(); nothing in this module reads files or the network.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Dict, List, Optional
+
+import numpy as np
+
+from . import benchmarks as bm
+from . import stats
+from .boundaries import SampleWindow
+from .daily import TradingCalendar
+from .execution_s1 import RESOLVED, UNRESOLVED
+from .pit import MarketData
+from .scan import HypothesisRun, run_hypothesis
+from .strategies import direction_lookback_days
+
+PRIMARY_BENCH = {"TC-1": "E_timing", "TC-2": "E_timing", "MR-1": "E_timing", "VB-1": "E_timing", "VB-2": "E_timing",
+                 "RS-1": "E_cross_section", "SS-1": "E_placebo_window", "SS-2": "E_permutation"}
+LABELS = ("PASS", "PASS_FRAGILE", "REJECT_NO_EFFECT", "REJECT_REVERSE_EFFECT", "REJECT_BELOW_COST", "INCONCLUSIVE_UNDERPOWERED", "INCONCLUSIVE_MISSINGNESS")
+K_DRAWS = {"E_timing": bm.K_TIMING, "E_permutation": bm.K_PERM, "E_cross_section": bm.K_CROSS}
+
+
+@dataclass
+class Stage1Config:
+    n_resamples: int = stats.PRIMARY_RESAMPLES
+    seed: int = stats.PRIMARY_SEED
+    n_min: int = 150
+    ess_min: float = 100.0
+    alpha: float = 0.05
+    coverage_min: float = 0.95
+    bench_coverage_min: float = 0.95
+    family_size: Optional[int] = None
+    spread_p50: Dict[str, float] = field(default_factory=dict)      # price units; scenario input for the break-even screen
+    cross_reading: str = "usd_relative"
+    sensitivity: bool = True
+
+
+@dataclass
+class HypothesisResult:
+    spec_id: str
+    counts: Dict[str, int]
+    coverage: Dict[str, float]
+    stats_primary: Dict[str, float]
+    stats_sensitivity: List[Dict[str, float]]
+    gross_mean: float
+    breakeven_cost_r: float
+    delta_unpaired: float
+    delta_bounds: Dict[str, float]
+    mc: Dict[str, float]
+    block_days: int = 0
+    p_holm: float = float("nan")
+    q_bh: float = float("nan")
+    label: str = ""
+    fragile: bool = False
+    rows: List[Dict[str, object]] = field(default_factory=list)
+
+
+def _bench_for(spec: dict, run: HypothesisRun, md: MarketData, tcal: TradingCalendar, window: SampleWindow, holiday_slots, cfg: Stage1Config):
+    resolved = [s for s in run.accepted if run.outcomes[s.signal_id].category == RESOLVED]
+    out: Dict[str, bm.Bench] = {}
+    spec_id = spec["id"]
+    kind = PRIMARY_BENCH[spec_id]
+    if kind == "E_timing":
+        tabs: Dict[str, bm.CandidateTable] = {}
+        for s in resolved:
+            if s.pair not in tabs:
+                tabs[s.pair] = bm.build_candidates(md, tcal, window, s.pair, s.horizon_trading_days, holiday_slots)
+            excl = bm.exclusion_calendar_days(direction_lookback_days(spec), s.horizon_trading_days)
+            out[s.signal_id] = bm.e_timing(s, tabs[s.pair], exclude_days=excl)
+    elif kind == "E_cross_section":
+        tabs = {p: bm.build_candidates(md, tcal, window, p, 5, holiday_slots) for p in md.pairs}
+        for s in resolved:
+            out[s.signal_id] = bm.e_cross_section(s, tabs, cfg.cross_reading)
+    elif kind == "E_placebo_window":
+        for s in resolved:
+            out[s.signal_id] = bm.e_placebo_window(s, md)
+    elif kind == "E_permutation":
+        out = bm.e_permutation([(s, run.outcomes[s.signal_id].gross_r) for s in resolved])
+    return out
+
+
+def evaluate_hypothesis(spec: dict, md: MarketData, tcal: TradingCalendar, window: SampleWindow, holiday_slots, cfg: Stage1Config) -> HypothesisResult:
+    run = run_hypothesis(spec, md, tcal, window, holiday_slots)
+    cats: Dict[str, int] = {}
+    for s in run.accepted:
+        c = run.outcomes[s.signal_id].category
+        cats[c] = cats.get(c, 0) + 1
+    counts = {"fired": len(run.fired), "pair_lock_blocked": len(run.blocked), "accepted": len(run.accepted), **cats}
+    resolved = [s for s in run.accepted if run.outcomes[s.signal_id].category == RESOLVED]
+    n_unres = sum(cats.get(c, 0) for c in UNRESOLVED)
+    denom = len(resolved) + n_unres
+    outcome_cov = len(resolved) / denom if denom else float("nan")
+    bench = _bench_for(spec, run, md, tcal, window, holiday_slots, cfg)
+
+    rows, d_vals, days, draw_var, r_all, cost_r = [], [], [], [], [], []
+    origin = min((s.label for s in resolved), default=None)
+    for s in run.accepted:
+        o = run.outcomes[s.signal_id]
+        b = bench.get(s.signal_id)
+        e = b.e if b else float("nan")
+        d_i = (o.gross_r - e) if (o.category == RESOLVED and np.isfinite(e)) else float("nan")
+        rows.append({"signal_id": s.signal_id, "strategy": s.strategy, "pair": s.pair, "direction": s.direction, "label": str(s.label),
+                     "decision_utc": s.decision_utc.isoformat(), "entry_target_utc": s.entry_target_utc.isoformat(),
+                     "exit_target_utc": s.exit_target_utc.isoformat(), "atr14": s.atr14, "risk_unit": s.risk_unit,
+                     "dst_mismatch_week": s.dst_mismatch_week, "category": o.category, "gross_r": o.gross_r, "entry_px": o.entry_px,
+                     "exit_px": o.exit_px, "exit_type": o.exit_type, "exit_delay_hours": o.exit_delay_hours, "benchmark_e": e,
+                     "benchmark_status": b.status if b else "NA", "d": d_i})
+        if o.category == RESOLVED:
+            r_all.append(o.gross_r)
+            sp = cfg.spread_p50.get(s.pair)
+            if sp is not None:
+                cost_r.append(sp / s.risk_unit)
+        if np.isfinite(d_i):
+            d_vals.append(d_i)
+            draw_var.append(b.draw_var)
+            days.append((s.label - origin).days)
+    bench_cov = len(d_vals) / len(resolved) if resolved else float("nan")
+    horizon = spec["parameters"].get("horizon_days")
+    L = stats.block_length(horizon)
+    empty = {"n": 0, "status": "INSUFFICIENT_N", "p_raw": float("nan"), "mean": float("nan"), "ess": float("nan"), "bootstrap_se": float("nan")}
+    prim = stats.paired_block_test(days, d_vals, L, cfg.n_resamples, cfg.seed) if d_vals else empty
+    sens = stats.block_sensitivity(days, d_vals, L, cfg.n_resamples, cfg.seed) if (cfg.sensitivity and d_vals) else []
+    kind = PRIMARY_BENCH[spec["id"]]
+    mc = (stats.benchmark_mc_ratio(draw_var, K_DRAWS[kind], prim.get("bootstrap_se", float("nan")), len(d_vals)) if kind in K_DRAWS
+          else {"benchmark_mc_se": 0.0, "mc_variance_share": 0.0, "mc_noise_material": False})
+    e_vals = [r["benchmark_e"] for r in rows if np.isfinite(r["benchmark_e"])]
+    e_mean = float(np.mean(e_vals)) if e_vals else float("nan")
+    delta_unpaired = (float(np.mean(r_all)) - e_mean) if r_all and np.isfinite(e_mean) else float("nan")
+    n_tot = len(resolved) + n_unres
+    sum_d = float(np.sum(d_vals)) if d_vals else 0.0
+    ok = bool(n_tot) and np.isfinite(e_mean)
+    bounds = {"delta_lower_unresolved_minus1R": (sum_d + n_unres * (-1.0 - e_mean)) / n_tot if ok else float("nan"),
+              "delta_upper_unresolved_plus1R": (sum_d + n_unres * (1.0 - e_mean)) / n_tot if ok else float("nan")}
+    return HypothesisResult(spec["id"], counts, {"outcome_coverage": outcome_cov, "benchmark_coverage": bench_cov}, prim, sens,
+                            float(np.mean(r_all)) if r_all else float("nan"), float(np.mean(cost_r)) if cost_r else float("nan"),
+                            delta_unpaired, bounds, mc, block_days=L, rows=rows)
+
+
+def label_hypothesis(res: HypothesisResult, cfg: Stage1Config) -> str:
+    c, st = res.coverage, res.stats_primary
+    if not (c["outcome_coverage"] >= cfg.coverage_min and c["benchmark_coverage"] >= cfg.bench_coverage_min):
+        return "INCONCLUSIVE_MISSINGNESS"
+    n, ess = st.get("n", 0), st.get("ess", float("nan"))
+    if n < cfg.n_min or not (np.isfinite(ess) and ess >= cfg.ess_min) or st.get("status") not in ("OK", "SPAN_SHORT_FOR_BLOCK"):
+        return "INCONCLUSIVE_UNDERPOWERED"
+    sig = res.p_holm < cfg.alpha
+    delta = st["mean"]
+    if sig and delta < 0:
+        return "REJECT_REVERSE_EFFECT"
+    if not (sig and delta > 0):
+        return "REJECT_NO_EFFECT"
+    if np.isfinite(res.breakeven_cost_r) and res.gross_mean < res.breakeven_cost_r:
+        return "REJECT_BELOW_COST"
+    return "PASS_FRAGILE" if res.fragile else "PASS"
+
+
+def run_stage1(specs: List[dict], md: MarketData, tcal: TradingCalendar, window: SampleWindow, holiday_slots,
+               cfg: Optional[Stage1Config] = None) -> List[HypothesisResult]:
+    cfg = cfg or Stage1Config()
+    results = [evaluate_hypothesis(s, md, tcal, window, holiday_slots, cfg) for s in specs]
+    m = cfg.family_size or len(specs)
+    ps = [r.stats_primary.get("p_raw", float("nan")) for r in results]
+    ps_padded = ps + [1.0] * max(0, m - len(ps))                # un-run members of the registered family count as p = 1
+    holm, bh = stats.holm_adjust(ps_padded), stats.bh_adjust(ps_padded)
+    for r, h, q, spec in zip(results, holm, bh, specs):
+        r.p_holm, r.q_bh = h, q
+        r.fragile = stats.is_fragile(r.stats_sensitivity, r.block_days) if r.stats_sensitivity else False
+        r.label = label_hypothesis(r, cfg)
+    return results
+
+
+def load_real_market(*args, **kwargs):
+    """Real-market loading for Phase 4 hypotheses. Refused until Gate G: Stage 0 executes the eight hypotheses on synthetic data only."""
+    from .boundaries import real_data_guard
+    real_data_guard()

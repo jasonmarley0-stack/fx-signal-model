@@ -1,6 +1,6 @@
 # Project Alpha Phase 4 (WP21): Independent Strategy Hypothesis Register
 
-**Status: for Gate E. These are research hypotheses, not approved trading strategies.** Normative text is in `ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md` (generated from hashed JSON in `alpha_phase0a/phase4_specs/`). **No hypothesis here has been backtested, inspected or run on historical or prospective data; no historical performance of any variant was consulted when the specifications were written, and no A3 result was used to choose any threshold.** Parameter values are conventional units (one standard deviation, one ATR, a 20- or 60-day window, a round percentile) with the rationale stated in each specification.
+**Status: Gate E conditionally approved (all 8 hypotheses, decision D1); specification version 1.1.0 current; amended at Gate F without any change to hypotheses, signals, parameters or sensitivities. These are research hypotheses, not approved trading strategies.** Normative text is in `ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md` (generated from hashed JSON in `alpha_phase0a/phase4_specs/`). **No hypothesis here has been backtested, inspected or run on historical or prospective data; no historical performance of any variant was consulted when the specifications were written, and no A3 result was used to choose any threshold.** Parameter values are conventional units (one standard deviation, one ATR, a 20- or 60-day window, a round percentile) with the rationale stated in each specification.
 
 ## 1. Programme design
 
@@ -71,6 +71,14 @@ Consistency check on the retained thresholds (normal approximation, illustrative
 ## 6. Hypothesis ledger and amendments
 
 Ledger size at Gate E: **8**. Any additional primary hypothesis requires management approval, its own hashed specification and an increase of the ledger; each gate report prints the ledger size and the expected number of unadjusted false positives at alpha 0.05 (0.05 x ledger size). Any amendment to an existing specification creates a new version and hash; the superseded version stays in the repository and its results (if any) remain reported.
+
+### Cumulative ledger (D9) — state at Gate F
+
+| Hypothesis | Spec version | Status | Qualification outcome |
+|---|---|---|---|
+| TC-1, TC-2, MR-1, VB-1, VB-2, RS-1, SS-1, SS-2 | 1.1.0 (1.0.0 superseded) | NOT_RUN on real data (Stage 0 exercised the code on synthetic fixtures only) | none; no hypothesis rejected, passed or nominated; concurrent frozen candidates: 0 of 2 |
+
+Rejected candidates are never removed from this ledger; a rejected hypothesis keeps counting towards the multiplicity of every later family.
 
 ## 7. Not authorised
 

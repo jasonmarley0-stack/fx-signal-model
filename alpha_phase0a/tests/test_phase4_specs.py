@@ -99,9 +99,47 @@ def test_rendered_markdown_matches_json(specs, common):
 def test_manifest_hashes_match_files():
     manifest = (REPO / "ALPHA_SPECIFICATION_MANIFEST.md").read_text()
     rows = dict(re.findall(r"\| `(alpha_phase0a/phase4_specs/[^`]+)` \| `([0-9a-f]{64})` \|", manifest))
-    assert len(rows) == len(sr.spec_files()) == 9
+    assert len(rows) == len(sr.spec_files()) == 18          # 9 superseded v1.0.0 + 9 current v1.1.0
     for rel, h in rows.items():
         assert sr.file_sha256(REPO / rel) == h, rel
+
+
+def test_every_spec_file_version_is_present_for_both_versions():
+    assert len(sr.spec_files("1.0.0")) == 9 and len(sr.spec_files("1.1.0")) == 9
+    assert sr.CURRENT_VERSION == "1.1.0"
+
+
+def test_v110_changes_no_substantive_hypothesis_parameter_or_signal(specs):
+    """Gate E decision D1: amendments are methodological; hypotheses, signals, parameters, sensitivities and primary metrics must be identical."""
+    old = {s["id"]: s for s in sr.load_specs("1.0.0")}
+    assert set(old) == {s["id"] for s in specs}
+    for s in specs:
+        o = old[s["id"]]
+        for f in ("hypothesis", "signal", "parameters", "sensitivity", "family", "name", "primary_metric"):
+            assert s[f] == o[f], (s["id"], f)
+        assert s["version"] == "1.1.0" and s["supersedes"]["version"] == "1.0.0"
+        assert s["supersedes"]["sha256"] == sr.file_sha256(sr.SPEC_DIR / s["supersedes"]["file"])      # the superseded file is intact
+
+
+def test_v110_carries_amendment_trail_references_and_feasibility(specs):
+    for s in specs:
+        assert [a["id"] for a in s["amendments"]] == list(range(1, 14)) + [f"C-{i}" for i in range(1, 7)], s["id"]
+        assert s["references_verification"] and s["feasibility"] and s["status_note"], s["id"]
+
+
+def test_v110_retains_the_three_qualification_thresholds():
+    old, new = sr.load_common("1.0.0"), sr.load_common("1.1.0")
+    assert new["retained_qualification_thresholds"] == old["retained_qualification_thresholds"]
+    assert new["stages"]["stage4"]["max_concurrent_candidates"] == 2
+
+
+def test_v110_validation_uses_the_extended_required_fields(specs, common):
+    for s in specs:
+        for f in sr.REQUIRED_FIELDS_V110:
+            assert s.get(f) not in (None, "", [], {}), (s["id"], f)
+    broken = dict(specs[0])
+    broken.pop("amendments")
+    assert any("amendments" in p for p in sr.validate([broken] + specs[1:], common))
 
 
 def test_validate_flags_a_third_hypothesis_in_a_family(specs, common):

@@ -1,0 +1,33 @@
+{
+  "B": 999,
+  "power": [],
+  "reps": 1000,
+  "seed": 20261208,
+  "size": [],
+  "stopping": {
+    "B": 199,
+    "effect": {
+      "median_month_of_final_look": 19.0,
+      "naive_monthly_peeking_rejection_rate": 0.97,
+      "share_reaching_target": 1.0,
+      "single_final_look_rejection_rate": 0.57
+    },
+    "months": 60,
+    "note": "target ESS 250 (not 500) so that the stopping month varies inside the 60-month horizon at 14 trades per month; the logic (single look at the first month with ESS >= target vs looking every month from month 6) is identical",
+    "null": {
+      "median_month_of_final_look": 20.0,
+      "naive_monthly_peeking_rejection_rate": 0.2467,
+      "share_reaching_target": 1.0,
+      "single_final_look_rejection_rate": 0.0467
+    },
+    "null_skewed": {
+      "median_month_of_final_look": 20.0,
+      "naive_monthly_peeking_rejection_rate": 0.1933,
+      "share_reaching_target": 1.0,
+      "single_final_look_rejection_rate": 0.04
+    },
+    "reps": 300,
+    "target_ess": 250,
+    "trades_per_month": 14
+  }
+}

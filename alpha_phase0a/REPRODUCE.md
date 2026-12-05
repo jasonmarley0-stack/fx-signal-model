@@ -16,3 +16,18 @@ Environment: Python 3.9, `pip install -r alpha_phase0a/requirements.txt`. All co
 ```
 
 The comparison definitions used by WP16-WP18 are frozen in `ALPHA_PHASE3_FROZEN_COMPARISONS.md` / `alpha_phase0a/frozen_phase3.py` (committed as `6ed09e3`, before any WP16-WP18 result existed).
+
+## Stage 0 (Gate F) — synthetic-fixture pipeline and validation
+
+Offline; no market data, no network, no credentials. `oandapyV20` is needed only by four pre-existing data-acquisition test modules (not collected when absent; conftest reports which).
+
+```
+.venv/bin/python -m pytest alpha_phase0a/tests -q                                    # full suite
+.venv/bin/python alpha_phase0a/spec_registry.py --render                             # ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md from phase4_specs/*_v1.1.0.json
+.venv/bin/python -m alpha_phase0a.lab.validate_stats --reps 2000 --B 999             # lab/results/stat_validation.json
+.venv/bin/python -m alpha_phase0a.lab.validate_stats --only-persist --reps 1000      # lab/results/stat_validation_persist.json
+.venv/bin/python -m alpha_phase0a.lab.validate_stats --only-stopping --stop-reps 300 # lab/results/stat_validation_stopping.json
+.venv/bin/python -m alpha_phase0a.lab.validate_pipeline --reps 200 --procs 5         # lab/results/pipeline_validation.json (about 20 min)
+.venv/bin/python alpha_phase0a/a0_probe.py --dry-run                                  # lists the 14 planned A0 requests; contacts nothing
+```
+Seeds: primary test 20261206; benchmark 20261207; method studies 20261208. Data-quality tools (`lab/tools/derive_holiday_calendar.py`, `lab/tools/coverage_impact.py`) need the stored Parquet (not in the acceptance zip); their outputs are included.

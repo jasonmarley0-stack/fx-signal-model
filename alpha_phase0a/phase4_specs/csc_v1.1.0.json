@@ -1,0 +1,376 @@
+{
+  "amendment_log": [
+    {
+      "change": "Primary block L = max(5, ceil(1.4 x H)) calendar days for a horizon of H trading days (7 for H = 5, 14 for H = 10, 5 for intraday holds), fixed by this rule before any result. Sensitivity block lengths: 1, 2, 3, 5, 10, 20 and 2L, 3L. A result significant at the primary length whose raw p-value at 2L or 3L is not below 0.05 is labelled PASS_FRAGILE for management review at Gate G; it is not an automatic failure and not an automatic pass.",
+      "id": 1,
+      "title": "Bootstrap block length for overlapping multi-day returns"
+    },
+    {
+      "change": "Test statistic Delta = mean of paired differences d_i = gross R_i - benchmark e_i. H0: E[d] = 0 is tested by centring d_i - dbar and resampling the centred series with the same circular day blocks over the pooled calendar-day axis (all pairs share the axis, so common market shocks stay inside a block); p = (1 + #{|T*c| >= |dbar|}) / (B + 1). Overlapping marginal confidence intervals are never used as a test. ESS = s_d^2 / Var_boot(mean d). Degenerate cases (n < 5, constant differences, zero bootstrap variance) return an explicit status and p = NaN. The Monte Carlo error of benchmark expectations is reported and flagged MC_NOISE_MATERIAL when its variance exceeds 5 percent of the bootstrap variance. Size and power are demonstrated by simulation in ALPHA_STATISTICAL_METHOD_VALIDATION.md.",
+      "id": 2,
+      "title": "Primary statistical test: null-centred paired block bootstrap"
+    },
+    {
+      "change": "Stage 4 has a single final evaluation at the first month-end checkpoint at which the effective sample size of prospective net-R trades, estimated by the frozen variance-ratio estimator, is at least 500. The frozen decision rule is applied once. ESS is a second-moment (variance and dependence) quantity; the mean is never inspected for the stopping decision before that checkpoint; the size of this procedure is demonstrated by simulation. The futility look at ESS 250 is retained and cannot declare success. After a failed final evaluation no further attempt is made without a new management-approved protocol and a new freeze.",
+      "id": 3,
+      "title": "Prospective qualification as one pre-specified final evaluation"
+    },
+    {
+      "change": "A NY trading day is classified per pair as COMPLETE (24/24 expected hourly slots), HOLIDAY_SHORTENED / HOLIDAY_CLOSED (every missing slot lies in a run of at least 6 consecutive slots that is absent in all seven pairs, on a label listed in the versioned holiday calendar) or INVALID_DATA_LOSS. A day with unexplained missing observations is never valid merely because it has 12 or more bars. Invalid days remain in the index as NaN rows; any lookback window that contains one yields no signal; nothing is imputed.",
+      "id": 4,
+      "title": "Daily-bar completeness against expected session evidence"
+    },
+    {
+      "change": "A missing entry bar is a missed_entry only if the target instant is inside the weekly closure (Friday 17:00 to Sunday 17:00 New York) or an explained holiday closure run; otherwise the outcome is UNRESOLVED_ENTRY_GAP. A closure-delayed exit requires the target instant inside such a closure and every expected hourly slot up to the first real traded open (within 96 hours) to be closure-explained; otherwise UNRESOLVED_EXIT_GAP; no later bar in 96 hours gives UNRESOLVED_EXIT_NO_BAR.",
+      "id": 5,
+      "title": "Closure-delayed exits and missed entries need affirmative closure evidence"
+    },
+    {
+      "change": "R unit D = 2.0 x ATR14, a nominal price distance anchored at the entry mid price (and for intraday hypotheses the ATR14 of the most recent closed NY trading day). The executable entry-to-stop distance is D + s/2 (the half-spread already sits in the executable entry price), so spread is charged once, in the executable prices. Entry slippage and gap excess beyond the stop level are separate, named line items. 1R always means D.",
+      "id": 6,
+      "title": "Risk definition and stop anchor"
+    },
+    {
+      "change": "Primary slippage: 0.5 x spread adverse on every market fill (0 and 1.0 x are sensitivities). Primary financing: policy-rate differential plus a 1 percent per annum provider markup, applied adversely to both long and short positions, Wednesday roll counted as three days; 0 and 2 percent markups are sensitivities. Every cost input carries an evidence grade: OBSERVED_BID_ASK, MODELLED_SESSION_MEDIAN or MODELLED_SNAPSHOT; Stage 2 results are labelled PROVISIONAL unless the spread grade is OBSERVED_BID_ASK. The financing proxy is never presented as observed broker financing.",
+      "id": 7,
+      "title": "Primary slippage and financing assumptions; modelled versus observed"
+    },
+    {
+      "change": "Every accepted signal receives exactly one of RESOLVED, MISSED_ENTRY, UNRESOLVED_ENTRY_GAP, UNRESOLVED_EXIT_GAP, UNRESOLVED_EXIT_NO_BAR, EXCLUDED_BOUNDARY. Outcome coverage = RESOLVED / (RESOLVED + the three UNRESOLVED categories) must be at least 0.95; benchmark coverage (resolved signals with an available benchmark) must be at least 0.95; otherwise the Stage 1 label is INCONCLUSIVE_MISSINGNESS and the candidate does not advance. Missingness sensitivity: Delta with unresolved outcomes set to -1R and +1R, and the unpaired difference of means. Benchmark availability rules: E_timing pool >= 20; E_placebo_window >= half of the admissible windows; E_permutation stratum >= 5 signals; E_cross_section >= 3 of the other 6 pairs.",
+      "id": 8,
+      "title": "Unified outcome categories, coverage and missingness sensitivity"
+    },
+    {
+      "change": "A signal is eligible only if its decision, entry, nominal exit and the 96-hour closure-delayed look-ahead all lie inside [2021-12-05 00:00 UTC, 2026-06-05 00:00 UTC); benchmark candidates obey the same rule. No outcome, benchmark or cost-calibration read may cross into R0 (2026-06-05 onward) without an explicit named authorisation; the code raises R0AccessError. Cost calibration and any research acquisition are restricted to the authorised evidence windows.",
+      "id": 9,
+      "title": "Sample boundaries and purging of complete trade horizons"
+    },
+    {
+      "change": "Calendar logic is tested on the weeks when London and New York are not 5 hours apart, on holidays, week boundaries and scheduled exits. SS-1 placebo admissibility is evaluated from actual instants (non-overlap, same NY day, no 16:00-18:00 NY intersection) and yields 9 admissible windows in normal and mismatch weeks. SS-2 trades in mismatch weeks exit at the open of the 16:00 New York bar (half-open hold interval, it ends where the rollover buffer begins); they are flagged dst_mismatch_week and reported with and without them as a pre-specified sensitivity.",
+      "id": 10,
+      "title": "London / New York daylight-saving mismatch weeks"
+    },
+    {
+      "change": "Informative folds: m folds with >= 20 net trades, m >= 3 required; required positive folds = ceil(0.8 m). Concentration shares use positive contributions only: share_u = max(0, net R_u) / sum_v max(0, net R_v) over units v (pairs, quarters); total net R must be positive and |total net R| >= 5 percent of the sum of absolute unit contributions, else the concentration test FAILS. A leave-one-pair-out set with fewer than 150 remaining trades is inconclusive; Stage 3 is inconclusive if more than 2 of 7 omissions are inconclusive.",
+      "id": 11,
+      "title": "Stage 3 folds, concentration denominators, negative and near-zero contributions"
+    },
+    {
+      "change": "Each reference was checked against bibliographic and abstract records (not full texts). The evidence they provide is family-level (the behaviour class), not evidence for these exact specifications, which are untested; Gao et al. (2018) concerns equity indices only. See references_verification in each specification.",
+      "id": 12,
+      "title": "Literature references verified; family-level versus exact-specification evidence"
+    },
+    {
+      "change": "Per hypothesis: structural maximum trading frequency under the pair-lock, a measured-frequency placeholder to be filled at Stage 1, a design-effect scenario table and illustrative qualification durations (see feasibility). The durations are lower bounds under assumed utilisation, not forecasts.",
+      "id": 13,
+      "title": "Prospective qualification feasibility"
+    }
+  ],
+  "benchmarks": {
+    "E_cross_section": "Same-decision-date benchmark for relative-strength legs: K = 100 draws of one of the other six USD pairs, same USD-relative orientation (clarification C-2), valued with that pair's own R unit; at least 3 of the 6 must be resolved.",
+    "E_permutation": "Direction-permutation benchmark: within pair x calendar half-year strata, signal directions are randomly permuted across the signal days, K = 200 permutations; the benchmark value is the mean over permutations. Strata with fewer than 5 signals have no benchmark (counts against benchmark coverage).",
+    "E_placebo_window": "Deterministic placebo windows for fixed calendar windows: mean signed R, same pair, same direction, same duration, same trading day, over every admissible window = start slot >= 18:00 New York, end <= 16:00 New York, not overlapping the test window. Evaluated from actual instants: 9 windows in normal and in mismatch weeks for SS-1; at least half must have both prices.",
+    "E_timing": "Matched random-timing benchmark. For each signal, draw K = 100 random decision days of the same pair, same direction, same calendar half-year, satisfying the same eligibility, entry, exit and pair-lock-free rules (draws are not pair-locked); benchmark value e_i is the mean signed R of the draws. The signal's own decision day and every candidate day within ceil((direction_lookback + horizon) x 7/5) calendar days before it are excluded from the pool (clarification C-6); the pool must hold at least 20 resolved days. Draws use rng = default_rng([seed, crc32(signal_id)]).",
+    "naive_secondary": "Each specification names one secondary naive rule reported descriptively; it is never part of the primary family."
+  },
+  "clarifications": [
+    {
+      "id": "C-1",
+      "text": "The lock set is the set of signals accepted by the lock, determined only by signals and nominal schedules; it does not depend on later outcomes (missed entry, stop, data gap), so Stage 1, Stage 2 and the benchmarks see identical populations.",
+      "title": "Pair-lock is outcome-independent"
+    },
+    {
+      "id": "C-2",
+      "text": "'Same leg direction' means the same orientation against USD (long or short the non-USD currency), so a short-USDJPY leg is benchmarked by long-foreign-currency legs of the other pairs. The literal pair-sign reading (same long/short of the pair) gives the benchmark the opposite USD exposure for quote-USD pairs and is reported as a descriptive secondary only. Requires management confirmation at Gate F.",
+      "title": "E_cross_section direction is USD-relative"
+    },
+    {
+      "id": "C-3",
+      "text": "S_{d-1} must be computable; the first computable day therefore cannot fire, and the effective warm-up is one day longer than the longest lookback.",
+      "title": "Freshness needs a defined previous state"
+    },
+    {
+      "id": "C-4",
+      "text": "The N-th trading day after the decision date counts Monday-Friday dates, skipping calendar days listed as closed all day; the schedule never depends on market-data validity. Exit clock 18:00 New York.",
+      "title": "Scheduled exits count weekday dates"
+    },
+    {
+      "id": "C-5",
+      "text": "Trades in London/New York daylight-saving mismatch weeks are retained and flagged, not dropped; see amendment 10.",
+      "title": "Mismatch-week trades are retained and flagged"
+    },
+    {
+      "id": "C-6",
+      "text": "Statistical-validation simulations on random-walk markets showed that the Gate E E_timing definition (random same-pair, same-half-year days) is biased for direction-conditioned rules: the pool contains the price changes that determined the signal's direction, so for TC-1 on a random walk the mean paired difference was about -0.11 R and the test rejected in 50 percent of replications at the nominal 5 percent. Candidate days whose forward window overlaps the direction-determining increments of the signal (calendar days from signal date minus ceil((direction_lookback + horizon) x 7/5) up to the signal date) are therefore excluded from the pool. direction_lookback = lookback_days (TC-1), trend_lookback_days (TC-2), move_lookback_days (MR-1), channel_days + 1 (VB-1), 1 (VB-2); magnitude-only gates are sign-symmetric and do not count. This is a methodological correction to the benchmark, not to any hypothesis; it requires management confirmation at Gate F.",
+      "title": "E_timing pool excludes the signal's own information window (found by validation)"
+    }
+  ],
+  "clocks": {
+    "daily_bar": "O_d = open of the first H1 bar of the day, H_d / L_d = max high / min low of its H1 bars, C_d = close of its last H1 bar (the bar ending at 17:00 New York).",
+    "daily_bar_validity": "Expected session = 24 hourly slots from day start. COMPLETE = 24/24 present. HOLIDAY_SHORTENED / HOLIDAY_CLOSED = every missing slot belongs to a run of >= 6 consecutive slots absent in ALL seven pairs on a label listed in holiday_calendar_v1.json (HOLIDAY_CLOSED: all 24 slots; the label is then not a trading day). INVALID_DATA_LOSS = any other missing slot; the day stays in the index with NaN OHLC and any lookback window containing it yields no signal (not imputed, not skipped). A day with only some bars (for example 12) is not valid merely because of its count. The calendar (7 labels, derived from slot presence only inside the Stage 1-3 window) does not extend beyond 2026-06-04; unlisted closures are INVALID until a calendar version is approved. Three further holiday-adjacent days with staggered pair reopenings are INVALID (conservative).",
+    "decision_instant_daily": "t_d = 17:00 America/New_York at the end of trading day d. Daily-family decisions are taken only when t_d falls on Monday, Tuesday, Wednesday or Thursday (the exit/entry clock then never lands on a Friday-close closure when horizons are multiples of 5 trading days).",
+    "dst_mismatch_weeks": "Weeks in which London and New York are not 5 hours apart (about three weeks in March and one in October-November) are detected from the instants; trades are flagged dst_mismatch_week and reported with and without them.",
+    "local_time_zones": {
+      "london": "Europe/London",
+      "new_york": "America/New_York"
+    },
+    "scheduling": "Scheduled instants are computed from the calendar only (weekday dates minus calendar closed-all-day labels); they never depend on whether market data exist or are valid.",
+    "trading_day": "NY trading day: 17:00 America/New_York to the next 17:00 America/New_York, labelled by the date of its end. Monday-Friday labels only. Validity is decided per pair by daily_bar_validity, never by a bar-count threshold."
+  },
+  "convention_id": "CSC",
+  "costs": {
+    "calibration_window_restriction": "Cost calibration reads are restricted to the authorised evidence windows (boundaries.assert_read_allowed); the existing 5-day sample remains a scenario input only.",
+    "evidence_grades": [
+      "OBSERVED_BID_ASK",
+      "MODELLED_SESSION_MEDIAN",
+      "MODELLED_SNAPSHOT"
+    ],
+    "financing": "Daily financing at each 17:00 New York roll the position is open, with the Wednesday roll counted as three days (standard spot value-date convention, to be verified against provider documentation). Proxy rate = (policy-rate differential of the two currencies, FRED short-rate series as in carry_system/fred_rates.py) plus a provider markup sensitivity of 0, 1 and 2 percent per annum. Reported separately from spread cost.",
+    "five_day_sample_limitation": "The existing observed spread distribution is a 5-day sample (2026-11-29..12-04). It is a scenario input, never evidence of five-year execution costs.",
+    "primary_financing": {
+      "rule": "policy-rate differential plus 1 percent per annum markup on every position, adverse to both long and short, daily at the 17:00 New York roll, Wednesday roll counted as 3 days",
+      "sensitivities_markup_percent": [
+        0,
+        2
+      ],
+      "status": "MODELLED PROXY; never presented as observed broker financing",
+      "verification_required_before_use": [
+        "historical rate source and point-in-time availability (publication lag)",
+        "currency orientation and long/short sign",
+        "applicable rollover calendar and holiday handling",
+        "provider conventions and day-count"
+      ]
+    },
+    "primary_slippage_fraction_of_spread": 0.5,
+    "primary_stage2": "Per pair and session bucket (Asia, London, London-NY overlap, NY afternoon, rollover) median of acquired bid/ask H1 open spreads, if the WP23 acquisition is approved. If it is not approved the primary is the static snapshot in src/spreads.py (conservative) and Stage 2 results are labelled PROVISIONAL.",
+    "provisional_rule": "Stage 2 results are labelled PROVISIONAL unless the spread grade is OBSERVED_BID_ASK.",
+    "slippage_scenarios_fraction_of_spread": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "stress": [
+      "p95 of the same session-bucket distribution",
+      "static snapshot in src/spreads.py",
+      "1.5 x primary"
+    ]
+  },
+  "data": {
+    "bar_end_rule": "A bar is known at instant t only if bar_open + 1 hour <= t. Every feature uses only bars satisfying this rule (point-in-time).",
+    "bid_ask": "Not stored historically. Executable prices are MODELLED (mid -/+ half-spread) with evidence grade MODELLED_*; only genuinely observed quotes may carry OBSERVED_BID_ASK. A0 (free practice-API availability probe, 14 requests) is the only acquisition authorised (decision D2).",
+    "historical_price_basis": "OANDA practice mid-price H1 candles, 2021-12-05 to 2026-12-03, as stored by alpha_phase0a/data_platform.py (Parquet, manifest-verified).",
+    "sub_hourly_data": "M15/M5/M1 exist only for the 2026-11-04..2026-12-03 pilot and are known-contaminated; no specification depends on them."
+  },
+  "entry": {
+    "calendar_rule_strategies": "A strategy whose schedule is fixed in advance and uses no signal information (SS-1) enters at the scheduled bar open with no added buffer.",
+    "execution_price": "Long entries execute at ask = mid_open + s/2; short entries at bid = mid_open - s/2, with s the modelled spread (cost model below).",
+    "latency_buffer_minutes": 60,
+    "missed_entry": "No real H1 bar within 60 s of the entry target AND the target inside the weekly closure or an explained holiday closure run (affirmative evidence). Without such evidence the outcome is UNRESOLVED_ENTRY_GAP (data loss), which counts against outcome coverage.",
+    "rollover_avoidance": "The 17:00 New York rollover bar is never an entry bar for the daily families.",
+    "rule": "Entry target instant = decision instant + 60 minutes (covers scanner latency; the observed scanner logged real signals 27.5 s to 20.8 min after the bar close). The entry bar is the H1 bar opening at exactly that instant (tolerance 60 s). If no such real bar exists the signal is missed_entry: excluded from performance and reported as a miss rate; no price is created."
+  },
+  "evidence_status": {
+    "boundary_rule": "A signal is eligible only if its decision, entry, nominal exit and the 96-hour closure-delayed look-ahead all lie inside [2021-12-05 00:00 UTC, 2026-06-05 00:00 UTC); benchmark candidates obey the same rule. No outcome, benchmark or cost-calibration read may cross into R0 (2026-06-05 onward) without an explicit named authorisation; the code raises R0AccessError. Cost calibration and any research acquisition are restricted to the authorised evidence windows.",
+    "excluded_known_contaminated": "2026-09-05 to 2026-12-03, including the 14-signal sample and the sub-hourly pilot. Examined in earlier phases; excluded from Stages 1-3 for comparability with Phase 3 and never eligible as untouched evidence.",
+    "frozen_prospective": "Data with decision instants strictly after a candidate's own freeze instant, collected by the frozen candidate pipeline. The only evidence that counts toward qualification (decision D3): no historical-reserve and no sealed interim evidence counts.",
+    "historical_reserve_R0": "2026-06-05 to 2026-09-04 (the Phase 1 embargo). Not read for any strategy outcome in Phases 0-3 and not read for any Phase 4 outcome in Stages 1-3. Disclosure: full-sample market-descriptive statistics (median ATR and spread-to-ATR arithmetic) computed during specification development included this window; no signal or return of any hypothesis was computed. Each nominated candidate receives exactly one pre-registered, non-gating look after nomination rules are applied; it cannot influence candidate selection or specification amendments (decision D3). Access is blocked in code (R0AccessError) without explicit authorisation.",
+    "interim_post_exposure": "Data after 2026-12-03 and before a candidate's freeze instant: not eligible for qualification (decision D3); it may be used only as clearly labelled exploratory evidence.",
+    "stage_1_3_sample_window": "2021-12-05 to 2026-06-04 inclusive (the Phase 3 development plus validation span). All of it is research-exposed and is never described as an untouched holdout for any Phase 4 hypothesis."
+  },
+  "exit": {
+    "closure_delayed_exit": "Only if the target instant is inside the weekly closure or an explained holiday closure run AND every expected hourly slot from the target to the first real traded H1 open (within 96 hours) is closure-explained. The exit price is that first real open. Otherwise UNRESOLVED_EXIT_GAP (unexplained gap) or UNRESOLVED_EXIT_NO_BAR (no real bar within 96 hours). No price is carried forward, interpolated or manufactured.",
+    "freshness": "An exit price older than 120 seconds relative to the target instant is not accepted.",
+    "no_target": "No profit target exists in any Phase 4 specification, so there is no stop/target ordering ambiguity.",
+    "stop": "Catastrophic protective stop at D = 2.0 x ATR14 (price distance from entry mid). Evaluated on every H1 bar after entry: the stop triggers when the executable-side price (bid for longs, ask for shorts, modelled as mid -/+ s/2 of that bar) reaches the stop level. Fill at the stop level, or at the bar's executable-side open if that open is already beyond the stop (gap). There is no profit target. Stage 1 is stop-free by definition.",
+    "time_exit": "Scheduled exit target = same clock time (18:00 New York for daily families) on the N-th valid trading day after the entry day, N in {5, 10}. For hour-based windows the target is entry + the stated hours. Exit executes at the open of the H1 bar at the target instant, long exits at bid = mid - s/2, short exits at ask = mid + s/2."
+  },
+  "indicators": {
+    "atr": "ATR_n,d = (1/n) * sum_{i=0}^{n-1} TR_{d-i}  (simple mean; n = 14 unless stated)",
+    "return": "r_d = ln(C_d / C_{d-1})",
+    "sigma60": "sigma60_d = sample standard deviation (ddof = 1) of r_{d-59}, ..., r_d",
+    "true_range": "TR_d = max(H_d - L_d, |H_d - C_{d-1}|, |L_d - C_{d-1}|)",
+    "warm_up": "A signal requires every lookback it uses to be fully populated; otherwise the day is a warm-up day with no signal (not an error, not imputed)."
+  },
+  "inference": {
+    "block_rule": "L = max(5, ceil(1.4 x H_trading_days)) calendar days; H = horizon_days (5 -> 7, 10 -> 14), intraday -> 5",
+    "ci_level": 0.95,
+    "degenerate_cases": {
+      "constant_differences": "DEGENERATE_CONSTANT",
+      "n_lt_5": "INSUFFICIENT_N",
+      "span_lt_2L": "SPAN_SHORT_FOR_BLOCK (flag)",
+      "zero_bootstrap_variance": "DEGENERATE_NO_BOOTSTRAP_VARIANCE"
+    },
+    "effective_sample_size": "ESS = s_d^2 / Var_bootstrap(mean d); distinct from the number of signals and of day clusters.",
+    "equivalence": "No equivalence claim is made from non-significance.",
+    "family_wise_correction": "Holm over the 8 primary comparisons (un-run members count as p = 1); Benjamini-Hochberg q descriptive.",
+    "fragile_rule": "PASS_FRAGILE if raw p at 2L or 3L is >= 0.05 or undefined",
+    "legacy_note": "The Phase 3 percentile-interval p-value is not used as a test statistic in Phase 4.",
+    "monte_carlo_error": "benchmark_mc_se = sqrt(sum var_i / K) / n; flagged MC_NOISE_MATERIAL if its variance share of the bootstrap variance exceeds 0.05",
+    "primary_block_days_by_horizon": {
+      "10": 14,
+      "5": 7,
+      "intraday": 5
+    },
+    "resamples": 10000,
+    "seed": 20261206,
+    "sensitivity_block_days": "1, 2, 3, 5, 10, 20, L, 2L, 3L",
+    "test": "Null-centred paired circular moving-block bootstrap over calendar days (pooled across pairs); p = (1 + #{|T*c| >= |dbar|}) / (B + 1); percentile CI from the uncentred distribution; never an overlap of marginal intervals."
+  },
+  "missingness": {
+    "benchmark_coverage": "resolved signals with an available primary benchmark / resolved signals >= 0.95",
+    "failure_label": "INCONCLUSIVE_MISSINGNESS (candidate does not advance)",
+    "outcome_categories": [
+      "RESOLVED",
+      "MISSED_ENTRY",
+      "UNRESOLVED_ENTRY_GAP",
+      "UNRESOLVED_EXIT_GAP",
+      "UNRESOLVED_EXIT_NO_BAR",
+      "EXCLUDED_BOUNDARY"
+    ],
+    "outcome_coverage": "RESOLVED / (RESOLVED + UNRESOLVED_*) >= 0.95",
+    "sensitivity": "Delta with unresolved outcomes assigned -1R and +1R; unpaired difference of means; both reported for every hypothesis"
+  },
+  "position_rules": {
+    "one_trade_per_signal": "Each fired signal is one trade sized at 1R risk; no pyramiding, scaling or reversal.",
+    "pair_lock": "A pair accepts a new signal only if no earlier ACCEPTED signal of that pair has a nominal exit instant after the new signal's entry instant. The lock depends only on signals and nominal schedules (clarification C-1), so Stage 1 (stop-free) and Stage 2 (stops) and the benchmarks see identical populations."
+  },
+  "retained_qualification_thresholds": {
+    "cost_adjusted_profit_factor_min": 1.3,
+    "min_effective_out_of_sample_trades": 500,
+    "net_expectancy": "robust positive: net mean R > 0 with the lower bound of the two-sided MBB confidence interval (level 1 - 0.05/k, k = number of candidates frozen concurrently) above zero, and net mean R > 0 under the p95 spread stress",
+    "note": "Thresholds are retained from ALPHA_FROZEN_RESEARCH_PROTOCOL.md and are never optimisation targets or relaxed for unsuccessful candidates."
+  },
+  "risk_limits": {
+    "decision": "D5",
+    "measures_reported_in_historical_evaluation": [
+      "max drawdown (signal-ordered, exit-ordered, concurrent)",
+      "tail loss: p95/p99 trade R, 5% expected shortfall, worst day",
+      "net exposure per currency and simultaneous-exposure maxima",
+      "pair and quarter concentration",
+      "leg correlation (RS-1)"
+    ],
+    "sizing": "equal nominal 1R risk per trade for research comparison; no capital allocation or live trading is authorised",
+    "status": "Numerical qualification limits are fixed BEFORE candidate nomination and before any prospective freeze; never selected retrospectively."
+  },
+  "risk_normalisation": {
+    "R_unit": "D = 2.0 x ATR14 (price units), a NOMINAL distance anchored at the entry mid price; ATR14 of the decision day (daily families) or of the most recent closed NY trading day (intraday hypotheses). 1R = D.",
+    "executable_stop_distance": "Entry to stop = D + s/2 for the entry spread s, because the half-spread is already in the executable entry price; the stop level is mid_entry -/+ D adjusted by the executable side (long: stop on the bid side). Spread is therefore charged once, in executable prices.",
+    "gross_R": "direction x (exit mid - entry mid) / D (Stage 1; no spread, slippage, financing or stop).",
+    "net_R": "Stage 2 onward: executable prices, primary slippage, financing; Stage 2 results carry an evidence-grade label.",
+    "separate_line_items": "entry slippage; spread paid at exit; gap excess (fill beyond the stop level); financing. Each is reported separately in R; none is hidden inside D."
+  },
+  "stages": {
+    "stage1": {
+      "labels": [
+        "PASS",
+        "PASS_FRAGILE",
+        "REJECT_NO_EFFECT",
+        "REJECT_REVERSE_EFFECT",
+        "REJECT_BELOW_COST",
+        "INCONCLUSIVE_UNDERPOWERED",
+        "INCONCLUSIVE_MISSINGNESS"
+      ],
+      "name": "Market-behaviour effectiveness",
+      "numeric": {
+        "alpha": 0.05,
+        "benchmark_coverage_min": 0.95,
+        "ess_min": 100,
+        "n_signals_min": 150,
+        "outcome_coverage_min": 0.95
+      },
+      "pass_all_of": [
+        "Delta > 0",
+        "Holm-adjusted p < 0.05",
+        "mean gross R >= mean modelled round-trip cost in R at the 5-day-sample p50 spread (break-even screen)",
+        "n_signals >= 150",
+        "ESS >= 100"
+      ],
+      "primary_comparisons_max": 8,
+      "reverse_effect_note": "A significant reverse effect is recorded but never converted into a reversed strategy; that would be a new hypothesis needing its own pre-registration.",
+      "statistic": "Delta = mean_i (gross_R_i - e_i) at the hypothesis' primary horizon, vs its named primary benchmark",
+      "test": "two-sided null-centred paired block-bootstrap p-value (inference.test), Holm over the Stage 1 family at alpha = 0.05; horizon-dependent block length"
+    },
+    "stage2": {
+      "bonferroni_over_survivors": true,
+      "name": "Cost-adjusted economic feasibility",
+      "pass_all_of": [
+        "net PF at the primary cost >= 1.30",
+        "net mean R > 0 under the p95 spread stress",
+        "bootstrap probability that net mean R > 0 is at least 0.80 (screen; confirmation is prospective)"
+      ],
+      "population": "Stage 1 survivors only"
+    },
+    "stage3": {
+      "concentration_definition": "share_u = max(0, net R_u) / sum_v max(0, net R_v) over units v (pairs; quarters). Negative contributions never enter the denominator.",
+      "folds": "five consecutive folds starting 2021-12-05: four 12-month folds ending 2022-12-04, 2023-12-04, 2024-12-04 and 2025-12-04, and a fifth fold of 2025-12-05 to 2026-06-04 (half length); a fold with fewer than 20 trades is uninformative",
+      "name": "Historical robustness and chronological assessment",
+      "pass_all_of": [
+        "at least 3 informative folds (>= 20 net trades each) and net mean R > 0 in at least ceil(0.8 m) of the m informative folds",
+        "leave-one-pair-out net PF >= 1.15 for every conclusive omission (omissions leaving < 150 trades are inconclusive; more than 2 of 7 inconclusive makes Stage 3 inconclusive)",
+        "every predefined one-at-a-time sensitivity point has net mean R > 0 and at least two thirds have net PF >= 1.30",
+        "total net R > 0 and |total net R| >= 5 percent of the sum of absolute unit contributions; positive-contribution share of any single pair <= 40 percent and of any calendar quarter <= 25 percent",
+        "lower bound of the 95 percent MBB interval of net mean R > 0 at the primary block length"
+      ],
+      "walk_forward_note": "No parameter is fitted, so no re-estimation is possible or implied; chronological folds test stability of a fixed rule. Rolling trailing windows inside a rule are point-in-time by construction."
+    },
+    "stage4": {
+      "ess_monitoring": "ESS is computed monthly from variance and dependence only; the mean is not inspected for the stopping decision; the size of the procedure is validated by simulation.",
+      "final_evaluation": "Exactly one final evaluation, at the first month-end checkpoint at which prospective ESS >= 500 (frozen variance-ratio estimator on net R). No repeated attempts after a failed final evaluation without a new approved protocol and a new freeze.",
+      "futility_look": "one non-binding-for-success look at ESS = 250: stop for futility if the 80 percent one-sided upper confidence bound of net mean R is <= 0; no early success claim is permitted",
+      "max_concurrent_candidates": 2,
+      "maximum_duration": "Not assumed here; to be set by management at Gate G from the measured Stage 1 frequency and dependence.",
+      "name": "Frozen prospective qualification (single pre-specified final evaluation)",
+      "success": [
+        "ESS >= 500 on prospective trades only",
+        "net PF >= 1.30 at observed prospective execution costs",
+        "robust positive expectancy as defined in retained_qualification_thresholds",
+        "management-approved risk, drawdown and concentration limits satisfied (decision D5)"
+      ]
+    }
+  },
+  "state_and_fresh_signals": {
+    "fresh": "A signal fires at decision day d only if S_d != 0, S_{d-1} is computable and S_d != S_{d-1} (a transition into a long or short state). A persisting state, or an undefined previous state, fires nothing. S_{d-1} is evaluated on the data truncated at d-1.",
+    "state": "Each daily rule defines a state S_d in {-1, 0, +1}, computed on every valid trading day (including Fridays)."
+  },
+  "status_note": "Specification. Version 1.1.0 applies the Gate E conditional-approval amendments; becomes binding for Stage 1 only after Gate F acceptance and Gate G authorisation. Any later change requires a new version and a new SHA-256.",
+  "supersedes": {
+    "file": "csc_v1.0.0.json",
+    "sha256": "0034021cdb838b96aead45a06d6fdb15e8e4249f4ff752afa054c90bae691b4b",
+    "version": "1.0.0"
+  },
+  "title": "Project Alpha Phase 4 Common Specification Conventions",
+  "universe": {
+    "base_currency_pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "NZDUSD"
+    ],
+    "currencies": [
+      "USD",
+      "EUR",
+      "GBP",
+      "JPY",
+      "CHF",
+      "AUD",
+      "CAD",
+      "NZD"
+    ],
+    "note": "Only the seven USD pairs have stored history. Synthetic crosses may be used as analytical constructs but are not executable and are not traded.",
+    "pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "USDCHF",
+      "AUDUSD",
+      "USDCAD",
+      "NZDUSD"
+    ],
+    "quote_currency_pairs": [
+      "USDJPY",
+      "USDCHF",
+      "USDCAD"
+    ]
+  },
+  "version": "1.1.0"
+}

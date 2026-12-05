@@ -1,13 +1,23 @@
-# Project Alpha Phase 4: Specification Manifest (Gate E)
+# Project Alpha Phase 4: Specification Manifest (Gate F, specification version 1.1.0)
 
-Base: branch `research/alpha-phase0a`, commit `c47c1bf` (Gate D). Specification only: **no Phase 4 hypothesis has been executed on any data; no candidate selected; no parameter optimised; no prospective data read; no data acquired.** The Phase 3 manifest (`ALPHA_EVIDENCE_MANIFEST.md`) is unchanged and remains the evidence record for Phases 0-3.
+Branch `research/alpha-phase0a`. Gate E conditional approval + Stage 0 (synthetic fixtures only). **No Phase 4 hypothesis has been executed on real market data; no candidate selected; no parameter changed; no prospective or reserve (R0) data read; no provider request made (A0 blocked: no credentials); no production, V2/V3 or Observer change.**
+The Phase 3 manifest (`ALPHA_EVIDENCE_MANIFEST.md`) is unchanged and remains the evidence record for Phases 0-3. Version 1.0.0 specifications (Gate E submission) are retained unmodified as superseded evidence; each 1.1.0 file records the hash of the file it supersedes.
 
-## 1. Versioned, hashed candidate specifications
+## 1. Versioned, hashed candidate specifications (18 files)
 
-Identifier format: `spec_id@version#sha256-prefix(12)`. The SHA-256 is of the exact file bytes (canonical JSON: sorted keys, 2-space indent, trailing newline, enforced by a test). Changing any value requires a new version, a new file name and a new hash; superseded versions stay in the repository. The specifications bind only after Gate E approval.
+Identifier format `spec_id@version#sha256-prefix(12)`; SHA-256 of the exact file bytes (canonical JSON, enforced by a test). Version 1.1.0 amends conventions only (amendments 1-13, clarifications C-1..C-6); hypotheses, signals, parameters, sensitivities and primary metrics are asserted identical to 1.0.0 by a test. Version 1.1.0 binds Stage 1 only after Gate F acceptance and Gate G authorisation.
 
 | Identifier | File | SHA-256 |
 |---|---|---|
+| `CSC@1.1.0#ecb98af12d8c` | `alpha_phase0a/phase4_specs/csc_v1.1.0.json` | `ecb98af12d8c0cfaf19b0105c636cdce3f423b70c154fe94aab5426259cc12df` |
+| `MR-1@1.1.0#79b23d0e3586` | `alpha_phase0a/phase4_specs/mr1_v1.1.0.json` | `79b23d0e3586f8c5507e6716adadda1b18bd02e581a19ff64c0ea8b8bfcd69f2` |
+| `RS-1@1.1.0#6345cca8a145` | `alpha_phase0a/phase4_specs/rs1_v1.1.0.json` | `6345cca8a14558c772482e7ac0ac67340f72c886a044e0f826fd0074c50cd1b5` |
+| `SS-1@1.1.0#c1e318952d05` | `alpha_phase0a/phase4_specs/ss1_v1.1.0.json` | `c1e318952d058586b218de2f26287ceeccd9f70e499f261d7eef3b35d8c504d0` |
+| `SS-2@1.1.0#677cc0f5bafa` | `alpha_phase0a/phase4_specs/ss2_v1.1.0.json` | `677cc0f5bafa72cf201685a236a617cdca7b6a599d210bafcb8f72baa0a09476` |
+| `TC-1@1.1.0#8b0856908177` | `alpha_phase0a/phase4_specs/tc1_v1.1.0.json` | `8b08569081774e6d8f993ccf7768323a69c3486fce63a6e60f8e6435237e013f` |
+| `TC-2@1.1.0#d25bd297bd0f` | `alpha_phase0a/phase4_specs/tc2_v1.1.0.json` | `d25bd297bd0fbd73b3de25ff1cabbc11db9ed0d6c5a16054e7dcc828ffba1fa9` |
+| `VB-1@1.1.0#2734c3afd0b9` | `alpha_phase0a/phase4_specs/vb1_v1.1.0.json` | `2734c3afd0b91a2a19902f152c7e8236d7045b81bd8dbf720c5c1f9a787b6125` |
+| `VB-2@1.1.0#ea1e0c4eb484` | `alpha_phase0a/phase4_specs/vb2_v1.1.0.json` | `ea1e0c4eb4843606df48b031f1076ba82995d8ef7b5f6bb093e9e67d47437a1f` |
 | `CSC@1.0.0#0034021cdb83` | `alpha_phase0a/phase4_specs/csc_v1.0.0.json` | `0034021cdb838b96aead45a06d6fdb15e8e4249f4ff752afa054c90bae691b4b` |
 | `MR-1@1.0.0#e633ab2ad880` | `alpha_phase0a/phase4_specs/mr1_v1.0.0.json` | `e633ab2ad880f6aa1904553ed78dd40ada95cc4be87e5299d0610bad5d9ca99c` |
 | `RS-1@1.0.0#9294fd63b022` | `alpha_phase0a/phase4_specs/rs1_v1.0.0.json` | `9294fd63b0225898b1228615adff66d74a7bc66b795423820b976d327d24bbf2` |
@@ -20,92 +30,100 @@ Identifier format: `spec_id@version#sha256-prefix(12)`. The SHA-256 is of the ex
 
 The specification rows above are parsed by `alpha_phase0a/tests/test_phase4_specs.py::test_manifest_hashes_match_files`.
 
-## 2. Deliverables (SHA-256)
+## 2. Gate F deliverables and Phase 4 documents (SHA-256)
 
 | File | SHA-256 |
 |---|---|
+| `ALPHA_GATE_E_DECISION_REGISTER.md` | `6c7479fc955df857afe97110ab4713b65b60bc19e2e987aa0ef12e84256bbd22` |
+| `ALPHA_STATISTICAL_METHOD_VALIDATION.md` | `93f0e4c270e82d1dc37c9f0ef7ae929034515b2c9d72a80dc4a3b5409d1722d2` |
+| `ALPHA_STAGE0_IMPLEMENTATION_REPORT.md` | `bec80867918a3205aa2e03bd921eaa1e75e008e972e72ab98338631d54a55b98` |
+| `ALPHA_STAGE0_FUNCTIONAL_ACCEPTANCE_REPORT.md` | `beca2215aec7b5d60db7eba60c1e9e3a5fc1911122c49b9aca7c75ed99e0db0a` |
+| `ALPHA_A0_PROVIDER_PROBE_REPORT.md` | `db36d130f6cf3f2a330f7f1897252ae2f893b37f19a73e6e8c5d2f94893b993d` |
+| `ALPHA_OBSERVER_INTERFACE_REQUIREMENTS.md` | `32035da2ad09bc32af2989cc5b2ee07239a1d3525933081269c3dfba3ce7f6b6` |
+| `ALPHA_STAGE1_EXECUTION_PLAN.md` | `52cc30a883cc244ca26c86b4f6d966adb0b9822e5ba97217c7e28f790b4da63d` |
+| `ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md` | `2364c10ea394885df0d08d8a55cfcf40ff4989e2604ee5d0633e06935513f159` |
+| `ALPHA_ALTERNATIVE_RESEARCH_PROTOCOL.md` | `77ed01342d360bf972f79055dfa40e8965bbd1fb44507917e1158c97bb64f01f` |
+| `ALPHA_ALTERNATIVE_HYPOTHESIS_REGISTER.md` | `32ab6a6000b1da5a7e0a27fd20fbc8810082ced3a2d2185e126edde2d06448c3` |
 | `ALPHA_A3_RESEARCH_CLOSEOUT.md` | `89e3bbee97b80f9bfe4dee4d37bf72470732465f52b9b0e6c2346bf61f730675` |
-| `ALPHA_ALTERNATIVE_HYPOTHESIS_REGISTER.md` | `6665c1fb57e4577956dfb84d4fd6903436b439cc9d886afeb28d0339d04e88f8` |
-| `ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md` | `4f0d922031a763439f4c4d4586d90182b0676cf30196b0832bb3c75961a4cfa0` |
-| `ALPHA_ALTERNATIVE_RESEARCH_PROTOCOL.md` | `0ef1185ca327f9a90b70429957808ed984f632d78b70d9f4dad97368e99ac047` |
 | `ALPHA_EXECUTION_COST_EVIDENCE_PLAN.md` | `873f8dd6aa665070111228513fbead8d52cb75641a57e22ec551cf466e2040da` |
 | `ALPHA_RESEARCH_ARCHITECTURE.md` | `5cd6bac7d1329aab5505f229d2ff03d73149fe4ab75022b80831aff725937100` |
 | `ALPHA_RESOURCE_AND_DECISION_GATE_PLAN.md` | `ca91ad8fe13d928c4037f693c71eef2f40f9d22ec56a4387d350c0ba25c71dcc` |
 | `ALPHA_SPECIFICATION_MANIFEST.md` | not hashed (self-reference) |
 
-`ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md` is generated from the JSON by `python alpha_phase0a/spec_registry.py --render`; a test fails if it drifts from the JSON.
+`ALPHA_PREREGISTERED_STRATEGY_SPECIFICATIONS.md` is generated from the JSON by `python alpha_phase0a/spec_registry.py --render`; a test fails if it drifts.
 
-## 3. Tools and outputs added in Phase 4
+## 3. Stage 0 source, tools and requirements
 
 | File | SHA-256 |
 |---|---|
-| `alpha_phase0a/spec_registry.py` | `2daa940806749fce5b293d75487be6ffd84d84a21b367703053f63a3f26c1896` |
-| `alpha_phase0a/phase4_market_descriptive.py` | `e13131db74f18077910e364dc66cb6431ee2065f58c5c2863ac298012e12ab88` |
-| `alpha_phase0a/tests/test_phase4_specs.py` | `85a0bd5401521702fbff3bb25631edc39bd4eb534ac03147b644090b17603148` |
-| `alpha_phase0a/output_phase4/cost_to_risk_arithmetic.csv` | `13d446810c756fcab5780080f90ef908b5e5e412f40440c79419a8c7bbc6352c` |
+| `alpha_phase0a/lab/__init__.py` | `e15bdc519f8f261b3f36c5b262c88c0727f55a55a6c422b18643d5786b2cbd66` |
+| `alpha_phase0a/lab/benchmarks.py` | `020234773e160b30a6d11b0a29708eaa60628088d3d6d3235e9499726ad1f341` |
+| `alpha_phase0a/lab/boundaries.py` | `c19e1d24ac85a91aef04ce5e8f9ab6ab0db81c87d5ea89b01e33e77f2209bf3c` |
+| `alpha_phase0a/lab/calendar_ny.py` | `403a5e10f9229162c011faefe38d035026dac29007381868da52eef19e5f72cb` |
+| `alpha_phase0a/lab/costs_interface.py` | `a910309af82f493cffa5447ae8d05873fb3946ac91599632a5f23a2574d8414d` |
+| `alpha_phase0a/lab/daily.py` | `e506efc477362dcfa132221348f2e970d12b562c11ed634e3aa3816ebf15218a` |
+| `alpha_phase0a/lab/evidence.py` | `321abba20aff52ea7ffd585887e50602b088b41c62182c62f3d708e1a351928d` |
+| `alpha_phase0a/lab/execution_s1.py` | `51f6f34e6717c922662a0d9975a483a319b1e5d3dcb6238fc33cbb3170476591` |
+| `alpha_phase0a/lab/pit.py` | `532f8fb7b5d04adb1fa1b6e983fce8709a97ab426ac86063c847697a4f0f4856` |
+| `alpha_phase0a/lab/scan.py` | `44d386fdd17fa8c6ce33d6d1539eda2dc44d59091bae6b8bf8c9977aa0075015` |
+| `alpha_phase0a/lab/signals.py` | `85ff00aeb2033174e72d8e7e7e5d5766fa4deaab2568453e5bed44925af3ceb3` |
+| `alpha_phase0a/lab/stage1.py` | `514126ebb7b8259fca84c05fe2891f95870e1f4ccec03339b95099f899bbf07d` |
+| `alpha_phase0a/lab/stats.py` | `eab8353af39f0d93d9fc7f2615cc94b3e90af856906cf9f3a1f6e4d7656c037a` |
+| `alpha_phase0a/lab/strategies.py` | `84333fe866f4873b3859cdd0c5923260bd54fcbbff571ce71d317f8f25495ddb` |
+| `alpha_phase0a/lab/synthetic.py` | `b92a2b3b37016ef7700c1f41462fb14b469f56100a61684276c913b48177ce71` |
+| `alpha_phase0a/lab/validate_pipeline.py` | `e9ddfcddcb3d7b9dcb6c9a98a69385e018f06d34f346f34b43d057f3e552d71c` |
+| `alpha_phase0a/lab/validate_stats.py` | `fd1ad036a2107667c889110e4382595eb8ce03ebc4d4f612bf4a24c2eaa51b8a` |
+| `alpha_phase0a/lab/tools/derive_holiday_calendar.py` | `b77860a346173f8e019c8e41ed0eca8768d11319310ff2e3e740bb07669cb123` |
+| `alpha_phase0a/lab/tools/coverage_impact.py` | `223f43f6cf8c42d3f10de293556621f9eb5626b2058e942e93b2f2cabaee798b` |
+| `alpha_phase0a/lab/data/holiday_calendar_v1.json` | `3b3ce9287fe2c42609e082f561150ce32b0840e6520e7ef8f678b3fb0e8191d5` |
+| `alpha_phase0a/spec_registry.py` | `3ea47e859c87e02f858741c3387db853ad392c20809475e87f6fa6ec24ad3321` |
+| `alpha_phase0a/amend_specs_v110.py` | `679198604161904e45f36d7210e4d63022319cd1a3e6b466572c8f063dae4391` |
+| `alpha_phase0a/a0_probe.py` | `a709b34772298676c9048752989ca13790fee4425e8dfcdd03873dbcb1c2a048` |
+| `alpha_phase0a/build_stage0_package.py` | `83e18b5e6de328e20903179302e193ff48a7daf131cf24701e15fbcb766a2e53` |
+| `alpha_phase0a/make_manifest.py` | `0293773b551a321ff077c0d9230aebca352f0c3094e8f69c6711c656fa2535b6` |
+| `alpha_phase0a/requirements.txt` | `6d43aff016634228906c4422e9cb85e756dce6f6397d75f1c1eb9253c2a401d3` |
+| `alpha_phase0a/REPRODUCE.md` | `6c6d7e7d8eca731740c99339843a4797de2c940807fff93863a07e4350459189` |
 
-## 4. Preserved A3 and Phase 3 evidence (unmodified, hashed at this commit)
+## 4. Tests
+
+| File | SHA-256 |
+|---|---|
+| `alpha_phase0a/tests/conftest.py` | `39bba2ebabef987d0314457ec10cf0a06ca463cc8a161d7dab48e4f1db509a0b` |
+| `alpha_phase0a/tests/test_a0_probe.py` | `8b330344385993d533b3399d173a5ef80dd296a999285b158d4ac27e74172ac5` |
+| `alpha_phase0a/tests/test_alpha_v3_control_parity.py` | `f750b22d0944550c647e9ad9e086278760468982e758db75989be1c1ec8d05da` |
+| `alpha_phase0a/tests/test_lab_benchmarks.py` | `f2aaf1697c0a5f573caf57bd6888d2cfe7e94ad73a34c652ae86bd367a7fd3e7` |
+| `alpha_phase0a/tests/test_lab_calendar_daily.py` | `20cbf2a1341fcf537111be1eb926c63d4402988ed8c57e6f19b402be292e2fd5` |
+| `alpha_phase0a/tests/test_lab_execution.py` | `c8c657456ee291e9ba7c52ee6d7a806af911719ece0e28193dbf3621f05d7f10` |
+| `alpha_phase0a/tests/test_lab_pipeline.py` | `878ee39075024f7bfc071b77d38bafb1a945d897493d7caa1805b5577f8172a5` |
+| `alpha_phase0a/tests/test_lab_stats.py` | `65261b78dc48542f9da49b43c337e83532bdbb0d01a7d1acf4d3acf9261ad1f5` |
+| `alpha_phase0a/tests/test_lab_strategies.py` | `3d3399985adf6070988526a706e599b45ea1b955dabda413a1bb1b7db2d16b3a` |
+| `alpha_phase0a/tests/test_phase4_specs.py` | `5621b02d51d25454bcefbb867749f32669f6ee6832a2a0758a6c994a0da24989` |
+
+## 5. Simulation and data-quality results (synthetic, or timestamps/status only)
+
+| File | SHA-256 |
+|---|---|
+| `alpha_phase0a/lab/results/coverage_impact.json` | `9334ce9386d02995c1b1bc26485de042f8fbff7c66b594d8f001b90ed70a735d` |
+| `alpha_phase0a/lab/results/pipeline_validation.json` | `910879e113aabd39ec213fb01403c15b4ceeffe13f7ad9fdf9c8ed46c5686300` |
+| `alpha_phase0a/lab/results/stat_validation.json` | `4fe35cfc8594e6003787da30551cc5dfe0779f9680564069fcd18c451f7c044e` |
+| `alpha_phase0a/lab/results/stat_validation_persist.json` | `f4c4cbea8797e68b63e1e1bdff8e594235697a2d60205a08ff7d77651d59db9e` |
+| `alpha_phase0a/lab/results/stat_validation_stopping.json` | `50ded642370adf6896a7aea46ccb787f4436688c913fd6da8f395b91aeea842b` |
+| `alpha_phase0a/output_stage0/a0_probe_result.json` | `63fbab72d82e2911c7346bd24494ef5219d0a1a5e1bd4392f4692c8e977d8b2a` |
+
+`stat_validation.json` contains a first stopping-study block (target ESS 40) that was degenerate and is superseded by `stat_validation_stopping.json` (target ESS 250).
+
+## 6. Preserved A3 and Phase 3 evidence (unmodified)
 
 | File | SHA-256 |
 |---|---|
 | `src/combiner.py` | `08efb0360a503c1506a33ba0471c4b15abb9e33c5a6963c9e6f44839809e7df3` |
 | `src/spreads.py` | `5198da0fb0d96146b849e606b59c331cd273ef7bdb45084e77152d1eab2872e5` |
-| `alpha_phase0a/canonical_reproduction.py` | `469333c95e2fe0ff4d10af9693d9c7e2829cebf0a5ec477bd78655a4becf0b4f` |
 | `alpha_phase0a/run_controls_v3.py` | `f497ccfbe34dcde095c38429d2a8fcf5723f271fa55eb672286abd0e55d0c685` |
+| `ALPHA_CORRECTED_ECONOMIC_CONTROL_RESULTS_V3.csv` | `be77a86ad8217090a034e1934b4a8d35ddd97ec0d3bffcd9377dba437acc9507` |
+| `ALPHA_PHASE3_FROZEN_COMPARISONS.md` | `a53f54d05f789d8cb9e84b683802c66c1a9960492a05e025f04a69af00f2234c` |
+| `alpha_phase0a/canonical_reproduction.py` | `469333c95e2fe0ff4d10af9693d9c7e2829cebf0a5ec477bd78655a4becf0b4f` |
 | `alpha_phase0a/signal_returns.py` | `f86870be38de4c8bafe8cbec9d9699d1833ac1b3c49ec1c322b09eddf528aa4b` |
 | `alpha_phase0a/frozen_phase3.py` | `ac5d4ddde0a74a2abb8ab58a80f16c1a1f8b8ba215f8bc322309d03233a7fef6` |
-| `ALPHA_PHASE3_FROZEN_COMPARISONS.md` | `a53f54d05f789d8cb9e84b683802c66c1a9960492a05e025f04a69af00f2234c` |
-| `ALPHA_CANONICAL_STRATEGY_REGISTER.md` | `54e00a6254be4516984d239f08a89b1e94afb52953e1e0e6c1658107d04758b1` |
-| `ALPHA_CANONICAL_REPRODUCTION_REPORT.md` | `7f862169405847a3a6f5360571484ef52917680aa55887944b12e65d06a5842f` |
-| `ALPHA_SIGNAL_PARITY_RESULTS.csv` | `d64864f743f9f1ef73bcfa12523d0c48b5073b9b2098f1f3dcb659091bbb3120` |
-| `ALPHA_CORRECTED_ECONOMIC_CONTROL_RESULTS.csv` | `59c657189f21dcafa19b1b7c322e70795dbe1881fe111f6609efd5e163d6eb78` |
-| `ALPHA_CORRECTED_ECONOMIC_CONTROL_RESULTS_V3.csv` | `be77a86ad8217090a034e1934b4a8d35ddd97ec0d3bffcd9377dba437acc9507` |
-| `ALPHA_CORRECTED_CANONICAL_BASELINE_REPORT.md` | `cb25070c20ecb1c802dabde8b79ae0624812b463245a0ac59c59c5c22cb1a8bc` |
-| `ALPHA_CORRECTED_CANONICAL_BASELINE_REPORT_WP15_CHECKPOINT.md` | `27dfd7bd94abc9fdd9aaeee640ff2ade67850ae11c81711dfe0e5f80251f6242` |
-| `ALPHA_POPULATION_RECONCILIATION.md` | `fa946badd863ae337f33f7d96e8e402b1c4099fee01993248e369540543d510b` |
-| `ALPHA_SIGNAL_EFFECTIVENESS_REPORT.md` | `a67dff2624ae87269e57a1a6c5c90d8d0abd18d8163b7fe7e0a818ce76157f97` |
-| `ALPHA_SIGNAL_RETURN_DISTRIBUTIONS.csv` | `2acd99708ac9d59b0e2bf8a0743539d4893ed7ad86986bdc31ea22294578e341` |
-| `ALPHA_CONDITIONAL_EFFECTIVENESS_RESULTS.csv` | `ee741a1368e497d3976a03e272cf36b383f392ba63f5d8ace3a6de9f7950b509` |
-| `ALPHA_INDICATOR_ATTRIBUTION_REPORT.md` | `307b4afcf1353a3e646ba4a86c97da3f5ff965bbcdbd6a3c13db0b5629f44421` |
-| `ALPHA_INDICATOR_COMPARISON_RESULTS.csv` | `d148ef58a35d095e7a236683a3e456022ac788430ac5c5c4d6adbfc5009c9d60` |
-| `ALPHA_STATISTICAL_UNCERTAINTY_REPORT.md` | `7a1edee5a781d0c6596b0a875a7b85f85ae808664aab7e51c5ffb48b85859a17` |
-| `ALPHA_RESEARCH_OPPORTUNITY_REGISTER.md` | `b283736ad4a393aab41a55f48975fecc3b881f2fe6fa431254716f8b5b7bfe8e` |
-| `ALPHA_FUNCTIONAL_ACCEPTANCE_REPORT.md` | `044ffc88f6cb581ee1824f6cde05fffab22e3c58559d477621152ea0dd8f9fb0` |
-| `ALPHA_EVIDENCE_MANIFEST.md` | `0563be173c6ed573c7e4e6565286dc6a057f3bb7089d50e71290bb681a2c13cd` |
-| `ALPHA_BENCHMARK_RESULTS.md` | `6765281832e41d3314b8925d1f95d1d635d6cdd487f5d6a157b59dd8d164fa0b` |
-| `ALPHA_FROZEN_RESEARCH_PROTOCOL.md` | `d080f8aa1ed77aba0691042eb43a484bc690118a7b460ad8b321b83f68bc78d1` |
-| `PROJECT_ALPHA_PHASE3.zip` | `e67cbad4b22b89dcc8ec4ce24b2b484f910a617e35d78b9bac882b0baf4837a8` |
 
-`ALPHA_PHASE3_FROZEN_COMPARISONS.md` and `alpha_phase0a/frozen_phase3.py` are byte-identical to the freeze commit `6ed09e3`.
-
-## 5. Tests and reproduction
-
-```
-.venv/bin/python -m pytest alpha_phase0a/tests -q            # Phase 3 suite plus the Phase 4 specification tests
-.venv/bin/python alpha_phase0a/spec_registry.py --hashes    # print specification hashes
-.venv/bin/python alpha_phase0a/spec_registry.py --render    # regenerate the specifications document
-.venv/bin/python alpha_phase0a/phase4_market_descriptive.py # cost-to-risk arithmetic (market-descriptive, no signals)
-```
-
-Environment: `alpha_phase0a/requirements.txt` (unchanged from Phase 3).
-
-## 6. Data and evidence status
-
-- Stage 1-3 window: 2021-12-05 to 2026-06-04, research-exposed (all of it). Historical reserve R0: 2026-06-05 to 2026-09-04, unread for any Phase 4 outcome. Excluded: 2026-09-05 to 2026-12-03. Prospective: after each candidate's own freeze instant.
-- Specification development used the stored price history only for market-descriptive arithmetic (median ATR14 per pair and its ratio to observed and static spreads), computed over the full stored range 2021-12-05 to 2026-12-03, which includes R0. No signal, return, profit factor or accuracy of any Phase 4 hypothesis was computed.
-- No provider request was made in Phase 4. No acquisition is authorised.
-
-## 7. Assumptions and unresolved items
-
-1. **Observer V3** is not defined anywhere in the repository; `ALPHA_RESEARCH_ARCHITECTURE.md` section 4 states the assumption and asks for confirmation (decision D4).
-2. **Bid/ask history availability** back to 2021-12-05 is unverified; the A0 probe in the cost plan (14 requests) is the proposed check and needs D2.
-3. **Literature references** are listed from memory for orientation and must be verified before any claim relies on them; no performance figure from the literature is used.
-4. **Priors** in the hypothesis register are qualitative judgements, not data-derived.
-5. **Stage 1-3 numeric rules** are proposals that lock at Gate E (D6); **risk limits L1-L9** are placeholders for management (D5).
-6. **Effort, request and storage figures** are estimates, not measurements.
-7. The 8-hypothesis Stage 1 family is low-powered for weak effects (see the power table in the register); INCONCLUSIVE_UNDERPOWERED outcomes are expected and are not rescued by relaxing thresholds.
-8. Formal Gate D acceptance of `PROJECT_ALPHA_PHASE3.zip` is pending; Phase 4 does not alter any Phase 3 file.
-
-## 8. Not authorised and not done
-
-No backtest of any alternative hypothesis, no candidate selection, no parameter optimisation, no prospective data read, no data acquisition, no production, V2 or V3 (Signal IQ) change, no order placement, no paid data purchase, no strategy deployment. The droplet and production services were not accessed.
+## 7. Package contents and exclusions
+`PROJECT_ALPHA_STAGE0_ACCEPTANCE.zip` is built by `alpha_phase0a/build_stage0_package.py` from the committed tree: the root `ALPHA_*` documents, `alpha_phase0a/` and `src/`. **Excluded:** the stored Parquet market data (`alpha_phase0a/data_platform/parquet/`, about 29 MB), caches, `.venv`, earlier zip packages and unrelated repository files. The two data-quality tools therefore cannot be re-run from the package; their outputs are included. The package's own SHA-256 is reported in the Gate F cover message (an archive cannot contain its own hash).

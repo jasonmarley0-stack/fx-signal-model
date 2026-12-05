@@ -1,0 +1,14 @@
+{
+  "environment": "practice",
+  "granularity": "H1",
+  "limitations": [
+    "OANDA_API_KEY is not present in the process environment; no request was made and no credential file was read, copied or searched for."
+  ],
+  "max_requests": 14,
+  "planned_requests": 14,
+  "price": "BAM",
+  "probe": "A0",
+  "requests_made": 0,
+  "responses": [],
+  "status": "BLOCKED_NO_CREDENTIALS"
+}

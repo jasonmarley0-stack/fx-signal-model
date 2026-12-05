@@ -1,0 +1,205 @@
+{
+  "B": 999,
+  "power": [
+    {
+      "B": 999,
+      "h": 10,
+      "lam": 0.6,
+      "mean_delta": 0.11744611015897258,
+      "mean_n_signals": 119.61711711711712,
+      "median_ess": 122.00887341227758,
+      "monte_carlo_se_at_0.05": 0.0084,
+      "name": "power_rho_0.1",
+      "phi": 0.2,
+      "primary_block": 14,
+      "q": 0.02,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.1742,
+        "null_centred_L14": 0.1742,
+        "null_centred_primary_L": 0.1742
+      },
+      "reps": 666,
+      "rho": 0.1
+    },
+    {
+      "B": 999,
+      "h": 10,
+      "lam": 0.6,
+      "mean_delta": 0.23429915851527022,
+      "mean_n_signals": 119.61711711711712,
+      "median_ess": 120.57654358097432,
+      "monte_carlo_se_at_0.05": 0.0084,
+      "name": "power_rho_0.2",
+      "phi": 0.2,
+      "primary_block": 14,
+      "q": 0.02,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.5646,
+        "null_centred_L14": 0.5511,
+        "null_centred_primary_L": 0.5511
+      },
+      "reps": 666,
+      "rho": 0.2
+    },
+    {
+      "B": 999,
+      "h": 10,
+      "lam": 0.6,
+      "mean_delta": 0.35113564019667937,
+      "mean_n_signals": 119.61711711711712,
+      "median_ess": 119.75956124461482,
+      "monte_carlo_se_at_0.05": 0.0084,
+      "name": "power_rho_0.3",
+      "phi": 0.2,
+      "primary_block": 14,
+      "q": 0.02,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.8829,
+        "null_centred_L14": 0.8799,
+        "null_centred_primary_L": 0.8799
+      },
+      "reps": 666,
+      "rho": 0.3
+    }
+  ],
+  "reps": 2000,
+  "runtime_seconds": 436,
+  "seed": 20261208,
+  "size": [
+    {
+      "B": 999,
+      "h": 5,
+      "lam": 0.0,
+      "mean_delta": -0.0008432995288799248,
+      "mean_n_signals": 217.148,
+      "median_ess": 218.4276908813942,
+      "monte_carlo_se_at_0.05": 0.0049,
+      "name": "iid_overlap_h5",
+      "phi": 0.0,
+      "primary_block": 7,
+      "q": 0.035,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.056,
+        "null_centred_L1": 0.0555,
+        "null_centred_L14": 0.0605,
+        "null_centred_L5": 0.0525,
+        "null_centred_L7": 0.053,
+        "null_centred_primary_L": 0.053
+      },
+      "reps": 2000,
+      "rho": 0.0
+    },
+    {
+      "B": 999,
+      "h": 5,
+      "lam": 0.6,
+      "mean_delta": -0.0002992687559306846,
+      "mean_n_signals": 217.148,
+      "median_ess": 219.71628588856015,
+      "monte_carlo_se_at_0.05": 0.0049,
+      "name": "ar1_factor_h5",
+      "phi": 0.2,
+      "primary_block": 7,
+      "q": 0.035,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.049,
+        "null_centred_L1": 0.049,
+        "null_centred_L14": 0.054,
+        "null_centred_L5": 0.05,
+        "null_centred_L7": 0.0495,
+        "null_centred_primary_L": 0.0495
+      },
+      "reps": 2000,
+      "rho": 0.0
+    },
+    {
+      "B": 999,
+      "h": 10,
+      "lam": 0.6,
+      "mean_delta": -0.0005251573149740803,
+      "mean_n_signals": 119.792,
+      "median_ess": 122.11079093362986,
+      "monte_carlo_se_at_0.05": 0.0049,
+      "name": "ar1_factor_h10",
+      "phi": 0.2,
+      "primary_block": 14,
+      "q": 0.02,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.062,
+        "null_centred_L1": 0.0565,
+        "null_centred_L14": 0.059,
+        "null_centred_L28": 0.063,
+        "null_centred_L5": 0.0565,
+        "null_centred_primary_L": 0.059
+      },
+      "reps": 2000,
+      "rho": 0.0
+    },
+    {
+      "B": 999,
+      "h": 10,
+      "lam": 0.0,
+      "mean_delta": -0.0003024793367039259,
+      "mean_n_signals": 119.792,
+      "median_ess": 121.78300060378642,
+      "monte_carlo_se_at_0.05": 0.0049,
+      "name": "iid_h10",
+      "phi": 0.0,
+      "primary_block": 14,
+      "q": 0.02,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.0535,
+        "null_centred_L1": 0.0515,
+        "null_centred_L14": 0.052,
+        "null_centred_L28": 0.0525,
+        "null_centred_L5": 0.051,
+        "null_centred_primary_L": 0.052
+      },
+      "reps": 2000,
+      "rho": 0.0
+    },
+    {
+      "B": 999,
+      "h": 10,
+      "lam": 0.6,
+      "mean_delta": -0.0008198042308861875,
+      "mean_n_signals": 75.5545,
+      "median_ess": 76.53641334246636,
+      "monte_carlo_se_at_0.05": 0.0049,
+      "name": "ar1_factor_h10_n150",
+      "phi": 0.2,
+      "primary_block": 14,
+      "q": 0.012,
+      "rejection_rate_alpha_0.05": {
+        "legacy_percentile_p_at_primary": 0.051,
+        "null_centred_L1": 0.0495,
+        "null_centred_L14": 0.049,
+        "null_centred_L28": 0.05,
+        "null_centred_L5": 0.047,
+        "null_centred_primary_L": 0.049
+      },
+      "reps": 2000,
+      "rho": 0.0
+    }
+  ],
+  "stopping": {
+    "B": 199,
+    "effect": {
+      "median_month_of_final_look": 6.0,
+      "naive_monthly_peeking_rejection_rate": 1.0,
+      "share_reaching_target": 1.0,
+      "single_final_look_rejection_rate": 0.6925
+    },
+    "months": 60,
+    "note": "target ESS scaled down from 500 for runtime; the logic (single look at first ESS >= target vs repeated looks) is identical",
+    "null": {
+      "median_month_of_final_look": 6.0,
+      "naive_monthly_peeking_rejection_rate": 0.245,
+      "share_reaching_target": 1.0,
+      "single_final_look_rejection_rate": 0.045
+    },
+    "reps": 400,
+    "target_ess": 40,
+    "trades_per_month": 14
+  }
+}
