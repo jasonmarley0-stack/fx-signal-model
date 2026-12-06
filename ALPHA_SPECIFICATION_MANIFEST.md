@@ -58,20 +58,25 @@ The specification rows above are parsed by `alpha_phase0a/tests/test_phase4_spec
 |---|---|
 | `alpha_phase0a/lab/__init__.py` | `e15bdc519f8f261b3f36c5b262c88c0727f55a55a6c422b18643d5786b2cbd66` |
 | `alpha_phase0a/lab/benchmarks.py` | `020234773e160b30a6d11b0a29708eaa60628088d3d6d3235e9499726ad1f341` |
-| `alpha_phase0a/lab/boundaries.py` | `c19e1d24ac85a91aef04ce5e8f9ab6ab0db81c87d5ea89b01e33e77f2209bf3c` |
+| `alpha_phase0a/lab/boundaries.py` | `8f263ea7ec723be1316f4fc8f8a3da8fe57de56d28d1632d898c4dcae4c69f4c` |
 | `alpha_phase0a/lab/calendar_ny.py` | `403a5e10f9229162c011faefe38d035026dac29007381868da52eef19e5f72cb` |
 | `alpha_phase0a/lab/costs_interface.py` | `a910309af82f493cffa5447ae8d05873fb3946ac91599632a5f23a2574d8414d` |
 | `alpha_phase0a/lab/daily.py` | `e506efc477362dcfa132221348f2e970d12b562c11ed634e3aa3816ebf15218a` |
 | `alpha_phase0a/lab/evidence.py` | `321abba20aff52ea7ffd585887e50602b088b41c62182c62f3d708e1a351928d` |
 | `alpha_phase0a/lab/execution_s1.py` | `51f6f34e6717c922662a0d9975a483a319b1e5d3dcb6238fc33cbb3170476591` |
+| `alpha_phase0a/lab/investigate_mr1.py` | `f47e8a59ddc0eacb110fb445733a5e65375cf115cf2158810af7ee55c88a2af5` |
 | `alpha_phase0a/lab/pit.py` | `532f8fb7b5d04adb1fa1b6e983fce8709a97ab426ac86063c847697a4f0f4856` |
+| `alpha_phase0a/lab/real_data.py` | `f10a4d20ae517927f9adf391fc14338f159c6d1d9a6fd2b83a71054b7c8929b1` |
+| `alpha_phase0a/lab/run_stage1_historical.py` | `2c12143e810f311318bb8a9d23e4efa29a00000107b2bdbbef1d9ab2287da0cf` |
 | `alpha_phase0a/lab/scan.py` | `44d386fdd17fa8c6ce33d6d1539eda2dc44d59091bae6b8bf8c9977aa0075015` |
 | `alpha_phase0a/lab/signals.py` | `85ff00aeb2033174e72d8e7e7e5d5766fa4deaab2568453e5bed44925af3ceb3` |
-| `alpha_phase0a/lab/stage1.py` | `514126ebb7b8259fca84c05fe2891f95870e1f4ccec03339b95099f899bbf07d` |
+| `alpha_phase0a/lab/stage1.py` | `0f57af0a437310a81825c14125a9ab22f8aa8fbbad1ac00b193708158700198c` |
+| `alpha_phase0a/lab/stage1_export.py` | `9b091f62fb91c26f7ca5562567c6c54421bd0d5157e84ad0f236eeafe1b66896` |
+| `alpha_phase0a/lab/stage1_report.py` | `f97765f1be91b9da94220f6056950a0754d32a471cf7c6e69b12315fb42511d9` |
 | `alpha_phase0a/lab/stats.py` | `eab8353af39f0d93d9fc7f2615cc94b3e90af856906cf9f3a1f6e4d7656c037a` |
-| `alpha_phase0a/lab/strategies.py` | `84333fe866f4873b3859cdd0c5923260bd54fcbbff571ce71d317f8f25495ddb` |
+| `alpha_phase0a/lab/strategies.py` | `f7ade07713be1cf45a3f82ba88cae21b734783ec362960472c79ddb796b26d4f` |
 | `alpha_phase0a/lab/synthetic.py` | `b92a2b3b37016ef7700c1f41462fb14b469f56100a61684276c913b48177ce71` |
-| `alpha_phase0a/lab/validate_pipeline.py` | `e9ddfcddcb3d7b9dcb6c9a98a69385e018f06d34f346f34b43d057f3e552d71c` |
+| `alpha_phase0a/lab/validate_pipeline.py` | `5fbbbdc3672a115dc691d676b356aedb096307af5dffc9b771267f1cfbef7b6d` |
 | `alpha_phase0a/lab/validate_stats.py` | `fd1ad036a2107667c889110e4382595eb8ce03ebc4d4f612bf4a24c2eaa51b8a` |
 | `alpha_phase0a/lab/tools/derive_holiday_calendar.py` | `b77860a346173f8e019c8e41ed0eca8768d11319310ff2e3e740bb07669cb123` |
 | `alpha_phase0a/lab/tools/coverage_impact.py` | `223f43f6cf8c42d3f10de293556621f9eb5626b2058e942e93b2f2cabaee798b` |
@@ -94,7 +99,9 @@ The specification rows above are parsed by `alpha_phase0a/tests/test_phase4_spec
 | `alpha_phase0a/tests/test_lab_benchmarks.py` | `f2aaf1697c0a5f573caf57bd6888d2cfe7e94ad73a34c652ae86bd367a7fd3e7` |
 | `alpha_phase0a/tests/test_lab_calendar_daily.py` | `20cbf2a1341fcf537111be1eb926c63d4402988ed8c57e6f19b402be292e2fd5` |
 | `alpha_phase0a/tests/test_lab_execution.py` | `c8c657456ee291e9ba7c52ee6d7a806af911719ece0e28193dbf3621f05d7f10` |
-| `alpha_phase0a/tests/test_lab_pipeline.py` | `878ee39075024f7bfc071b77d38bafb1a945d897493d7caa1805b5577f8172a5` |
+| `alpha_phase0a/tests/test_lab_pipeline.py` | `200294dfe2629c1312b3811894a6e37339425b58738a6837623156d0427dc390` |
+| `alpha_phase0a/tests/test_lab_stage1_protocol.py` | `3a19b8908807bca68a8e887c599d4884cfb75cb4d1dd398d7c319831077366ed` |
+| `alpha_phase0a/tests/test_lab_stage1_report.py` | `784dbda9d7f45ffa1a27ebb16d4b532666d49dc49b41f2cf270fabc543faa2e2` |
 | `alpha_phase0a/tests/test_lab_stats.py` | `65261b78dc48542f9da49b43c337e83532bdbb0d01a7d1acf4d3acf9261ad1f5` |
 | `alpha_phase0a/tests/test_lab_strategies.py` | `3d3399985adf6070988526a706e599b45ea1b955dabda413a1bb1b7db2d16b3a` |
 | `alpha_phase0a/tests/test_phase4_specs.py` | `5621b02d51d25454bcefbb867749f32669f6ee6832a2a0758a6c994a0da24989` |
@@ -104,7 +111,10 @@ The specification rows above are parsed by `alpha_phase0a/tests/test_phase4_spec
 | File | SHA-256 |
 |---|---|
 | `alpha_phase0a/lab/results/coverage_impact.json` | `9334ce9386d02995c1b1bc26485de042f8fbff7c66b594d8f001b90ed70a735d` |
+| `alpha_phase0a/lab/results/mr1_investigation.json` | `bd2bc9f4e20b8666375a0db3bf390071d05f51bd1b9b7cfa562d8f358477f43a` |
 | `alpha_phase0a/lab/results/pipeline_validation.json` | `910879e113aabd39ec213fb01403c15b4ceeffe13f7ad9fdf9c8ed46c5686300` |
+| `alpha_phase0a/lab/results/pipeline_validation_mr1_corrected.json` | `3eb49853df4261efc72c04526e3da7e15f3adef93399287a32ed1c96b0c644ad` |
+| `alpha_phase0a/lab/results/stage1_prerequisites.json` | `20376dd7a90695996f56c7057a6d694c54d692f15b295b858073c842197cc076` |
 | `alpha_phase0a/lab/results/stat_validation.json` | `4fe35cfc8594e6003787da30551cc5dfe0779f9680564069fcd18c451f7c044e` |
 | `alpha_phase0a/lab/results/stat_validation_persist.json` | `f4c4cbea8797e68b63e1e1bdff8e594235697a2d60205a08ff7d77651d59db9e` |
 | `alpha_phase0a/lab/results/stat_validation_stopping.json` | `50ded642370adf6896a7aea46ccb787f4436688c913fd6da8f395b91aeea842b` |

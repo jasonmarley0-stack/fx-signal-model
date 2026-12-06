@@ -2,16 +2,17 @@
 
 Per hypothesis: signals -> pair-lock -> boundary purge -> stop-free measurement -> primary benchmark -> paired differences -> null-centred
 block-bootstrap test at the horizon-dependent block length (+ sensitivity) -> Holm across the family -> label.
-Real-data execution is blocked in boundaries.real_data_guard(); nothing in this module reads files or the network.
+Real-data loading is gated by boundaries.real_data_guard() (exact token and exact window); this module itself reads no files or network.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
 from . import benchmarks as bm
+from . import stage1_report as rep
 from . import stats
 from .boundaries import SampleWindow
 from .daily import TradingCalendar
@@ -36,7 +37,9 @@ class Stage1Config:
     coverage_min: float = 0.95
     bench_coverage_min: float = 0.95
     family_size: Optional[int] = None
-    spread_p50: Dict[str, float] = field(default_factory=dict)      # price units; scenario input for the break-even screen
+    spread_primary: Dict[str, float] = field(default_factory=dict)   # price units; ASSUMED primary (1x) full-spread scenario per pair (never observed evidence)
+    require_complete_costs: bool = True                              # an economic label needs a complete, finite scenario input for every traded pair
+    diagnostic_only: Tuple[str, ...] = ()                            # hypotheses whose raw result is recorded but may not be promoted (MR-1 if unresolved)
     cross_reading: str = "usd_relative"
     sensitivity: bool = True
 
@@ -51,13 +54,22 @@ class HypothesisResult:
     gross_mean: float
     breakeven_cost_r: float
     delta_unpaired: float
-    delta_bounds: Dict[str, float]
+    missing: Dict[str, float]
     mc: Dict[str, float]
     block_days: int = 0
     p_holm: float = float("nan")
     q_bh: float = float("nan")
     label: str = ""
     fragile: bool = False
+    distribution: Dict[str, float] = field(default_factory=dict)
+    power: Dict[str, float] = field(default_factory=dict)
+    cost: Dict[str, float] = field(default_factory=dict)
+    frequency: Dict[str, object] = field(default_factory=dict)
+    duration: Dict[str, float] = field(default_factory=dict)
+    absence: str = ""
+    promotable: bool = True
+    benchmark_mean: float = float("nan")
+    dst_excluded_mean_delta: float = float("nan")
     rows: List[Dict[str, object]] = field(default_factory=list)
 
 
@@ -85,6 +97,11 @@ def _bench_for(spec: dict, run: HypothesisRun, md: MarketData, tcal: TradingCale
     return out
 
 
+def _mean_delta_excl_dst(rows) -> float:
+    v = [r["d"] for r in rows if r["d"] is not None and np.isfinite(r["d"]) and not r["dst_mismatch_week"]]
+    return float(np.mean(v)) if v else float("nan")
+
+
 def evaluate_hypothesis(spec: dict, md: MarketData, tcal: TradingCalendar, window: SampleWindow, holiday_slots, cfg: Stage1Config) -> HypothesisResult:
     run = run_hypothesis(spec, md, tcal, window, holiday_slots)
     cats: Dict[str, int] = {}
@@ -98,7 +115,7 @@ def evaluate_hypothesis(spec: dict, md: MarketData, tcal: TradingCalendar, windo
     outcome_cov = len(resolved) / denom if denom else float("nan")
     bench = _bench_for(spec, run, md, tcal, window, holiday_slots, cfg)
 
-    rows, d_vals, days, draw_var, r_all, cost_r = [], [], [], [], [], []
+    rows, d_vals, days, draw_var, r_all = [], [], [], [], []
     origin = min((s.label for s in resolved), default=None)
     for s in run.accepted:
         o = run.outcomes[s.signal_id]
@@ -113,9 +130,6 @@ def evaluate_hypothesis(spec: dict, md: MarketData, tcal: TradingCalendar, windo
                      "benchmark_status": b.status if b else "NA", "d": d_i})
         if o.category == RESOLVED:
             r_all.append(o.gross_r)
-            sp = cfg.spread_p50.get(s.pair)
-            if sp is not None:
-                cost_r.append(sp / s.risk_unit)
         if np.isfinite(d_i):
             d_vals.append(d_i)
             draw_var.append(b.draw_var)
@@ -132,14 +146,27 @@ def evaluate_hypothesis(spec: dict, md: MarketData, tcal: TradingCalendar, windo
     e_vals = [r["benchmark_e"] for r in rows if np.isfinite(r["benchmark_e"])]
     e_mean = float(np.mean(e_vals)) if e_vals else float("nan")
     delta_unpaired = (float(np.mean(r_all)) - e_mean) if r_all and np.isfinite(e_mean) else float("nan")
-    n_tot = len(resolved) + n_unres
-    sum_d = float(np.sum(d_vals)) if d_vals else 0.0
-    ok = bool(n_tot) and np.isfinite(e_mean)
-    bounds = {"delta_lower_unresolved_minus1R": (sum_d + n_unres * (-1.0 - e_mean)) / n_tot if ok else float("nan"),
-              "delta_upper_unresolved_plus1R": (sum_d + n_unres * (1.0 - e_mean)) / n_tot if ok else float("nan")}
+    missing = rep.missingness(rows)
+    cost: Dict[str, float] = {}
+    if cfg.spread_primary or cfg.require_complete_costs:
+        try:
+            cost = rep.cost_scenarios(rows, cfg.spread_primary)
+        except rep.MissingCostInputs:
+            if cfg.require_complete_costs:
+                raise
+    dist = rep.return_distribution(r_all)
+    se = prim.get("bootstrap_se", float("nan"))
+    cost1 = cost.get("cost_R_1x", float("nan"))
+    power = rep.power_block(se, cost1, family=cfg.family_size or 8, alpha=cfg.alpha)
+    freq = rep.signal_frequency(rows, str(window.start.date()), str(window.end_exclusive.date())) if rows else {}
+    de = prim.get("design_effect", float("nan"))
+    dur = rep.qualification_duration(freq.get("resolved_per_year", float("nan")), de) if freq else {}
     return HypothesisResult(spec["id"], counts, {"outcome_coverage": outcome_cov, "benchmark_coverage": bench_cov}, prim, sens,
-                            float(np.mean(r_all)) if r_all else float("nan"), float(np.mean(cost_r)) if cost_r else float("nan"),
-                            delta_unpaired, bounds, mc, block_days=L, rows=rows)
+                            float(np.mean(r_all)) if r_all else float("nan"), cost1, delta_unpaired, missing, mc, block_days=L,
+                            distribution=dist, power=power, cost=cost, frequency=freq, duration=dur,
+                            absence=rep.absence_evidence(prim.get("ci_low", float("nan")), prim.get("ci_high", float("nan")), cost1),
+                            promotable=spec["id"] not in cfg.diagnostic_only, benchmark_mean=e_mean,
+                            dst_excluded_mean_delta=_mean_delta_excl_dst(rows), rows=rows)
 
 
 def label_hypothesis(res: HypothesisResult, cfg: Stage1Config) -> str:
@@ -149,6 +176,8 @@ def label_hypothesis(res: HypothesisResult, cfg: Stage1Config) -> str:
     n, ess = st.get("n", 0), st.get("ess", float("nan"))
     if n < cfg.n_min or not (np.isfinite(ess) and ess >= cfg.ess_min) or st.get("status") not in ("OK", "SPAN_SHORT_FOR_BLOCK"):
         return "INCONCLUSIVE_UNDERPOWERED"
+    if cfg.require_complete_costs and not np.isfinite(res.breakeven_cost_r):
+        raise rep.MissingCostInputs(f"{res.spec_id}: no finite preliminary cost for the economic screen; refusing to label")
     sig = res.p_holm < cfg.alpha
     delta = st["mean"]
     if sig and delta < 0:
@@ -175,7 +204,7 @@ def run_stage1(specs: List[dict], md: MarketData, tcal: TradingCalendar, window:
     return results
 
 
-def load_real_market(*args, **kwargs):
-    """Real-market loading for Phase 4 hypotheses. Refused until Gate G: Stage 0 executes the eight hypotheses on synthetic data only."""
-    from .boundaries import real_data_guard
-    real_data_guard()
+def load_real_market(authorisation: str, window: SampleWindow):
+    """Load stored H1 for the single authorised Stage 1 screen (see real_data.py). Refused for any other authorisation or window."""
+    from .real_data import load_stage1_market
+    return load_stage1_market(authorisation, window)

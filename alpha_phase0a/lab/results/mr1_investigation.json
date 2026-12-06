@@ -1,0 +1,133 @@
+{
+  "end": "2025-12-31",
+  "reps_per_kind": 300,
+  "runtime_seconds": 720,
+  "summary": {
+    "daily_interp": {
+      "control_random_direction_mean_R": -0.0024883293844540117,
+      "frozen_C6": {
+        "coverage": 1.0,
+        "mean_delta": -0.01988558046087346,
+        "se": 0.0034427721319541292
+      },
+      "mean_R": [
+        0.00295059610745064,
+        0.0034409331881291253
+      ],
+      "mean_n": 106.16,
+      "none_GateE": {
+        "coverage": 1.0,
+        "mean_delta": 0.020497300362715444,
+        "se": 0.0033450136975477236
+      },
+      "regime_window_61": {
+        "coverage": 1.0,
+        "mean_delta": -0.0063935120416978115,
+        "se": 0.003435818679065858
+      },
+      "regime_window_91": {
+        "coverage": 1.0,
+        "mean_delta": 0.004314290008501145,
+        "se": 0.003455705348834409
+      },
+      "reps": 300,
+      "share_long": 0.5024118423663587
+    },
+    "daily_interp_factor": {
+      "control_random_direction_mean_R": 0.001784486228435648,
+      "frozen_C6": {
+        "coverage": 1.0,
+        "mean_delta": -0.02092742505957366,
+        "se": 0.0036433791103315577
+      },
+      "mean_R": [
+        0.002292804236696276,
+        0.003603873073712328
+      ],
+      "mean_n": 106.86666666666666,
+      "none_GateE": {
+        "coverage": 1.0,
+        "mean_delta": 0.020057362016917515,
+        "se": 0.003553152597596722
+      },
+      "regime_window_61": {
+        "coverage": 1.0,
+        "mean_delta": -0.007822540964205912,
+        "se": 0.003608871118911946
+      },
+      "regime_window_91": {
+        "coverage": 1.0,
+        "mean_delta": 0.0022821869664876606,
+        "se": 0.003625368484464393
+      },
+      "reps": 300,
+      "share_long": 0.5014345591064061
+    },
+    "h1_native": {
+      "control_random_direction_mean_R": 0.010905779804433535,
+      "frozen_C6": {
+        "coverage": 1.0,
+        "mean_delta": -0.0214692044695338,
+        "se": 0.0037240674185247576
+      },
+      "mean_R": [
+        0.00316667508700873,
+        0.0035606991725521692
+      ],
+      "mean_n": 106.87333333333333,
+      "none_GateE": {
+        "coverage": 1.0,
+        "mean_delta": 0.022391602887145475,
+        "se": 0.003655382540907651
+      },
+      "regime_window_61": {
+        "coverage": 1.0,
+        "mean_delta": -0.008160165127810901,
+        "se": 0.0037170689281390092
+      },
+      "regime_window_91": {
+        "coverage": 1.0,
+        "mean_delta": 0.0016774648037520253,
+        "se": 0.003716205947324483
+      },
+      "reps": 300,
+      "share_long": 0.5007489311369814
+    },
+    "h1_native_factor": {
+      "control_random_direction_mean_R": -0.00012803571440909758,
+      "frozen_C6": {
+        "coverage": 1.0,
+        "mean_delta": -0.021933004533251334,
+        "se": 0.004041386309634469
+      },
+      "mean_R": [
+        0.0035620275502817123,
+        0.003942465010716258
+      ],
+      "mean_n": 106.57,
+      "none_GateE": {
+        "coverage": 1.0,
+        "mean_delta": 0.021759266705937974,
+        "se": 0.003915731783389313
+      },
+      "regime_window_61": {
+        "coverage": 1.0,
+        "mean_delta": -0.007865289422113548,
+        "se": 0.0040841892738695046
+      },
+      "regime_window_91": {
+        "coverage": 1.0,
+        "mean_delta": 0.0013467501353505648,
+        "se": 0.004081644636616064
+      },
+      "reps": 300,
+      "share_long": 0.49793627725116296
+    }
+  },
+  "variants_calendar_days": {
+    "frozen_C6": 12,
+    "none_GateE": 0,
+    "regime_window_61": 61,
+    "regime_window_91": 91
+  }
+}

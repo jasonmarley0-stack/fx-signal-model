@@ -41,8 +41,12 @@ def null():
     return _build(23)
 
 
+CHEAP = {p: 0.0001 for p in PAIRS}          # synthetic prices are ~1.1 with D ~ 0.013: a spread of 1 pip is ~0.008 R
+
+
 def _run(spec, mkt, **cfg):
     md, tcal, slots = mkt
+    cfg.setdefault("spread_primary", CHEAP)
     c = stage1.Stage1Config(n_resamples=999, sensitivity=False, family_size=8, **cfg)
     return stage1.run_stage1([spec], md, tcal, WIN, slots, c)[0], c
 
@@ -67,7 +71,7 @@ def test_null_dataset_does_not_pass(specs, null):
 
 
 def test_cost_screen_rejects_a_pass_whose_gross_mean_is_below_breakeven(specs, trend):
-    r, _ = _run(specs["TC-1"], trend, spread_p50={p: 5.0 for p in PAIRS})      # absurd spread (5 price units): break-even >> gross mean
+    r, _ = _run(specs["TC-1"], trend, spread_primary={p: 5.0 for p in PAIRS})      # absurd spread (5 price units): break-even >> gross mean
     assert r.breakeven_cost_r > r.gross_mean and r.label == "REJECT_BELOW_COST"
 
 
@@ -88,7 +92,7 @@ def test_data_loss_in_the_market_lowers_coverage_and_never_imputes(specs):
     dd = dly.build_daily(h1, cal)
     assert all(c[dly.INVALID] == 30 and c[dly.HOLIDAY_CLOSED] == 0 for c in dd.status_counts.values())      # data loss is never explained away as a holiday
     md = pit.MarketData(h1, dd)
-    res = stage1.evaluate_hypothesis(specs["TC-1"], md, dly.TradingCalendar(cal), WIN, dd.closure_slots, stage1.Stage1Config(n_resamples=199, sensitivity=False))
+    res = stage1.evaluate_hypothesis(specs["TC-1"], md, dly.TradingCalendar(cal), WIN, dd.closure_slots, stage1.Stage1Config(n_resamples=199, sensitivity=False, spread_primary=CHEAP))
     assert res.coverage["outcome_coverage"] <= 1.0
     for row in res.rows:
         assert row["category"] != "RESOLVED" or math.isfinite(row["gross_r"])      # no resolved outcome without a measured price
@@ -132,7 +136,7 @@ def test_dependent_data_has_small_ess_and_does_not_inflate_significance():
 
 def test_evidence_export_is_deterministic_and_hashed(specs, trend, tmp_path):
     md, tcal, slots = trend
-    cfg = stage1.Stage1Config(n_resamples=199, sensitivity=False, family_size=8)
+    cfg = stage1.Stage1Config(n_resamples=199, sensitivity=False, family_size=8, spread_primary=CHEAP)
     res = stage1.run_stage1([specs["SS-1"]], md, tcal, WIN, slots, cfg)
     m1 = evidence.write_run(tmp_path / "a", res, cfg, "SYNTHETIC")
     m2 = evidence.write_run(tmp_path / "b", res, cfg, "SYNTHETIC")
@@ -150,11 +154,13 @@ def test_same_inputs_same_results(specs, trend):
     assert a.stats_primary == b.stats_primary and a.rows == b.rows
 
 
-def test_real_market_loading_is_refused():
+def test_real_market_loading_is_refused_without_the_exact_token_and_window():
     with pytest.raises(bd.RealDataNotAuthorised):
-        stage1.load_real_market("anything")
+        stage1.load_real_market("anything", bd.SampleWindow())
     with pytest.raises(bd.RealDataNotAuthorised):
         bd.real_data_guard("claimed authorisation")
+    with pytest.raises(bd.RealDataNotAuthorised):
+        bd.real_data_guard(bd.STAGE1_AUTHORISATION, bd.SampleWindow(pd.Timestamp("2021-12-05", tz="UTC"), pd.Timestamp("2026-06-06", tz="UTC")))     # extended window
 
 
 def test_r0_reads_are_refused_without_authorisation():

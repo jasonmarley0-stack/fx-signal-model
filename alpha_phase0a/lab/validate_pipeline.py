@@ -43,7 +43,7 @@ def _one(args):
     win = bd.SampleWindow(pd.Timestamp("2022-01-03", tz="UTC"), pd.Timestamp(end, tz="UTC") + pd.Timedelta(days=6))
     out = {}
     for sid in ids:
-        r = stage1.evaluate_hypothesis(specs[sid], md, dly.TradingCalendar(cal), win, dd.closure_slots, stage1.Stage1Config(n_resamples=499, sensitivity=False))
+        r = stage1.evaluate_hypothesis(specs[sid], md, dly.TradingCalendar(cal), win, dd.closure_slots, stage1.Stage1Config(n_resamples=499, sensitivity=False, spread_primary={p: 1e-4 for p in PAIRS}))
         s = r.stats_primary
         out[sid] = (s.get("mean", float("nan")), s.get("p_raw", float("nan")), s.get("n", 0), s.get("ess", float("nan")), r.coverage["benchmark_coverage"])
     return kind, out
@@ -53,11 +53,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=150)
     ap.add_argument("--procs", type=int, default=4)
+    ap.add_argument("--ids", default="", help="comma-separated hypothesis ids (default: all eight)")
     ap.add_argument("--kinds", default="", help="comma-separated subset of KINDS (default: all)")
     ap.add_argument("--end", default="2024-12-31")
     ap.add_argument("--out", default="alpha_phase0a/lab/results/pipeline_validation.json")
     a = ap.parse_args()
-    ids = ["TC-1", "TC-2", "MR-1", "VB-1", "VB-2", "RS-1", "SS-1", "SS-2"]
+    ids = [i for i in ["TC-1", "TC-2", "MR-1", "VB-1", "VB-2", "RS-1", "SS-1", "SS-2"] if not a.ids or i in a.ids.split(",")]
     kinds = [k for k in KINDS if not a.kinds or k in a.kinds.split(",")]
     jobs = [(k, 100 + i, ids, date.fromisoformat(a.end)) for k in kinds for i in range(a.reps if k != "trend" else max(40, a.reps // 3))]
     t0 = time.time()

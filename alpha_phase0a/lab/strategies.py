@@ -290,8 +290,13 @@ def _london_date_of_label(L: date) -> date:
 
 
 def direction_lookback_days(spec: dict) -> int:
-    """Trading days of price increments that determine the SIGN of a signal (magnitude-only gates are sign-symmetric and do not count).
-    Used to exclude leaking days from the E_timing pool. Derived from the specification parameters, never tuned."""
+    """Trading days of price increments whose realised values condition the SIGN of a signal. Used to exclude leaking days from the E_timing pool.
+    Derived from the specification parameters, never tuned.
+
+    Stage 1 pre-execution correction (stage1_protocol_v1.json, MR-1 investigation): a gate that is symmetric in sign when read alone can still carry
+    directional information when it is CONJOINED with the direction-determining statistic. MR-1 requires |z3| >= 2 AND |z60| < 1; given a large 3-day
+    move the 60-day gate forces the earlier increments of its window to offset the move, so those days' forward returns lean in the signal's own
+    direction. The conditioning window of MR-1 is therefore the regime lookback (which contains the 3-day move), not only the move lookback."""
     p, sid = spec["parameters"], spec["id"]
-    return {"TC-1": lambda: p["lookback_days"], "TC-2": lambda: p["trend_lookback_days"], "MR-1": lambda: p["move_lookback_days"],
+    return {"TC-1": lambda: p["lookback_days"], "TC-2": lambda: p["trend_lookback_days"], "MR-1": lambda: max(p["move_lookback_days"], p["regime_lookback_days"]),
             "VB-1": lambda: p["channel_days"] + 1, "VB-2": lambda: 1}.get(sid, lambda: 0)()

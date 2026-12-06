@@ -1,0 +1,31 @@
+{
+  "purpose": "Hashes of the artefacts the single Stage 1 run must not change. boundaries.py is excluded because the commit that enables the run changes only real_data_guard().",
+  "sha256": {
+    "alpha_phase0a/lab/benchmarks.py": "020234773e160b30a6d11b0a29708eaa60628088d3d6d3235e9499726ad1f341",
+    "alpha_phase0a/lab/calendar_ny.py": "403a5e10f9229162c011faefe38d035026dac29007381868da52eef19e5f72cb",
+    "alpha_phase0a/lab/daily.py": "e506efc477362dcfa132221348f2e970d12b562c11ed634e3aa3816ebf15218a",
+    "alpha_phase0a/lab/data/holiday_calendar_v1.json": "3b3ce9287fe2c42609e082f561150ce32b0840e6520e7ef8f678b3fb0e8191d5",
+    "alpha_phase0a/lab/evidence.py": "321abba20aff52ea7ffd585887e50602b088b41c62182c62f3d708e1a351928d",
+    "alpha_phase0a/lab/execution_s1.py": "51f6f34e6717c922662a0d9975a483a319b1e5d3dcb6238fc33cbb3170476591",
+    "alpha_phase0a/lab/pit.py": "532f8fb7b5d04adb1fa1b6e983fce8709a97ab426ac86063c847697a4f0f4856",
+    "alpha_phase0a/lab/real_data.py": "f10a4d20ae517927f9adf391fc14338f159c6d1d9a6fd2b83a71054b7c8929b1",
+    "alpha_phase0a/lab/scan.py": "44d386fdd17fa8c6ce33d6d1539eda2dc44d59091bae6b8bf8c9977aa0075015",
+    "alpha_phase0a/lab/signals.py": "85ff00aeb2033174e72d8e7e7e5d5766fa4deaab2568453e5bed44925af3ceb3",
+    "alpha_phase0a/lab/stage1.py": "0f57af0a437310a81825c14125a9ab22f8aa8fbbad1ac00b193708158700198c",
+    "alpha_phase0a/lab/stage1_export.py": "9b091f62fb91c26f7ca5562567c6c54421bd0d5157e84ad0f236eeafe1b66896",
+    "alpha_phase0a/lab/stage1_protocol_v1.json": "8e161d06a117aaa5865d5c602d376b78b070e1e848237b40e014feea17d3d2f8",
+    "alpha_phase0a/lab/stage1_report.py": "f97765f1be91b9da94220f6056950a0754d32a471cf7c6e69b12315fb42511d9",
+    "alpha_phase0a/lab/stats.py": "eab8353af39f0d93d9fc7f2615cc94b3e90af856906cf9f3a1f6e4d7656c037a",
+    "alpha_phase0a/lab/strategies.py": "f7ade07713be1cf45a3f82ba88cae21b734783ec362960472c79ddb796b26d4f",
+    "alpha_phase0a/phase4_specs/csc_v1.1.0.json": "ecb98af12d8c0cfaf19b0105c636cdce3f423b70c154fe94aab5426259cc12df",
+    "alpha_phase0a/phase4_specs/mr1_v1.1.0.json": "79b23d0e3586f8c5507e6716adadda1b18bd02e581a19ff64c0ea8b8bfcd69f2",
+    "alpha_phase0a/phase4_specs/rs1_v1.1.0.json": "6345cca8a14558c772482e7ac0ac67340f72c886a044e0f826fd0074c50cd1b5",
+    "alpha_phase0a/phase4_specs/ss1_v1.1.0.json": "c1e318952d058586b218de2f26287ceeccd9f70e499f261d7eef3b35d8c504d0",
+    "alpha_phase0a/phase4_specs/ss2_v1.1.0.json": "677cc0f5bafa72cf201685a236a617cdca7b6a599d210bafcb8f72baa0a09476",
+    "alpha_phase0a/phase4_specs/tc1_v1.1.0.json": "8b08569081774e6d8f993ccf7768323a69c3486fce63a6e60f8e6435237e013f",
+    "alpha_phase0a/phase4_specs/tc2_v1.1.0.json": "d25bd297bd0fbd73b3de25ff1cabbc11db9ed0d6c5a16054e7dcc828ffba1fa9",
+    "alpha_phase0a/phase4_specs/vb1_v1.1.0.json": "2734c3afd0b91a2a19902f152c7e8236d7045b81bd8dbf720c5c1f9a787b6125",
+    "alpha_phase0a/phase4_specs/vb2_v1.1.0.json": "ea1e0c4eb4843606df48b031f1076ba82995d8ef7b5f6bb093e9e67d47437a1f",
+    "alpha_phase0a/spec_registry.py": "3ea47e859c87e02f858741c3387db853ad392c20809475e87f6fa6ec24ad3321"
+  }
+}

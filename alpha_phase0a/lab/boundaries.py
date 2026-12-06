@@ -50,7 +50,12 @@ def assert_read_allowed(window: SampleWindow, t0: pd.Timestamp, t1: pd.Timestamp
         raise R0AccessError(f"{purpose}: read ends {t1} at/after {window.end_exclusive} (historical reserve R0) without explicit authorisation")
 
 
-def real_data_guard(gate_f_authorisation: Optional[str] = None) -> None:
-    """Stage 0 never executes the eight alternative hypotheses on real market data. Only a Stage 1 plan approved at Gate G may lift this,
-    by changing this module in a reviewed commit; no runtime flag exists."""
-    raise RealDataNotAuthorised("Execution of Phase 4 hypotheses on real market data is not authorised before Gate G (Stage 1).")
+STAGE1_AUTHORISATION = "GATE-F-CONDITIONAL-ACCEPTANCE-2026-12-06/STAGE1-SINGLE-HISTORICAL-SCREEN"
+APPROVED_START = pd.Timestamp("2021-12-05 00:00", tz="UTC")
+APPROVED_END_EXCLUSIVE = pd.Timestamp("2026-06-05 00:00", tz="UTC")
+
+
+def real_data_guard(authorisation: Optional[str] = None, window: Optional[SampleWindow] = None) -> None:
+    """Stage 0 / pre-execution state: execution of the Phase 4 hypotheses on real market data is refused unconditionally. The reviewed change that
+    lifts this for the single authorised Stage 1 screen is a separate commit that touches only this function and adds the driver."""
+    raise RealDataNotAuthorised("Execution of Phase 4 hypotheses on real market data is not yet enabled (pre-execution state).")

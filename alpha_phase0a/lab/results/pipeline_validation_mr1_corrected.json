@@ -1,0 +1,73 @@
+{
+  "B": 499,
+  "end": "2024-12-31",
+  "reps_null": 200,
+  "runtime_seconds": 350,
+  "summary": {
+    "null_common_factor": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.0005727625789536228,
+        "mean_n": 76.815,
+        "median_ess": 73.46856959686393,
+        "rejection_rate_p_lt_0.05": 0.06,
+        "rejection_rate_pos_effect": 0.04,
+        "reps": 200,
+        "sd_delta": 0.07781128992361756,
+        "valid_p": 200
+      }
+    },
+    "null_h1_native": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.006913191298330508,
+        "mean_n": 78.275,
+        "median_ess": 79.49811942323726,
+        "rejection_rate_p_lt_0.05": 0.055,
+        "rejection_rate_pos_effect": 0.035,
+        "reps": 200,
+        "sd_delta": 0.07700828339181874,
+        "valid_p": 200
+      }
+    },
+    "null_h1_native_factor": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.0030747157762003306,
+        "mean_n": 78.54,
+        "median_ess": 73.43116732991199,
+        "rejection_rate_p_lt_0.05": 0.07,
+        "rejection_rate_pos_effect": 0.02,
+        "reps": 200,
+        "sd_delta": 0.08456568089487985,
+        "valid_p": 200
+      }
+    },
+    "null_iid": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": 0.0032763238619986346,
+        "mean_n": 77.775,
+        "median_ess": 79.42131725678226,
+        "rejection_rate_p_lt_0.05": 0.035,
+        "rejection_rate_pos_effect": 0.02,
+        "reps": 200,
+        "sd_delta": 0.06957026404870907,
+        "valid_p": 200
+      }
+    },
+    "trend": {
+      "MR-1": {
+        "mean_benchmark_coverage": 1.0,
+        "mean_delta": -0.3608194702465822,
+        "mean_n": 46.86363636363637,
+        "median_ess": 46.03289849758252,
+        "rejection_rate_p_lt_0.05": 0.8787878787878788,
+        "rejection_rate_pos_effect": 0.0,
+        "reps": 66,
+        "sd_delta": 0.11564823839843044,
+        "valid_p": 66
+      }
+    }
+  }
+}

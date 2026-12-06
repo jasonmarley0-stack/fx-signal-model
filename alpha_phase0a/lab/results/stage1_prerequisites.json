@@ -1,0 +1,354 @@
+{
+  "daily_label_span": {
+    "AUDUSD": [
+      "2021-12-06",
+      "2026-06-05"
+    ],
+    "EURUSD": [
+      "2021-12-06",
+      "2026-06-05"
+    ],
+    "GBPUSD": [
+      "2021-12-06",
+      "2026-06-05"
+    ],
+    "NZDUSD": [
+      "2021-12-06",
+      "2026-06-05"
+    ],
+    "USDCAD": [
+      "2021-12-06",
+      "2026-06-05"
+    ],
+    "USDCHF": [
+      "2021-12-06",
+      "2026-06-05"
+    ],
+    "USDJPY": [
+      "2021-12-06",
+      "2026-06-05"
+    ]
+  },
+  "daily_status_counts": {
+    "AUDUSD": {
+      "COMPLETE": 1162,
+      "HOLIDAY_CLOSED": 4,
+      "HOLIDAY_SHORTENED": 0,
+      "INVALID_DATA_LOSS": 9
+    },
+    "EURUSD": {
+      "COMPLETE": 1163,
+      "HOLIDAY_CLOSED": 4,
+      "HOLIDAY_SHORTENED": 0,
+      "INVALID_DATA_LOSS": 8
+    },
+    "GBPUSD": {
+      "COMPLETE": 1163,
+      "HOLIDAY_CLOSED": 4,
+      "HOLIDAY_SHORTENED": 0,
+      "INVALID_DATA_LOSS": 8
+    },
+    "NZDUSD": {
+      "COMPLETE": 1161,
+      "HOLIDAY_CLOSED": 4,
+      "HOLIDAY_SHORTENED": 0,
+      "INVALID_DATA_LOSS": 10
+    },
+    "USDCAD": {
+      "COMPLETE": 1164,
+      "HOLIDAY_CLOSED": 4,
+      "HOLIDAY_SHORTENED": 0,
+      "INVALID_DATA_LOSS": 7
+    },
+    "USDCHF": {
+      "COMPLETE": 1163,
+      "HOLIDAY_CLOSED": 4,
+      "HOLIDAY_SHORTENED": 0,
+      "INVALID_DATA_LOSS": 8
+    },
+    "USDJPY": {
+      "COMPLETE": 1163,
+      "HOLIDAY_CLOSED": 4,
+      "HOLIDAY_SHORTENED": 0,
+      "INVALID_DATA_LOSS": 8
+    }
+  },
+  "fingerprints": {
+    "AUDUSD": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28000,
+      "sha256_canonical": "b028731715121ec0c58bb706a705b08ea046e148cce116031dd6d91b9a95761e"
+    },
+    "EURUSD": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28005,
+      "sha256_canonical": "fbf5ab1939d2cce4c86e2f8e43c78f2d980a51273dbb99fe0220b42762735b0c"
+    },
+    "GBPUSD": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28005,
+      "sha256_canonical": "20eb3a357f2f71c20a6364e4dfc8733b58538da34a3d62ff591d6a935bb803be"
+    },
+    "NZDUSD": {
+      "first_bar_utc": "2021-12-05T18:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28009,
+      "sha256_canonical": "601bf650ca886ce946ada072ca2b763e1d849f779d150c9163d2d76e2ac8812f"
+    },
+    "USDCAD": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28006,
+      "sha256_canonical": "cfab8e7159b456464c6d5e4106c30226faaa164977e1d2618d759a5c5be0454f"
+    },
+    "USDCHF": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28001,
+      "sha256_canonical": "0e0570efdc4ccab5299602e723c663c2409555e4225289829812ee3a595acdcf"
+    },
+    "USDJPY": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28005,
+      "sha256_canonical": "150cc3560218cb848eee01bfcdc874b2c39d070a4bc954d45eb73aa753033af0"
+    }
+  },
+  "integrity": {
+    "AUDUSD": {
+      "bars_inside_weekly_closure": 0,
+      "bars_with_abs_logreturn_gt_2pct": 0,
+      "first_bar_in_window": true,
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "high_below_open_or_close": 0,
+      "hour_aligned": true,
+      "last_bar_before_window_end": true,
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "low_above_open_or_close": 0,
+      "max_abs_bar_logreturn": 0.019657146577860916,
+      "nan_cells": 0,
+      "non_positive_prices": 0,
+      "rows": 28000,
+      "sorted": true,
+      "unique": true
+    },
+    "EURUSD": {
+      "bars_inside_weekly_closure": 0,
+      "bars_with_abs_logreturn_gt_2pct": 0,
+      "first_bar_in_window": true,
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "high_below_open_or_close": 0,
+      "hour_aligned": true,
+      "last_bar_before_window_end": true,
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "low_above_open_or_close": 0,
+      "max_abs_bar_logreturn": 0.0173284858116251,
+      "nan_cells": 0,
+      "non_positive_prices": 0,
+      "rows": 28005,
+      "sorted": true,
+      "unique": true
+    },
+    "GBPUSD": {
+      "bars_inside_weekly_closure": 0,
+      "bars_with_abs_logreturn_gt_2pct": 1,
+      "first_bar_in_window": true,
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "high_below_open_or_close": 0,
+      "hour_aligned": true,
+      "last_bar_before_window_end": true,
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "low_above_open_or_close": 0,
+      "max_abs_bar_logreturn": 0.036937786737403264,
+      "nan_cells": 0,
+      "non_positive_prices": 0,
+      "rows": 28005,
+      "sorted": true,
+      "unique": true
+    },
+    "NZDUSD": {
+      "bars_inside_weekly_closure": 2,
+      "bars_with_abs_logreturn_gt_2pct": 0,
+      "first_bar_in_window": true,
+      "first_bar_utc": "2021-12-05T18:00:00+00:00",
+      "high_below_open_or_close": 0,
+      "hour_aligned": true,
+      "last_bar_before_window_end": true,
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "low_above_open_or_close": 0,
+      "max_abs_bar_logreturn": 0.017870473451179914,
+      "nan_cells": 0,
+      "non_positive_prices": 0,
+      "rows": 28009,
+      "sorted": true,
+      "unique": true
+    },
+    "USDCAD": {
+      "bars_inside_weekly_closure": 0,
+      "bars_with_abs_logreturn_gt_2pct": 0,
+      "first_bar_in_window": true,
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "high_below_open_or_close": 0,
+      "hour_aligned": true,
+      "last_bar_before_window_end": true,
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "low_above_open_or_close": 0,
+      "max_abs_bar_logreturn": 0.010737088728374845,
+      "nan_cells": 0,
+      "non_positive_prices": 0,
+      "rows": 28006,
+      "sorted": true,
+      "unique": true
+    },
+    "USDCHF": {
+      "bars_inside_weekly_closure": 0,
+      "bars_with_abs_logreturn_gt_2pct": 0,
+      "first_bar_in_window": true,
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "high_below_open_or_close": 0,
+      "hour_aligned": true,
+      "last_bar_before_window_end": true,
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "low_above_open_or_close": 0,
+      "max_abs_bar_logreturn": 0.018521951530209864,
+      "nan_cells": 0,
+      "non_positive_prices": 0,
+      "rows": 28001,
+      "sorted": true,
+      "unique": true
+    },
+    "USDJPY": {
+      "bars_inside_weekly_closure": 0,
+      "bars_with_abs_logreturn_gt_2pct": 4,
+      "first_bar_in_window": true,
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "high_below_open_or_close": 0,
+      "hour_aligned": true,
+      "last_bar_before_window_end": true,
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "low_above_open_or_close": 0,
+      "max_abs_bar_logreturn": 0.027331738502303245,
+      "nan_cells": 0,
+      "non_positive_prices": 0,
+      "rows": 28005,
+      "sorted": true,
+      "unique": true
+    }
+  },
+  "invalid_labels": {
+    "AUDUSD": [
+      "2022-05-05",
+      "2022-05-12",
+      "2022-06-27",
+      "2022-08-29",
+      "2022-12-26",
+      "2023-01-02",
+      "2023-12-25",
+      "2024-01-01",
+      "2026-06-05"
+    ],
+    "EURUSD": [
+      "2022-05-12",
+      "2022-06-27",
+      "2022-08-29",
+      "2022-12-26",
+      "2023-01-02",
+      "2023-12-25",
+      "2024-01-01",
+      "2026-06-05"
+    ],
+    "GBPUSD": [
+      "2022-05-12",
+      "2022-06-27",
+      "2022-08-29",
+      "2022-12-26",
+      "2023-01-02",
+      "2023-12-25",
+      "2024-01-01",
+      "2026-06-05"
+    ],
+    "NZDUSD": [
+      "2022-05-05",
+      "2022-05-12",
+      "2022-06-27",
+      "2022-08-29",
+      "2022-12-26",
+      "2023-01-02",
+      "2023-12-25",
+      "2024-01-01",
+      "2024-02-12",
+      "2026-06-05"
+    ],
+    "USDCAD": [
+      "2022-05-12",
+      "2022-08-29",
+      "2022-12-26",
+      "2023-01-02",
+      "2023-12-25",
+      "2024-01-01",
+      "2026-06-05"
+    ],
+    "USDCHF": [
+      "2022-05-05",
+      "2022-05-12",
+      "2022-08-29",
+      "2022-12-26",
+      "2023-01-02",
+      "2023-12-25",
+      "2024-01-01",
+      "2026-06-05"
+    ],
+    "USDJPY": [
+      "2022-05-12",
+      "2022-06-27",
+      "2022-08-29",
+      "2022-12-26",
+      "2023-01-02",
+      "2023-12-25",
+      "2024-01-01",
+      "2026-06-05"
+    ]
+  },
+  "manifest_rowcounts": {
+    "AUDUSD": {
+      "chunks_inside_window_compared": 108,
+      "mismatches": []
+    },
+    "EURUSD": {
+      "chunks_inside_window_compared": 108,
+      "mismatches": []
+    },
+    "GBPUSD": {
+      "chunks_inside_window_compared": 108,
+      "mismatches": []
+    },
+    "NZDUSD": {
+      "chunks_inside_window_compared": 108,
+      "mismatches": []
+    },
+    "USDCAD": {
+      "chunks_inside_window_compared": 108,
+      "mismatches": []
+    },
+    "USDCHF": {
+      "chunks_inside_window_compared": 108,
+      "mismatches": []
+    },
+    "USDJPY": {
+      "chunks_inside_window_compared": 108,
+      "mismatches": []
+    }
+  },
+  "specifications": {
+    "hash_mismatches": [],
+    "manifest_rows": 18,
+    "supersedes_mismatches": []
+  },
+  "window": [
+    "2021-12-05 00:00:00+00:00",
+    "2026-06-05 00:00:00+00:00"
+  ]
+}
