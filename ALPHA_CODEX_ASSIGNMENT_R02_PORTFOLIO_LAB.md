@@ -38,3 +38,12 @@ Data loaders, acquisition runner, bond construction, daily-data extension, Obser
 
 ## 4. Done means
 All E1–E12 tests pass; mutation checks fail as expected; independent re-implementation agrees; the full suite passes; the verification report is delivered. Only then can management be asked to approve the engineering controls.
+
+## Addendum 2026-12-06 (specification V3; Codex authorised separately for implementation)
+Project Alpha supplies specification support only and does not duplicate implementation. Changes from V2 that affect the work above:
+* **E4 (Holm):** the decision family is the combined four-test family FAM_ADV4 (NI and superiority for each variant, α = 0.10); the earlier separate families and the lower-tail tests are diagnostic only with no decision role (reasoning in V3 section 3). Power consequences are in `ALPHA_R02_POWER_TABLE_V3.csv`; a Monte Carlo cross-check of the four-test Holm implementation against that table is a suggested acceptance test (tolerance two standard errors).
+* **E8 (costs):** the 5bp and 10bp values are hypothetical scenarios, not verified executable costs; the output must say so. Route B embeds the equity fund's expense ratio, so the explicit equity fee is zero and the embedded charge is reported.
+* **E11 (labels):** same-close execution is labelled "idealised, not executable"; never "upper bound".
+* **New N1, cash and Treasury construction:** implement the formulas in `ALPHA_R02_CASH_AND_TREASURY_RETURN_CONSTRUCTION.md` independently and reproduce `ALPHA_R02_BOND_CONSTRUCTION_TEST_VECTORS.csv` to 1e-10; implement checks V-1, V-2, V-3 (as a function that takes two return series and returns pass/fail with the published tolerances), V-C1 and V-E1 on synthetic data.
+* **New N2, minimum acquisition-control foundations:** runner separate from lab code; named-file allow-list from manifest V2; immutable file identity (URL, timestamp, size, SHA-256, order reference, terms text); no overwrite; split of reserved months into a sealed read-only file at ingestion; ledger entries; refusal to run without engineering-acceptance record. Synthetic fixtures only; no network access in tests.
+* **Open items for reconciliation:** V3 section 9 (tie handling in Holm, cash edge months, observation-date holidays, exposure-matched blend per variant, ledger locking). Send questions to Project Alpha; do not guess.

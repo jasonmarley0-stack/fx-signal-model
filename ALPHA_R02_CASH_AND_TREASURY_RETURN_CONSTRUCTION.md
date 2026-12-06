@@ -1,0 +1,31 @@
+# R02 Cash and Treasury Return Construction (specification, before data access)
+
+Date: 2026-12-06. Companion to `ALPHA_R02_PREREGISTERED_SPECIFICATION_V3.md`. Defines how monthly cash and 10-year Treasury returns are built from Federal Reserve Board H.15 yields, the checks they must pass, and what happens on failure. Test vectors: `ALPHA_R02_BOND_CONSTRUCTION_TEST_VECTORS.csv`. No data have been acquired; every tolerance below was set from arithmetic and published conventions, not from data, and may not be recalibrated after data are read.
+
+## 1. Inputs and dates
+Two daily series from H.15: the one-month and ten-year Treasury constant maturity yields (percent per annum). For each month the **observation date** is the last business day for which both yields exist; D_m is the number of calendar days between consecutive observation dates. Observation dates may differ by up to a few days from calendar month-end; the equity series is sampled on the same dates (route B uses the daily series, so monthly equity return is exact between observation dates). The H.15 pages state that weekly and monthly figures are calendar-day averages, so only the daily series is used, never a published monthly average (which would introduce look-ahead and smoothing).
+
+## 2. Cash return (no look-ahead)
+Let y_{m−1} be the one-month yield (as a decimal) observed on the previous observation date. The cash return for month m is
+r_cash(m) = y_{m−1} × D_m / 365.
+It is simple interest on the rate known at the start of the month, so it contains no information from within month m. Using the yield observed at the end of month m for month m's return (or any month-m average) is look-ahead and is prohibited. Basis: the one-month yield is a Treasury bill yield; the official Treasury and Board texts I could read do not state explicitly that the published CMT is on a bond-equivalent (365-day) basis (the Board page footnotes mention discount and 360-day bases for other series). The bond-equivalent reading is [B] and must be confirmed from the official methodology at acquisition. A 365/360 error changes annual cash return by about 1.4% of its level (about 6bp at a 4% rate), within validation V-C1. The Sharpe ratios use this cash return; the V2_SIGN12 signal compares the compounded 12-month asset return with the compounded 12-month cash return from the same series.
+
+## 3. Ten-year Treasury total return
+Position: a ten-year bond bought at par at the previous observation date with semiannual coupon rate c = y10_{m−1} (a par bond, because a par yield curve gives par yields). One month later it has 9 years 11 months to run, with 20 coupon dates, the first at 5/6 of a semiannual period ahead. Valued at y = y10_m with semiannual compounding, the dirty price per unit of par is
+P = Σ_{k=0}^{19} (c/2) / (1 + y/2)^{5/6 + k} + 1 / (1 + y/2)^{5/6 + 19}.
+Monthly total return r_10y(m) = P − 1. The dirty price already contains the accrued coupon, so price change and income are both captured. Check: with y = c the return equals (1 + c/2)^{1/6} − 1 (0.3306% for c = 4%). Reference vectors are in the test CSV (for example c = 4%, y = 5% gives −7.414%; c = 4%, y = 3% gives +8.854%).
+Known limitations, all stated in outputs: (1) the ten-year yield is applied to a 9y11m bond, so roll-down along the curve is ignored; (2) the CMT is a fitted par curve from indicative quotes (Treasury states a monotone convex method), not a traded index; (3) observation dates are business days; (4) the series carries no financing or transaction cost beyond the cost scenario; (5) the series is labelled CONSTRUCTED_TOTAL_RETURN everywhere, and any report states that it approximates a rolling ten-year par bond, not a published Treasury index. It is acceptable for a drawdown-overlay screen with passed validation and not for performance claims.
+
+## 4. Validation, with tolerances fixed in advance
+| Test | Definition | Pass | On failure |
+|---|---|---|---|
+| V-1 implementation | Independent implementation reproduces the test vectors | agreement to 1e-10 | fix code; no data read until it passes |
+| V-2 data sanity | Yields between 0% and 20%; observation date within the last 5 days of each month; no gap over 5 business days | all | stop; investigate source |
+| V-3 independent actual-return reference | Monthly regression r_IEF = a + b·r_constructed + e, IEF split+dividend adjusted total return, months 2002-08 to 2022-12 only (reserved months are not touched) | b in [0.70, 1.10]; R² ≥ 0.90; |12a| ≤ 1.0pp; residual SD ≤ 0.50% a month; same sign in every month where |r_constructed| > 1% | stop; do not recalibrate; do not substitute another series without a new approved specification |
+| V-4 supplementary | Annual comparison with Damodaran's historical T-bond returns | reported only | no pass/fail: his construction may share the yield-based method |
+| V-C1 cash | Annual compounded constructed cash within 0.25pp of the mean of the twelve month-start yields; monthly cash return between 0 and 1% | all years | stop |
+| V-E1 equity | Monthly returns rebuild from adjusted daily series within 1e-6; derived annual dividend yield 1.0%–3.5%; supplementary annual comparison with Damodaran S&P 500 total return within 0.6pp | reported; first two decisive | stop |
+Why these V-3 ranges: IEF holds 7–10 year Treasuries, so its duration (about 7.5 [B]) is below the 8.1 of a ten-year par bond, giving a slope near 0.9; its expense ratio (about 0.15% [B]) enters the intercept; basis risk between the two maturities leaves some unexplained variance. A slope outside [0.70, 1.10] or R² below 0.90 would indicate a coding or data error rather than a maturity difference. These values are judgements [A], not estimates; if management considers them too loose or tight they should be changed now, before any read.
+
+## 5. Source of the reference return
+IEF is an actual fund whose returns include coupon timing, curve effects and trading, which a yield-only construction cannot reproduce; it is therefore independent in the sense that matters. It is obtained from the same vendor and licence as the equity series (FirstRate, daily split+dividend adjusted; £199.95 displayed on 2026-12-06 [S]). Its history starts 30 July 2002. If the purchase is not approved, no validated bond series exists and R02 does not run; the Damodaran annual file alone is not sufficient.

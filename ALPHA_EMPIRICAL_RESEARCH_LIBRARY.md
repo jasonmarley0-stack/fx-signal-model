@@ -360,3 +360,6 @@ An unobtained source is **not** evidence that an effect is absent. Each row stat
 
 ## 9. Revision note (2026-12-06)
 Added L40 and L41; corrected L23 (net-of-cost result found; persistence note) and L39 (the 'ETN only' implication was wrong: direct spot access also exists, tracked as R53). Not retrieved: the HLWZ follow-up on intraday momentum and Limkriangkrai et al. (publisher pages blocked); the Asia-Pacific 2023 intraday paper is abstract-level only.
+
+## 10. Revision note (2026-12-06, second review)
+No new full-entry sources were read this round. Leads added to the register at abstract/search level: Wang and Yan (2021) and DeMiguel, Martin-Utrera and Uppal (2024) (R56, R57); crypto trend and venue-cost sources (R58, R59); IG funding conventions (R60). Publication dates recorded for R20: Gao et al. first draft March 2014, Dec 2015 version, JFE 129(2) August 2018 (DOI 10.1016/j.jfineco.2018.05.009); Li, Sakkas and Urquhart online 21 Jan 2021 (Journal of Financial Markets 57, 100619, 2022); Baltussen et al. online 4 May 2021 (JFE 142(1), 377-403); Zarattini, Aziz and Barbon first version 10 May 2024, version of 3 Feb 2025. Gao Table 1 and Table 4 statistics used in the R20 Stage 0 protocol: whole-sample R-squared 1.6% (crisis 4.1%, excluding crisis 0.8%); timing return 6.67% with Newey-West t 4.36; always-long last half-hour -1.11%.
