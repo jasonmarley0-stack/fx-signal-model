@@ -56,6 +56,11 @@ APPROVED_END_EXCLUSIVE = pd.Timestamp("2026-06-05 00:00", tz="UTC")
 
 
 def real_data_guard(authorisation: Optional[str] = None, window: Optional[SampleWindow] = None) -> None:
-    """Stage 0 / pre-execution state: execution of the Phase 4 hypotheses on real market data is refused unconditionally. The reviewed change that
-    lifts this for the single authorised Stage 1 screen is a separate commit that touches only this function and adds the driver."""
-    raise RealDataNotAuthorised("Execution of Phase 4 hypotheses on real market data is not yet enabled (pre-execution state).")
+    """Execution of the Phase 4 hypotheses on real market data is refused unless BOTH hold: the caller presents the exact Stage 1 authorisation token
+    recorded by management at Gate F acceptance, and the requested window is exactly [2021-12-05 00:00 UTC, 2026-06-05 00:00 UTC). Any other window
+    (R0, the excluded period, prospective data, or a shifted/extended range) is refused. The token names one authorised screen; it grants no
+    Stage 2, acquisition, candidate-selection or reserve access."""
+    if authorisation != STAGE1_AUTHORISATION:
+        raise RealDataNotAuthorised("Execution of Phase 4 hypotheses on real market data requires the Gate F Stage 1 authorisation token.")
+    if window is None or window.start != APPROVED_START or window.end_exclusive != APPROVED_END_EXCLUSIVE:
+        raise RealDataNotAuthorised(f"Authorised window is exactly [{APPROVED_START}, {APPROVED_END_EXCLUSIVE}); requested {window}.")
