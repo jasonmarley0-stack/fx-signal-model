@@ -1,0 +1,126 @@
+{
+  "code_hashes": {
+    "alpha_phase0a/lab/__init__.py": "e15bdc519f8f261b3f36c5b262c88c0727f55a55a6c422b18643d5786b2cbd66",
+    "alpha_phase0a/lab/benchmarks.py": "020234773e160b30a6d11b0a29708eaa60628088d3d6d3235e9499726ad1f341",
+    "alpha_phase0a/lab/boundaries.py": "7d7e69ae82594fed23fb5f5930849285579b2af137e3819f897c80e331b8f971",
+    "alpha_phase0a/lab/calendar_ny.py": "403a5e10f9229162c011faefe38d035026dac29007381868da52eef19e5f72cb",
+    "alpha_phase0a/lab/costs_interface.py": "a910309af82f493cffa5447ae8d05873fb3946ac91599632a5f23a2574d8414d",
+    "alpha_phase0a/lab/daily.py": "e506efc477362dcfa132221348f2e970d12b562c11ed634e3aa3816ebf15218a",
+    "alpha_phase0a/lab/evidence.py": "321abba20aff52ea7ffd585887e50602b088b41c62182c62f3d708e1a351928d",
+    "alpha_phase0a/lab/execution_s1.py": "51f6f34e6717c922662a0d9975a483a319b1e5d3dcb6238fc33cbb3170476591",
+    "alpha_phase0a/lab/investigate_mr1.py": "f47e8a59ddc0eacb110fb445733a5e65375cf115cf2158810af7ee55c88a2af5",
+    "alpha_phase0a/lab/pit.py": "532f8fb7b5d04adb1fa1b6e983fce8709a97ab426ac86063c847697a4f0f4856",
+    "alpha_phase0a/lab/real_data.py": "f10a4d20ae517927f9adf391fc14338f159c6d1d9a6fd2b83a71054b7c8929b1",
+    "alpha_phase0a/lab/run_stage1_historical.py": "2b4ffd6200b54b97185b3efb8cb7de17e51c7d8c5986c16d346cbf2653e5d427",
+    "alpha_phase0a/lab/scan.py": "44d386fdd17fa8c6ce33d6d1539eda2dc44d59091bae6b8bf8c9977aa0075015",
+    "alpha_phase0a/lab/signals.py": "85ff00aeb2033174e72d8e7e7e5d5766fa4deaab2568453e5bed44925af3ceb3",
+    "alpha_phase0a/lab/stage1.py": "0f57af0a437310a81825c14125a9ab22f8aa8fbbad1ac00b193708158700198c",
+    "alpha_phase0a/lab/stage1_export.py": "9b091f62fb91c26f7ca5562567c6c54421bd0d5157e84ad0f236eeafe1b66896",
+    "alpha_phase0a/lab/stage1_report.py": "f97765f1be91b9da94220f6056950a0754d32a471cf7c6e69b12315fb42511d9",
+    "alpha_phase0a/lab/stats.py": "eab8353af39f0d93d9fc7f2615cc94b3e90af856906cf9f3a1f6e4d7656c037a",
+    "alpha_phase0a/lab/strategies.py": "f7ade07713be1cf45a3f82ba88cae21b734783ec362960472c79ddb796b26d4f",
+    "alpha_phase0a/lab/synthetic.py": "b92a2b3b37016ef7700c1f41462fb14b469f56100a61684276c913b48177ce71",
+    "alpha_phase0a/lab/validate_pipeline.py": "5fbbbdc3672a115dc691d676b356aedb096307af5dffc9b771267f1cfbef7b6d",
+    "alpha_phase0a/lab/validate_stats.py": "fd1ad036a2107667c889110e4382595eb8ce03ebc4d4f612bf4a24c2eaa51b8a"
+  },
+  "config": {
+    "alpha": 0.05,
+    "bench_coverage_min": 0.95,
+    "coverage_min": 0.95,
+    "cross_reading": "usd_relative",
+    "diagnostic_only": [],
+    "ess_min": 100.0,
+    "family_size": 8,
+    "n_min": 150,
+    "n_resamples": 10000,
+    "require_complete_costs": true,
+    "seed": 20261206,
+    "sensitivity": true,
+    "spread_primary": {
+      "AUDUSD": 0.00015,
+      "EURUSD": 0.0001,
+      "GBPUSD": 0.00015,
+      "NZDUSD": 0.0002,
+      "USDCAD": 0.00018,
+      "USDCHF": 0.00018,
+      "USDJPY": 0.012
+    }
+  },
+  "data_provenance": "STORED_H1_HISTORICAL_SAMPLE_WINDOW_ONLY",
+  "dataset_fingerprints": {
+    "AUDUSD": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28000,
+      "sha256_canonical": "b028731715121ec0c58bb706a705b08ea046e148cce116031dd6d91b9a95761e"
+    },
+    "EURUSD": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28005,
+      "sha256_canonical": "fbf5ab1939d2cce4c86e2f8e43c78f2d980a51273dbb99fe0220b42762735b0c"
+    },
+    "GBPUSD": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28005,
+      "sha256_canonical": "20eb3a357f2f71c20a6364e4dfc8733b58538da34a3d62ff591d6a935bb803be"
+    },
+    "NZDUSD": {
+      "first_bar_utc": "2021-12-05T18:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28009,
+      "sha256_canonical": "601bf650ca886ce946ada072ca2b763e1d849f779d150c9163d2d76e2ac8812f"
+    },
+    "USDCAD": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28006,
+      "sha256_canonical": "cfab8e7159b456464c6d5e4106c30226faaa164977e1d2618d759a5c5be0454f"
+    },
+    "USDCHF": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28001,
+      "sha256_canonical": "0e0570efdc4ccab5299602e723c663c2409555e4225289829812ee3a595acdcf"
+    },
+    "USDJPY": {
+      "first_bar_utc": "2021-12-05T22:00:00+00:00",
+      "last_bar_utc": "2026-06-04T23:00:00+00:00",
+      "rows": 28005,
+      "sha256_canonical": "150cc3560218cb848eee01bfcdc874b2c39d070a4bc954d45eb73aa753033af0"
+    }
+  },
+  "frozen_files_verified": 26,
+  "frozen_manifest_sha256": "98e35a8ec05dca6a3f670986a7dab4a81d3258b6bb48f12ad6393d7fae886010",
+  "numpy": "2.0.2",
+  "output_hashes": {
+    "ALPHA_STAGE1_HYPOTHESIS_RESULTS.csv": "51b808c5a82238da082da8c575ade0d9f9b51d7844c23fe50a9a8bec1c45e211",
+    "ALPHA_STAGE1_SIGNAL_AND_BENCHMARK_EVIDENCE.csv": "06523aa837eec16f36233220a7158f5eaefa6d1ded17793b9df9400147227166",
+    "stage1_results.json": "4db9b48a755428cfee0abf87f40c88a209fc578cac460a6ca76c308c53bdce04"
+  },
+  "pandas": "2.3.3",
+  "protocol_sha256": "8e161d06a117aaa5865d5c602d376b78b070e1e848237b40e014feea17d3d2f8",
+  "python": "3.9.6",
+  "seeds": {
+    "benchmark": 20261207,
+    "primary": 20261206
+  },
+  "spec_hashes": {
+    "alpha_phase0a/phase4_specs/csc_v1.1.0.json": "ecb98af12d8c0cfaf19b0105c636cdce3f423b70c154fe94aab5426259cc12df",
+    "alpha_phase0a/phase4_specs/mr1_v1.1.0.json": "79b23d0e3586f8c5507e6716adadda1b18bd02e581a19ff64c0ea8b8bfcd69f2",
+    "alpha_phase0a/phase4_specs/rs1_v1.1.0.json": "6345cca8a14558c772482e7ac0ac67340f72c886a044e0f826fd0074c50cd1b5",
+    "alpha_phase0a/phase4_specs/ss1_v1.1.0.json": "c1e318952d058586b218de2f26287ceeccd9f70e499f261d7eef3b35d8c504d0",
+    "alpha_phase0a/phase4_specs/ss2_v1.1.0.json": "677cc0f5bafa72cf201685a236a617cdca7b6a599d210bafcb8f72baa0a09476",
+    "alpha_phase0a/phase4_specs/tc1_v1.1.0.json": "8b08569081774e6d8f993ccf7768323a69c3486fce63a6e60f8e6435237e013f",
+    "alpha_phase0a/phase4_specs/tc2_v1.1.0.json": "d25bd297bd0fbd73b3de25ff1cabbc11db9ed0d6c5a16054e7dcc828ffba1fa9",
+    "alpha_phase0a/phase4_specs/vb1_v1.1.0.json": "2734c3afd0b91a2a19902f152c7e8236d7045b81bd8dbf720c5c1f9a787b6125",
+    "alpha_phase0a/phase4_specs/vb2_v1.1.0.json": "ea1e0c4eb4843606df48b031f1076ba82995d8ef7b5f6bb093e9e67d47437a1f"
+  },
+  "specification_version": "1.1.0",
+  "window": {
+    "end_exclusive_utc": "2026-06-05T00:00:00+00:00",
+    "sealed": "R0 (2026-06-05..2026-09-04), the excluded period (2026-09-05..2026-12-03) and all prospective evidence are never read; the loader pushes the window down as a Parquet row filter, purging uses decision-to-exit-plus-96h inside the window.",
+    "start_utc": "2021-12-05T00:00:00+00:00"
+  }
+}
