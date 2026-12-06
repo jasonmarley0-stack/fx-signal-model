@@ -1,0 +1,17 @@
+date,id,field,old,new,reason,source
+2026-12-06,R01-R46,SCHEMA v1 -> v2,22 columns,34 columns,"added D1 columns: separated positive evidence, negative evidence, uncertainty class and commercial implementation feasibility; provenance; verification; review dates; grade history; precise question; next action",management mandate D1
+2026-12-06,R01,library_refs,L01 L02 L03 L04 L05 L06,L01 L02 L03 L04 L05 L06 L35,new library entry added this review,L35
+2026-12-06,R03,library_refs,L01,L01 L35,new library entry added this review,L35
+2026-12-06,R04,library_refs,L01 L09,L01 L09 L35,new library entry added this review,L35
+2026-12-06,R20,library_refs,L23 L24,L23 L24 L38,new library entry added this review,L38
+2026-12-06,R35,library_refs,L30 L31,L30 L31 L37,new library entry added this review,L37
+2026-12-06,R36,library_refs,L30,L30 L37,new library entry added this review,L37
+2026-12-06,R41,evidence_grade,E1,E2,"E1 -> E2: L36 (Cederburg et al.) read at FT-a level supplies contrary evidence; the pro side (Moreira-Muir) still unread, so status CONTESTED",L36
+2026-12-06,R41,status,UNVERIFIED-BACKGROUND,CONTESTED,contrary evidence read; effect contested,L36
+2026-12-06,R41,library_refs,,L36,new library entry added this review,L36
+2026-12-06,R47,NEW ROW,,Machine-learning aggregation of technical or fundamental signals for return prediction,meaningful new opportunity or backlog area (management D1/D2),L37
+2026-12-06,R48,NEW ROW,,"Alternative-data signals (web, card spend, satellite, text)",meaningful new opportunity or backlog area (management D1/D2),
+2026-12-06,R49,NEW ROW,,"Cross-market lead-lag and predictive relationships (e.g. bond-equity, commodity-currency, cross-country)",meaningful new opportunity or backlog area (management D1/D2),L15
+2026-12-06,R50,NEW ROW,,Market regime identification and regime-conditioned allocation,meaningful new opportunity or backlog area (management D1/D2),L36
+2026-12-06,R51,NEW ROW,,Combining several weak edges into one portfolio,meaningful new opportunity or backlog area (management D1/D2),L34
+2026-12-06,R52,NEW ROW,,UK retail access to crypto exposure through FCA-permitted exchange-traded notes,meaningful new opportunity or backlog area (management D1/D2),L39

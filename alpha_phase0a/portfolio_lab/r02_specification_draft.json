@@ -1,0 +1,66 @@
+{
+  "spec_id": "R02-DRAFT-1",
+  "status": "DRAFT_NOT_FROZEN_AWAITING_MANAGEMENT_APPROVAL",
+  "spec_sha256": null,
+  "hash_note": "The hash is computed over this file's canonical JSON only at freeze, after management approves the exact content and evidence boundaries. Any edit after freeze is a new spec version.",
+  "created": "2026-12-06",
+  "register_id": "R02",
+  "data_accessed": false,
+  "trial_declaration": {
+    "variants_in_one_study": ["V1_MA10", "V2_SIGN12"],
+    "trials_declared": 2,
+    "programme_ledger_note": "Counted in the programme-wide trial ledger; no parameter search, no third variant. Neighbourhood rules (e.g. 9- or 11-month MA, 6- or 9-month sign) may appear ONLY in the pre-registered robustness set and cannot change the classification."
+  },
+  "variants": {
+    "V1_MA10": "Invested in an asset for month t+1 if its month-end total-return index at t exceeds the simple mean of the last 10 month-end levels including t; otherwise the asset's weight is held in cash. Source: Faber (2007, updates 2009 and 2013).",
+    "V2_SIGN12": "Invested for month t+1 if the compounded 12-month asset total return to month-end t exceeds the compounded 12-month cash return. Source: time-series momentum excess-return sign (Moskowitz, Ooi, Pedersen 2012)."
+  },
+  "hypothesis_drawdown_overlay": "Relative to a matched passive portfolio, the overlay reduces maximum drawdown and does not give up more than 1 percentage point of annualised net return.",
+  "comparators": {
+    "primary": "matched_passive: same assets and strategic weights as the overlay, rebalanced monthly to target, same cost model",
+    "reference": ["diversified_passive_60_40", "diversified_passive_80_20"],
+    "cash": "risk-free total return series, compared as the zero-risk yardstick",
+    "attribution_chain": "reference -> matched (allocation) -> exposure-matched static blend (market exposure) -> overlay (active timing); sums exactly"
+  },
+  "universe_tiers": {
+    "primary_P_US": {"assets": {"US_EQUITY_TR": 0.6, "US_10Y_GOV_TR": 0.4}, "cash": "US T-bill / risk-free total return", "note": "matched passive equals the 60/40 reference in this universe, so the allocation effect is zero by construction"},
+    "secondary_S_GLOBAL": {"assets": ["US_EQUITY", "DEVELOPED_EX_US_EQUITY", "GOV_BOND_10Y", "REAL_ESTATE", "COMMODITIES"], "weights": "equal, 20% each (Faber)", "condition": "included only for assets whose series pass licence, total-return and point-in-time checks; reported as secondary and cannot rescue a failed primary"},
+    "tertiary_T_UCITS": {"assets": "GBP-investable UCITS ETFs", "history": "about 2008-2012 onward", "use": "implementation realism check only, not advancement"}
+  },
+  "bond_total_return_construction": "If a long-history Treasury total-return series is built from yields, the construction (par-bond price change plus coupon accrual) is declared, validated against an independent annual series, and labelled CONSTRUCTED_TOTAL_RETURN. A price-return or yield-only series is never used silently.",
+  "segments_proposed": [
+    {"name": "E_LITERATURE_EXPOSED", "start": "inception", "end": "2006-12", "role": "LITERATURE_EXPOSED", "use": "Reproduction check that the implementation matches published qualitative facts; descriptive only; excluded from any advancement decision"},
+    {"name": "P_POST_PUBLICATION", "start": "2007-01", "end": "2022-12", "role": "POST_PUBLICATION_DEVELOPMENT", "use": "Primary advancement analysis, evaluated once per variant under the frozen specification", "researcher_exposure": "2008-09, 2020 and 2022 episodes are known to the researcher from general knowledge; Faber's 2009 and 2013 updates used 2008-2012 data, so this segment is post-publication but NOT untouched"},
+    {"name": "Z_RESERVED_FINAL", "start": "2023-01", "end": "latest complete month at freeze", "role": "RESERVED_FINAL", "use": "One confirmatory read only if P returns ADVANCE or INCONCLUSIVE; second read prohibited by SegmentGuard"}
+  ],
+  "execution": {"signal_timing": "month-end close", "lag_months_primary": 0, "lag_months_robustness": 1, "daily_next_day_execution": "requires daily data; not part of this specification"},
+  "cost_model": {"half_spread_bps_one_way": {"US_EQUITY_TR": 5, "US_10Y_GOV_TR": 5}, "ter_bps_per_year": {"US_EQUITY_TR": 10, "US_10Y_GOV_TR": 10}, "cash_leg_cost": 0, "stress": "transaction costs doubled; fund charges not doubled", "basis": "[A] scenario values pending verified fund and platform schedules; pre-ETF history uses the same costs and is labelled non-realistic"},
+  "taxes_and_wrapper": "Not modelled in the historical test; handled in the capital and implementation matrix",
+  "inference": {
+    "primary_statistic": "annualised arithmetic excess return of overlay over matched passive (12 x mean monthly difference)",
+    "method": "paired circular moving-block bootstrap on monthly differences; blocks 6, 12 (primary), 24 months; 5,000 resamples; seed 20261206; null-centred p-value via repository lab.stats.paired_block_test",
+    "confidence": "90% one-sided lower bound = 10th percentile of bootstrap distribution",
+    "multiplicity": "Holm across the two variants; adjusted p <= 0.10 corresponds to the 90% bound at family level",
+    "drawdown_and_sharpe_intervals": "paired block bootstrap percentile intervals, reported; classification uses their point estimates for these two criteria"
+  },
+  "advancement_criteria_drawdown_overlay": {
+    "dd_reduction_vs_matched_min": 0.25,
+    "annualised_net_excess_point_min": -0.01,
+    "excess_lb90_must_exceed": -0.01,
+    "net_sharpe_improved": true,
+    "stress_doubled_costs_excess_point_min": -0.01,
+    "stress_one_month_delay_excess_point_min": -0.01,
+    "concentration": {"leave_one_episode_out": ["2008-09", "2020", "2022"], "leave_one_asset_class_out": "when three or more risky assets", "min_dd_reduction_in_each_exclusion": 0.15, "note": "0.15 is my proposal [A] for management to set"}
+  },
+  "classification": {
+    "ADVANCE": "all criteria pass, including the lower bound and stress and concentration checks",
+    "DO_NOT_ADVANCE": "any point-estimate criterion fails, or the 90% upper bound of annualised excess is below -1 percentage point",
+    "INCONCLUSIVE": "all point-estimate criteria pass but the lower bound, stress or concentration check is not cleared",
+    "meaning_of_ADVANCE": "permission to proceed to economic feasibility and independent validation; NOT commercial qualification; trade-based requirements (effective trades, profit factor, significance) are not claimed"
+  },
+  "return_enhancement_standard": {"separate_from_drawdown_overlay": true, "criteria": {"annualised_net_excess_point_min": 0.01, "excess_lb90_must_exceed": 0.0, "net_sharpe_improved": true, "stress_checks_as_above": true}, "note": "pre-registered separately; expected to be rarely met on this sample length (see power table)"},
+  "power_reference": "ALPHA_R02_POWER_TABLE.csv: closed-form and Monte-Carlo scenario calculations; Sharpe-ratio, information-ratio and benchmark-relative power are separate quantities",
+  "robustness_set": ["blocks 6/12/24 months", "doubled costs", "one-month delay", "leave-one-episode-out", "leave-one-asset-class-out", "rule neighbourhood (reported only)", "price-versus-total-return label audit"],
+  "stop_conditions": ["any series lacks a licence-ledger entry", "any series is price-return without declared total-return reconstruction", "any month outside authorised segments is read", "specification hash mismatch"],
+  "approvals_required_before_execution": ["exact content of this specification", "segment boundaries", "data sources and licence acceptance", "advancement and return-enhancement thresholds", "primary universe tier"]
+}

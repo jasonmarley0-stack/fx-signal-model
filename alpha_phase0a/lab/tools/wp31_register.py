@@ -145,6 +145,7 @@ add("R46", "Implementation", "Cost-, tax- and wrapper-aware portfolio implementa
 
 
 if __name__ == "__main__":
+    raise SystemExit("wp31_register.py is the frozen v1 content source (commit 420f27b). Run wp34_register_v2.py, which imports these rows, adds the D1 evidence-separation columns and writes the live register.")
     with open(ROOT / "ALPHA_FINANCIAL_OPPORTUNITY_REGISTER.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLS, lineterminator="\n")
         w.writeheader()

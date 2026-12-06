@@ -1,0 +1,256 @@
+quantity,tracking_error,true_excess,years,design_effect,value,kind
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,10,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,10,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,20,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,20,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,30,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,30,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,50,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,50,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,90,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,-0.01,90,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,10,1.0,0.41,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,10,1.5,0.337,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,20,1.0,0.583,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,20,1.5,0.474,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,30,1.0,0.707,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,30,1.5,0.583,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,50,1.0,0.859,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,50,1.5,0.74,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,90,1.0,0.97,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.0,90,1.5,0.903,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,10,1.0,0.796,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,10,1.5,0.67,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,20,1.0,0.955,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,20,1.5,0.875,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,30,1.0,0.991,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,30,1.5,0.955,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,50,1.0,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,50,1.5,0.995,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,90,1.0,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.01,90,1.5,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,10,1.0,0.97,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,10,1.5,0.903,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,20,1.0,0.999,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,20,1.5,0.991,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,30,1.0,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,30,1.5,0.999,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,50,1.0,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,50,1.5,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,90,1.0,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.03,0.02,90,1.5,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,10,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,10,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,20,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,20,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,30,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,30,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,50,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,50,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,90,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,-0.01,90,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,10,1.0,0.281,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,10,1.5,0.24,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,20,1.0,0.387,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,20,1.5,0.319,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,30,1.0,0.474,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,30,1.5,0.387,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,50,1.0,0.614,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,50,1.5,0.501,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,90,1.0,0.796,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.0,90,1.5,0.67,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,10,1.0,0.549,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,10,1.5,0.447,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,20,1.0,0.76,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,20,1.5,0.634,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,30,1.0,0.875,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,30,1.5,0.76,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,50,1.0,0.969,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,50,1.5,0.901,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,90,1.0,0.998,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.01,90,1.5,0.985,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,10,1.0,0.796,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,10,1.5,0.67,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,20,1.0,0.955,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,20,1.5,0.875,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,30,1.0,0.991,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,30,1.5,0.955,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,50,1.0,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,50,1.5,0.995,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,90,1.0,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.045,0.02,90,1.5,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,10,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,10,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,20,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,20,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,30,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,30,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,50,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,50,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,90,1.0,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,-0.01,90,1.5,0.1,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,10,1.0,0.225,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,10,1.5,0.197,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,20,1.0,0.296,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,20,1.5,0.25,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,30,1.0,0.356,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,30,1.5,0.296,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,50,1.0,0.459,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,50,1.5,0.375,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,90,1.0,0.618,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.0,90,1.5,0.504,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,10,1.0,0.41,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,10,1.5,0.337,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,20,1.0,0.583,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,20,1.5,0.474,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,30,1.0,0.707,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,30,1.5,0.583,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,50,1.0,0.859,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,50,1.5,0.74,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,90,1.0,0.97,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.01,90,1.5,0.903,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,10,1.0,0.618,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,10,1.5,0.504,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,20,1.0,0.83,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,20,1.5,0.707,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,30,1.0,0.927,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,30,1.5,0.83,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,50,1.0,0.988,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,50,1.5,0.946,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,90,1.0,1.0,"closed form, normal approximation [A]"
+P(90% lower bound on annualised excess > -1pp),0.06,0.02,90,1.5,0.995,"closed form, normal approximation [A]"
+one-sided 10% power of information-ratio test,,IR=0.0,10,1.0,0.1,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.0,20,1.0,0.1,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.0,30,1.0,0.1,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.0,50,1.0,0.1,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.0,90,1.0,0.1,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.1,10,1.0,0.167,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.1,20,1.0,0.202,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.1,30,1.0,0.232,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.1,50,1.0,0.283,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.1,90,1.0,0.37,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.2,10,1.0,0.258,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.2,20,1.0,0.349,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.2,30,1.0,0.426,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.2,50,1.0,0.553,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.2,90,1.0,0.731,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.3,10,1.0,0.37,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.3,20,1.0,0.524,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.3,30,1.0,0.641,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.3,50,1.0,0.799,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.3,90,1.0,0.941,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.5,10,1.0,0.618,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.5,20,1.0,0.83,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.5,30,1.0,0.927,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.5,50,1.0,0.988,closed form [A]
+one-sided 10% power of information-ratio test,,IR=0.5,90,1.0,1.0,closed form [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.8,10,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.8,20,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.8,30,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.8,50,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.8,90,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.9,10,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.9,20,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.9,30,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.9,50,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.0 rho=0.9,90,1.0,0.1,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.8,10,1.0,0.205,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.8,20,1.0,0.263,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.8,30,1.0,0.313,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.8,50,1.0,0.398,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.8,90,1.0,0.537,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.9,10,1.0,0.261,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.9,20,1.0,0.354,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.9,30,1.0,0.432,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.9,50,1.0,0.561,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.1 rho=0.9,90,1.0,0.74,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.8,10,1.0,0.347,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.8,20,1.0,0.49,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.8,30,1.0,0.602,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.8,50,1.0,0.76,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.8,90,1.0,0.917,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.9,10,1.0,0.478,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.9,20,1.0,0.675,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.9,30,1.0,0.801,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.9,50,1.0,0.928,Jobson-Korkie type approximation [A]
+one-sided 10% power of Sharpe-ratio-difference test (base Sharpe 0.4),,dSR=0.2 rho=0.9,90,1.0,0.992,Jobson-Korkie type approximation [A]
+null_iid/V1_MA10: p_drawdown_reduction_ge_25pct,,mean excess -0.021,10,,0.48,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_excess_point_ge_minus1pp,,mean excess -0.021,10,,0.328,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_net_sharpe_improved,,mean excess -0.021,10,,0.295,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_excess_lb90_gt_minus1pp,,mean excess -0.021,10,,0.022,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_advance_all_criteria,,mean excess -0.021,10,,0.022,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_drawdown_reduction_ge_25pct,,mean excess -0.020,20,,0.458,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_excess_point_ge_minus1pp,,mean excess -0.020,20,,0.297,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_net_sharpe_improved,,mean excess -0.020,20,,0.278,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_excess_lb90_gt_minus1pp,,mean excess -0.020,20,,0.022,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_advance_all_criteria,,mean excess -0.020,20,,0.02,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_drawdown_reduction_ge_25pct,,mean excess -0.020,30,,0.46,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_excess_point_ge_minus1pp,,mean excess -0.020,30,,0.27,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_net_sharpe_improved,,mean excess -0.020,30,,0.235,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_excess_lb90_gt_minus1pp,,mean excess -0.020,30,,0.03,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_advance_all_criteria,,mean excess -0.020,30,,0.028,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_drawdown_reduction_ge_25pct,,mean excess -0.020,50,,0.39,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_excess_point_ge_minus1pp,,mean excess -0.020,50,,0.225,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_net_sharpe_improved,,mean excess -0.020,50,,0.2,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_excess_lb90_gt_minus1pp,,mean excess -0.020,50,,0.015,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V1_MA10: p_advance_all_criteria,,mean excess -0.020,50,,0.013,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_drawdown_reduction_ge_25pct,,mean excess -0.022,10,,0.458,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_excess_point_ge_minus1pp,,mean excess -0.022,10,,0.333,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_net_sharpe_improved,,mean excess -0.022,10,,0.3,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_excess_lb90_gt_minus1pp,,mean excess -0.022,10,,0.028,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_advance_all_criteria,,mean excess -0.022,10,,0.028,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_drawdown_reduction_ge_25pct,,mean excess -0.020,20,,0.465,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_excess_point_ge_minus1pp,,mean excess -0.020,20,,0.285,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_net_sharpe_improved,,mean excess -0.020,20,,0.275,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_excess_lb90_gt_minus1pp,,mean excess -0.020,20,,0.022,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_advance_all_criteria,,mean excess -0.020,20,,0.022,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_drawdown_reduction_ge_25pct,,mean excess -0.020,30,,0.455,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_excess_point_ge_minus1pp,,mean excess -0.020,30,,0.282,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_net_sharpe_improved,,mean excess -0.020,30,,0.245,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_excess_lb90_gt_minus1pp,,mean excess -0.020,30,,0.018,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_advance_all_criteria,,mean excess -0.020,30,,0.018,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_drawdown_reduction_ge_25pct,,mean excess -0.021,50,,0.42,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_excess_point_ge_minus1pp,,mean excess -0.021,50,,0.2,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_net_sharpe_improved,,mean excess -0.021,50,,0.182,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_excess_lb90_gt_minus1pp,,mean excess -0.021,50,,0.013,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+null_iid/V2_SIGN12: p_advance_all_criteria,,mean excess -0.021,50,,0.013,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_drawdown_reduction_ge_25pct,,mean excess 0.015,10,,0.733,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_excess_point_ge_minus1pp,,mean excess 0.015,10,,0.63,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_net_sharpe_improved,,mean excess 0.015,10,,0.598,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_excess_lb90_gt_minus1pp,,mean excess 0.015,10,,0.22,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_advance_all_criteria,,mean excess 0.015,10,,0.22,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_drawdown_reduction_ge_25pct,,mean excess 0.018,20,,0.792,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_excess_point_ge_minus1pp,,mean excess 0.018,20,,0.738,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_net_sharpe_improved,,mean excess 0.018,20,,0.73,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_excess_lb90_gt_minus1pp,,mean excess 0.018,20,,0.318,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_advance_all_criteria,,mean excess 0.018,20,,0.318,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_drawdown_reduction_ge_25pct,,mean excess 0.016,30,,0.843,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_excess_point_ge_minus1pp,,mean excess 0.016,30,,0.802,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_net_sharpe_improved,,mean excess 0.016,30,,0.802,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_excess_lb90_gt_minus1pp,,mean excess 0.016,30,,0.425,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_advance_all_criteria,,mean excess 0.016,30,,0.41,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_drawdown_reduction_ge_25pct,,mean excess 0.017,50,,0.89,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_excess_point_ge_minus1pp,,mean excess 0.017,50,,0.87,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_net_sharpe_improved,,mean excess 0.017,50,,0.885,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_excess_lb90_gt_minus1pp,,mean excess 0.017,50,,0.54,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V1_MA10: p_advance_all_criteria,,mean excess 0.017,50,,0.52,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_drawdown_reduction_ge_25pct,,mean excess 0.015,10,,0.713,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_excess_point_ge_minus1pp,,mean excess 0.015,10,,0.65,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_net_sharpe_improved,,mean excess 0.015,10,,0.603,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_excess_lb90_gt_minus1pp,,mean excess 0.015,10,,0.217,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_advance_all_criteria,,mean excess 0.015,10,,0.215,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_drawdown_reduction_ge_25pct,,mean excess 0.016,20,,0.78,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_excess_point_ge_minus1pp,,mean excess 0.016,20,,0.728,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_net_sharpe_improved,,mean excess 0.016,20,,0.677,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_excess_lb90_gt_minus1pp,,mean excess 0.016,20,,0.318,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_advance_all_criteria,,mean excess 0.016,20,,0.315,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_drawdown_reduction_ge_25pct,,mean excess 0.015,30,,0.858,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_excess_point_ge_minus1pp,,mean excess 0.015,30,,0.78,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_net_sharpe_improved,,mean excess 0.015,30,,0.762,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_excess_lb90_gt_minus1pp,,mean excess 0.015,30,,0.365,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_advance_all_criteria,,mean excess 0.015,30,,0.365,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_drawdown_reduction_ge_25pct,,mean excess 0.015,50,,0.912,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_excess_point_ge_minus1pp,,mean excess 0.015,50,,0.86,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_net_sharpe_improved,,mean excess 0.015,50,,0.865,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_excess_lb90_gt_minus1pp,,mean excess 0.015,50,,0.492,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"
+regime/V2_SIGN12: p_advance_all_criteria,,mean excess 0.015,50,,0.487,"Monte Carlo on synthetic DGP, 400 reps, seed 20261206 (not market data)"

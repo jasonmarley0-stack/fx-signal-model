@@ -2,6 +2,8 @@
 
 Desk research only (2026-12-06). No market data were downloaded, no strategy was backtested, no provider API or credential was used. PDFs of open working papers were retrieved for reading only and are not stored in the repository. This is a **living** library: entries are added, never deleted; an entry whose evidence weakens is re-graded, not removed.
 
+**Revision 2 (2026-12-06, management mandate D1/D2).** Entries L35–L39 added; section 4 extended with contrary evidence; section 6 records what could not be obtained and the *precise empirical question* each gap leaves (an unobtained source is an open question, not evidence of absence); section 7 lists backlog research areas (no engineering); section 8 records dated implementation facts (prices, platform terms, regulation) kept apart from the literature, with their conflicts. L01–L34 are unchanged.
+
 ## 1. How to read an entry
 
 **Verification tags (read this before trusting any number).**
@@ -56,6 +58,11 @@ Paywalled journal versions could not be read. Where a working-paper version was 
 | L32 | Covered call strategies: one fact and eight myths (Israelov, Nielsen 2014) | Volatility | FT |
 | L33 | VIX products: Whaley 2013 (via summary) and Christensen et al. 2019 | Volatility | S/FT-a |
 | L34 | Optimal versus naive diversification (DeMiguel, Garlappi, Uppal 2009) | Allocation | AB |
+| L35 | The trend is your friend: time-series momentum across equity and commodity markets (Georgopoulou, Wang, *Review of Finance* 2017) | Trend | FT-a |
+| L36 | On the performance of volatility-managed portfolios (Cederburg, O'Doherty, Wang, Yan, *J. Financial Economics* 2020) | Volatility / allocation (contrary) | FT-a |
+| L37 | A trend factor for the cross-section of cryptocurrency returns (Fieberg, Liedtke, Poddig, Walker, Zaremba, *JFQA* 2025) | Crypto | FT-a |
+| L38 | Beat the market: an effective intraday momentum strategy for SPY (Zarattini, Aziz, Barbon 2024 working paper) | Microstructure (commercial authors) | FT-a |
+| L39 | FCA rules on retail crypto exchange-traded notes and crypto derivatives (official statements, retrieved 2026-12-06) | Regulation | V (official) |
 
 ## 3. Entries
 
@@ -235,6 +242,45 @@ Summaries of Whaley: VIX Short Term Total Return Futures Index fell by more than
 ### L34 — Optimal versus naive diversification (DeMiguel, Garlappi, Uppal, *Review of Financial Studies* 2009) [AB]
 Across 14 optimisation models and seven datasets, none consistently beat the 1/N rule out of sample on Sharpe ratio, certainty-equivalent return or turnover, because estimation error offsets the gain. Estimation windows for mean-variance to beat 1/N are about 3,000 months for 25 assets (per the listing). Implication: sophisticated allocation needs a demonstrated edge over equal weights.
 
+### L35 — The trend is your friend: time-series momentum across equity and commodity markets (Georgopoulou, Wang, *Review of Finance* 2017) [FT-a]
+* **Question.** Is time-series momentum present across conventional asset classes outside the original futures sample, and does it differ between developed and emerging markets?
+* **Markets/period.** All examined conventional asset classes, 1969–2015 (the authors' abstract; instrument counts not extracted).
+* **Effect.** Significant and robust time-series momentum in every class examined. Duration and magnitude differ between developed and emerging markets, but the difference disappears after controlling for the currency component. Time-series momentum explains a significant share of international mutual-fund performance, mainly through its long side. The authors argue that central-bank intervention after the financial crisis distorted cross-asset correlations and challenged such portfolios.
+* **Costs.** n/r in the passages read; the paper cites Baltas and Kosowski for net-of-cost performance.
+* **Independent of?** Overlaps with L01–L03 (extension, not independent replication of method). Authors include a practitioner (SEI Investments).
+* **Persistence.** Sample ends 2015; the 2016–2026 period is not covered.
+* **Retail feasibility.** Not assessed by the authors.
+* **Use here.** Raises existence evidence for equity and commodity trend (R01, R03, R04); does not address net-of-cost retail returns, and a long-side-dominant result is also what a long-bias drifting market would produce [I].
+
+### L36 — On the performance of volatility-managed portfolios (Cederburg, O'Doherty, Wang, Yan, *J. Financial Economics* 2020) [FT-a]
+* **Question.** Do volatility-managed portfolios (scale exposure inversely to recent volatility) beat their unmanaged counterparts for a real-time investor?
+* **Markets/period.** 103 equity strategies; factor samples begin 1926–1967 and end December 2016 (from the sample table in the paper).
+* **Effect.** Volatility-managed portfolios do **not** systematically outperform in direct comparisons. Consistent with Moreira and Muir (2017) they show significantly positive alphas in spanning regressions, but the trading strategies implied by those regressions are not implementable in real time, and reasonable out-of-sample versions generally earn lower certainty-equivalent returns and Sharpe ratios than the unmanaged portfolios. The authors attribute this to structural instability in the underlying spanning regressions.
+* **Costs.** n/r in the passages read.
+* **Why it matters here.** It is the main contrary study in the register for R41 (volatility-managed portfolios) and a methodological warning for any conditioning rule (R25, R50): a full-sample regression alpha is not a tradable result. It also supports the plan to evaluate R02 only through real-time, point-in-time rules.
+* **Limits.** Pro-side study (Moreira–Muir) not read; the contrast is therefore one-sided in this library until it is.
+
+### L37 — A trend factor for the cross-section of cryptocurrency returns (Fieberg, Liedtke, Poddig, Walker, Zaremba, *Journal of Financial and Quantitative Analysis* 60(7), 2025) [FT-a]
+* **Question.** Does a machine-learning aggregation of 28 technical indicators (CTREND) predict cross-sectional crypto returns?
+* **Markets/period.** More than 3,000 coins, April 2015 to May 2022, weekly rebalanced value-weighted quintile portfolios.
+* **Effect.** The authors report a signal that is not subsumed by known crypto factors, is robust across subperiods and market states, persists in big and liquid coins, and survives transaction costs; the high-minus-low quintile earns 3.87% per week in the figure text read (gross presentation not checked); magnitude after costs n/r in the passages read.
+* **Method.** Machine-learning (elastic-net type) aggregation; data-mining risk is addressed by the authors' robustness checks, which I did not audit.
+* **Limits.** One seven-year sample containing a single large boom–bust cycle; coin universe dominated by illiquid names unless the liquid-coin result is relied on; shorting feasibility and retail access not addressed. Open access (CC BY).
+* **Use here.** Moves R35 evidence beyond Liu–Tsyvinski–Wu (L31) in sample length and cost treatment, but remains one research group's result [I].
+
+### L38 — Beat the market: an effective intraday momentum strategy for SPY (Zarattini, Aziz, Barbon, working paper 2024) [FT-a]
+* **Question.** Can a rule that opens positions on abnormal intraday demand/supply imbalance, with dynamic trailing stops, profit on SPY?
+* **Sample/costs.** 2007 to early 2024; commission USD 0.0035 per share and slippage USD 0.001 per share (the authors' real-account estimate). CFD spreads and financing are not modelled.
+* **Effect.** The unlevered base strategy returned 178% in total (6.2% a year, volatility 10.9%, Sharpe 0.61) and **slightly underperformed passive SPY**; the version scaled to a volatility target with leverage up to 4x returned 1,985% (19.6% a year, volatility 14.3%, Sharpe 1.33, maximum drawdown 25%).
+* **Independence.** The authors are a commercial research firm, a proprietary trading firm and a trader-education company with a university co-author; no independent replication found.
+* **Use here.** It is a *different strategy* from the Gao et al. first-half-hour rule (L23) and cannot be read as post-2013 persistence evidence for it. The headline return comes from leverage and a volatility-target overlay, not from the signal alone, and equity indices have a strong drift in this period [I]. Not equated with achievable retail returns.
+
+### L39 — FCA rules on retail crypto ETNs and derivatives (official FCA statements, retrieved 2026-12-06) [V]
+* **Facts.** The FCA lifted its ban on retail access to crypto exchange-traded notes on **8 October 2025** (announced 1 August 2025). Retail access applies only to ETNs listed on the Official List and admitted to trading on a UK recognised investment exchange; they are categorised as Restricted Mass Market Investments, so firms must apply the Consumer Duty and appropriateness requirements; **no FSCS compensation cover**. The **ban on retail cryptoasset derivatives remains in place**. A 2026 FCA handbook notice (Handbook Notice 144) permits certain authorised funds to hold crypto ETNs up to 10% of scheme property from 28 September 2026.
+* **Sources.** fca.org.uk press releases "FCA to lift ban on crypto ETNs to support UK growth and competitiveness" and "FCA opens retail access to crypto ETNs", and Handbook Notice 144 (search results on the FCA domain; the page bodies were not read in full).
+* **Implication.** Crypto exposure for a UK retail account is limited to permitted ETNs; crypto CFDs, spread bets and futures are not available. This constrains R35/R36 strategies that need shorting or leverage.
+
+
 ## 4. Conflicting evidence and what I think explains it
 | Topic | Pro | Contra | Likely reasons [I] |
 |---|---|---|---|
@@ -245,6 +291,9 @@ Across 14 optimisation models and seven datasets, none consistently beat the 1/N
 | Pre-FOMC drift | L25 | L26 | Decay after publication; press-conference days; changed Fed communication |
 | FX technical rules | L22 (Hsu et al.) | L22 (Neely–Weller intraday) | Daily versus intraday; sample period; whether costs are applied |
 | FX liquidity-premium effects | L21 dealer gains | L21 demander net loss | Same pattern, opposite side of the trade |
+| Volatility-managed portfolios | Moreira–Muir (spanning-regression alphas; [S], not read) | L36 (real-time versions do not systematically beat unmanaged) | In-sample regression alpha versus implementable out-of-sample strategy; structural instability |
+| Intraday momentum on the S&P 500 | L23, L24 (gross, multi-market) | L38's own unlevered result: Sharpe 0.61 and slightly below passive SPY, 2007–2024 | Different rules; the levered volatility-targeted variant is a separate claim by commercial authors |
+| Crypto cross-section | L31, L37 (positive, costs survived per authors) | None found; sample is short (2014/2015–2022) and one cycle | Absence of contrary studies is partly absence of long samples [I] |
 
 ## 5. What the library supports, and what it does not
 * **Supported (existence, gross):** multi-market time-series momentum over very long periods (with an unresolved statistical challenge); cross-asset carry; currency momentum and carry (gross); equity anomalies as a class, in decayed and partly cost-eroded form.
@@ -252,3 +301,41 @@ Across 14 optimisation models and seven datasets, none consistently beat the 1/N
 * **Mechanism-linked but retail-hostile:** FX fixing returns, short-term reversal, pairs trading, VIX long exposure.
 * **Not supported by what I read:** any specific retail net-of-cost edge, in any asset class. The nearest to net support are low-turnover, low-cost ETF-implementable rules whose benefit may be risk reduction, not return.
 * **Gaps I could not close:** full text of L04, L05, L08–L10, L13, L22, L26, L33 (paywall or access blocks); net-of-cost numbers in L01, L03, L18, L23, L30, L31; post-2018 evidence for L30–L31; positioning (COT) and macro-regime studies beyond L28; a primary FX order-flow and announcement literature (background knowledge only, not verified). They are listed in the register as unverified [B], never as established.
+
+## 6. Sources I could not obtain, and the precise empirical question each leaves open (management D2)
+An unobtained source is **not** evidence that an effect is absent. Each row states what would have to be shown. Registers: `ALPHA_FINANCIAL_OPPORTUNITY_REGISTER.csv`, column `precise_empirical_question`.
+| Source (library ID) | Why unobtained | Question that remains | Register rows |
+|---|---|---|---|
+| Huang, Li, Wang, Zhou, *Time-series momentum: is it there?* (L04) | Full text blocked (access error); abstract-level only | Is the pooled-regression t-statistic for time-series momentum below bootstrap critical values, and does the strategy resemble a sample-mean strategy, once the full methodology and robustness tables are read? | R01, R03 |
+| Asness, Moskowitz, Pedersen (L08) | Paywall | Do value and momentum co-move across eight markets/asset classes after costs and after 2012? | R12 |
+| Koijen, Moskowitz, Pedersen, Vrugt (L09) | Paywall | What is the net-of-cost carry return in each asset class, and how large is its crash risk? | R09, R10, R11 |
+| Hsu, Taylor, Wang (L22) | Paywall | Do daily FX technical rules survive realistic spreads and publication, given the contrary intraday evidence of Neely and Weller? | R06 |
+| Jacobs, Müller (L13), McLean–Pontiff (L10) | Paywall | Which anomalies persist outside the US after publication at costs achievable by a retail investor? | R13, R14 |
+| Han, Kang, Ryu (time-series momentum in equity indices) [B: title recalled, not retrieved] | Not retrieved | Does country-index time-series momentum persist after 2010 net of ETF costs? | R03, R04 |
+| Moreira, Muir (volatility-managed portfolios) [S] | Not retrieved | Do their spanning-regression results survive the real-time critique of L36? | R41 |
+| COT/positioning studies, FX order-flow studies (Evans–Lyons type) | Not retrieved; an attempted NBER download returned the wrong paper | Does positioning or order flow predict returns at retail-achievable horizons after costs? | R22, R32 |
+
+## 7. Backlog research areas (literature only; no engineering authorised)
+| Area | Register row | First questions |
+|---|---|---|
+| Machine learning and return prediction | R47 | Which published ML signals survive nested out-of-sample evaluation and realistic costs (L37 is one crypto example)? How do authors control multiplicity? |
+| Alternative data | R48 | Is any alternative-data source obtainable at retail cost and licence, with documented post-publication value? |
+| Cross-market predictive relationships | R49 | Which lead–lag relationships replicate after multiplicity control and publication? |
+| Market regime identification | R50 | Can regimes be identified with point-in-time data; how does the instability documented in L36 limit regime-conditioned rules? |
+| Multi-strategy portfolio construction | R51 | When do several weak edges combine into a net improvement, given the estimation-error warning of L34? |
+
+## 8. Implementation facts (non-literature), kept apart from the evidence. Prices are indicative, change over time, and conflicts are shown rather than resolved
+| Item | Value | Basis | Conflict or caveat |
+|---|---|---|---|
+| UK income tax on dividends 2026/27 | allowance £500; basic 10.75%, higher 35.75%, additional 39.35% | V: gov.uk "Tax on dividends", retrieved 2026-12-06 | Rates differ from earlier years |
+| CGT from 6 April 2026 | 18% (basic-rate band) / 24% above; annual exempt amount £3,000 (individuals) | V: gov.uk CGT rates and allowances pages | The allowances page did not state the tax year beside £3,000; confirm against the HMRC rates table before relying on it |
+| ISA allowance 2026/27 | £20,000 across all ISAs | V: gov.uk | |
+| Pension annual allowance | £60,000 this tax year | V: gov.uk | Earnings-related relief limit not on the page fetched |
+| Corporation tax from 1 April 2026 | 25% main rate (profits over £250,000); 19% small profits rate (under £50,000); marginal relief between | V: gov.uk | |
+| Retail crypto | ETNs only, no derivatives | V: L39 | |
+| IG UK financing | benchmark rate plus admin fee; an IG worked example uses 3.4% total | S | One source gives an admin fee of 0.8–1.5%, basis unspecified; do not treat as settled |
+| IG US 500 CFD minimum spread | about 0.4–0.5 index points | S | Spread is a minimum, not a typical figure; varies by time of day |
+| Micro index futures | exchange fee about USD 0.35; E-mini all-in about USD 2.25 per contract | S | Broker commission extra and not verified |
+| Databento | from about USD 0.50 per GB (vendor page) versus about USD 2 per GB (third-party comparison) | S | Licence for retained historical use unclear |
+| Norgate Data futures | USD 270 a year in one listing versus USD 30 a month in another | S | Official futures page blocked; unresolved |
+| Free research data licences (checked 2026-12-06) | See `ALPHA_R02_DATA_READINESS_REPORT.md` §2 | V (official pages) | Several free sources state no licence at all |

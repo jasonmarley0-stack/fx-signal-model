@@ -128,22 +128,40 @@ for r in ROWS:
         "id": r["id"], "asset_class": r["asset"], "behaviour_and_horizon": r["behaviour"], "published_evidence_with_verification_tags": r["evidence"],
         "evidence_after_transaction_costs": r["net_cost"], "evidence_across_markets_and_periods": r["cross"], "persistence_and_decay_evidence": r["persistence"],
         "uk_retail_instruments": r["instruments"], "instrument_type": r["itype"], "regulatory_and_execution_constraints": r["regulatory"], "indicative_costs_spreads_financing_rolls": r["costs"],
-        "data_availability_licence_indicative_cost": r["data"], "markets_N_planning": r["N"], "assumed_pairwise_correlation_lo": r["rho"][0], "assumed_pairwise_correlation_hi": r["rho"][1],
-        "effective_independent_bets_lo": fmt(ne_lo, 2), "effective_independent_bets_hi": fmt(ne_hi, 2), "structural_decisions_per_year": r["N"] * r["reb"], "design_effect_time_lo": r["de"][0], "design_effect_time_hi": r["de"][1],
-        "trade_count_years_to_ESS500_best": fmt(y_lo), "trade_count_years_to_ESS500_worst": fmt(y_hi),
-        "assumed_net_sharpe_lo": sr_lo, "assumed_net_sharpe_hi": sr_hi,
-        "years_for_80pct_power_at_net_sharpe_hi": "n/a" if not math.isfinite(p_hi) else fmt(p_hi), "years_for_80pct_power_at_net_sharpe_lo": "n/a (no power)" if not math.isfinite(p_lo) else fmt(p_lo),
+        "data_availability_licence_indicative_cost": r["data"], "markets_N_planning": r["N"], "SCENARIO_assumed_pairwise_correlation_lo": r["rho"][0], "SCENARIO_assumed_pairwise_correlation_hi": r["rho"][1],
+        "SCENARIO_effective_independent_bets_lo": fmt(ne_lo, 2), "SCENARIO_effective_independent_bets_hi": fmt(ne_hi, 2), "structural_decisions_per_year": r["N"] * r["reb"], "SCENARIO_design_effect_time_lo": r["de"][0], "SCENARIO_design_effect_time_hi": r["de"][1],
+        "SCENARIO_trade_count_years_to_ESS500_best": fmt(y_lo), "SCENARIO_trade_count_years_to_ESS500_worst": fmt(y_hi),
+        "SCENARIO_assumed_net_sharpe_lo": sr_lo, "SCENARIO_assumed_net_sharpe_hi": sr_hi,
+        "ABSOLUTE_SHARPE_years_80pct_power_at_sharpe_hi": "n/a" if not math.isfinite(p_hi) else fmt(p_hi), "ABSOLUTE_SHARPE_years_80pct_power_at_sharpe_lo": "n/a (no power)" if not math.isfinite(p_lo) else fmt(p_lo),
         "capital_requirement": r["capital"], "operational_complexity": r["ops"], "assessment": r["verdict"], "priority": r["priority"]})
 
 for o in out:
     if o["id"] == "FX1":
-        o["trade_count_years_to_ESS500_best"] = o["trade_count_years_to_ESS500_worst"] = "see ALPHA_NEXT_GENERATION_FEASIBILITY_MATRIX.csv (intraday trade counts)"
+        o["SCENARIO_trade_count_years_to_ESS500_best"] = o["SCENARIO_trade_count_years_to_ESS500_worst"] = "see ALPHA_NEXT_GENERATION_FEASIBILITY_MATRIX.csv (intraday trade counts)"
     if o["id"] == "PB0":
-        o["trade_count_years_to_ESS500_best"] = o["trade_count_years_to_ESS500_worst"] = "n/a (benchmark)"
+        o["SCENARIO_trade_count_years_to_ESS500_best"] = o["SCENARIO_trade_count_years_to_ESS500_worst"] = "n/a (benchmark)"
+
+# --- WP34 amendment (management D2/requirements 2 and 3): three different statistical questions are kept in separate columns.
+#   ABSOLUTE_SHARPE_*      : years for 80% power that a strategy's own Sharpe ratio exceeds zero (one-sided 5%), at the scenario Sharpe.
+#   BENCHMARK_RELATIVE_*   : years for 80% power that an overlay beats a named benchmark, using an INFORMATION RATIO (active return / tracking error) scenario.
+#                            It is NOT the Sharpe ratio, and a Sharpe difference between two correlated portfolios is a third quantity (portfolio_lab.power).
+# Every correlation, design effect, Sharpe and IR value is a scenario assumption [A], not an estimate from data.
+REL = {"EQ1": ("passive buy-and-hold of the same index", 0.10, 0.30, "4-8% [A]"), "EQ2": ("passive country-index blend", 0.05, 0.25, "3-6% [A]")}
+for o in out:
+    rel = REL.get(o["id"])
+    if rel:
+        o["test_type_primary"] = "benchmark-relative information ratio (overlay or tilt vs " + rel[0] + ")"
+        o["SCENARIO_information_ratio_lo"], o["SCENARIO_information_ratio_hi"], o["SCENARIO_tracking_error_range"] = rel[1], rel[2], rel[3]
+        o["BENCHMARK_RELATIVE_years_80pct_power_at_IR_hi"] = fmt(years_for_power(rel[2]))
+        o["BENCHMARK_RELATIVE_years_80pct_power_at_IR_lo"] = fmt(years_for_power(rel[1]))
+    else:
+        o["test_type_primary"] = "absolute Sharpe ratio vs zero (no benchmark-relative test defined for this row)" if o["id"] != "PB0" else "n/a (benchmark)"
+        for k in ("SCENARIO_information_ratio_lo", "SCENARIO_information_ratio_hi", "SCENARIO_tracking_error_range", "BENCHMARK_RELATIVE_years_80pct_power_at_IR_hi", "BENCHMARK_RELATIVE_years_80pct_power_at_IR_lo"):
+            o[k] = ""
 with open(ROOT / "ALPHA_MULTI_ASSET_FEASIBILITY_MATRIX.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(out[0]), lineterminator="\n")
     w.writeheader()
     w.writerows(out)
 for o in out:
-    print(o["id"], "Neff", o["effective_independent_bets_lo"], o["effective_independent_bets_hi"], "| yrs ESS500", o["trade_count_years_to_ESS500_best"], o["trade_count_years_to_ESS500_worst"],
-          "| yrs 80% power at SR hi/lo", o["years_for_80pct_power_at_net_sharpe_hi"], o["years_for_80pct_power_at_net_sharpe_lo"])
+    print(o["id"], "Neff", o["SCENARIO_effective_independent_bets_lo"], o["SCENARIO_effective_independent_bets_hi"], "| yrs ESS500", o["SCENARIO_trade_count_years_to_ESS500_best"], o["SCENARIO_trade_count_years_to_ESS500_worst"],
+          "| yrs 80% power at SR hi/lo", o["ABSOLUTE_SHARPE_years_80pct_power_at_sharpe_hi"], o["ABSOLUTE_SHARPE_years_80pct_power_at_sharpe_lo"])
