@@ -31,7 +31,7 @@ def ess_for_power(delta, pw=0.8, alpha=ALPHA):
 
 # id, direction, timeframe, class, trades/month (lo,hi) pooled over <=7 USD pairs, DE (lo,hi), sigma_trade pips (lo,hi), spread pips (lo,hi), literature delta (lo,hi) or None, basis, data, ops, verdict
 ROWS = [
-    ("F1", "USD appreciation into / reversal after the Tokyo, ECB-Frankfurt and London fixes", "H1 (windows of 3-8 h)", "LITERATURE-SUPPORTED (Krohn-Mueller-Whelan, J. Finance 2024)",
+    ("F1", "USD appreciation into / reversal after the Tokyo, ECB-Frankfurt and London fixes", "H1 (windows of 3-8 h)", "LITERATURE-SUPPORTED as a liquidity premium earned by dealers; client-market (liquidity-demanding) trader's cost-adjusted returns significantly negative (Krohn-Mueller-Whelan, J. Finance 2024)",
      (294, 441), (3.5, 6.0), (20, 25), (1.0, 2.0), (0.03, 0.064),
      "events 2-3 fixes x 21 days x 7 pairs; DE = 1+6*rho, rho 0.4-0.8 across USD pairs; sigma = 6h move of EURUSD (daily ATR ~70 pips); literature effect: 2014-19 dollar-portfolio 1.6-3.1%/yr = ~0.6-1.2 bp/day per window = 0.7-1.4 pips (full 1999-2019 sample ~2.5 bp = 2.7 pips -> delta 0.125)",
      "H1 stored for sample window (no new data); fix times need a London/Frankfurt/Tokyo clock (small calendar addition)", "LOW", "FREQUENCY-FEASIBLE; EFFECT/COST-INFEASIBLE (needs gross 2.7-5.1 pips vs 2.7 pips whole-sample and 0.7-1.4 pips 2014-19 documented)"),
@@ -47,9 +47,9 @@ ROWS = [
     ("F5", "Scheduled announcement surprises (NFP, CPI, FOMC, ECB)", "M1-M15 around release", "LITERATURE-SUPPORTED (Andersen-Bollerslev-Diebold-Vega, AER 2003) - price discovery within minutes",
      (20, 60), (2.0, 4.0), (20, 40), (2.0, 10.0), None,
      "~10-20 high-impact releases/month x affected pairs; release-time spread widening is an ASSUMPTION to be measured", "BLOCKED: point-in-time consensus/actual data and M1 history not available; not authorised to acquire", "HIGH", "DATA-BLOCKED; cost at release unknown"),
-    ("F6", "Generic intraday trend-following / reversal rules", "M15-H4", "LITERATURE AGAINST (Neely-Weller 2003; Hsu-Taylor-Wang 2016; Olson 2004; Park-Irwin 2007 data-snooping)",
+    ("F6", "Generic intraday trend-following / reversal rules", "M15-H4", "LITERATURE MIXED (Neely-Weller 2003: intraday, no excess return after costs; Hsu-Taylor-Wang 2016 abstract: substantial daily predictability, cost treatment unverified; Olson 2004 decline; Park-Irwin 2007 data-snooping)",
      (50, 300), (2.0, 4.0), (15, 40), (1.0, 2.0), None,
-     "H1/H4 rule firing 0.3-1.5x per pair-day", "H1/H4 stored; M15 not stored for the sample window", "MEDIUM", "FREQUENCY-FEASIBLE; prior against; would need 0.13-0.23 sd net-of-cost-equivalent gross"),
+     "H1/H4 rule firing 0.3-1.5x per pair-day", "H1/H4 stored; M15 not stored for the sample window", "MEDIUM", "FREQUENCY-FEASIBLE; no strong prior either way at daily horizon, low prior intraday at retail cost; would need 0.13-0.23 sd net-of-cost-equivalent gross"),
     ("F7", "Round-number / stop-cluster reversals and accelerations", "M5-M15", "LITERATURE-SUPPORTED, DATED (Osler, J. Finance 2003: stop-loss/take-profit clustering at round numbers; sample years not verified by me)",
      (40, 200), (2.5, 5.0), (10, 30), (1.0, 2.0), None,
      "rule frequency depends on level grid; ASSUMPTION", "BLOCKED: M5/M15 history for the sample window not stored (pilot is in the excluded period)", "MEDIUM", "DATA-BLOCKED"),

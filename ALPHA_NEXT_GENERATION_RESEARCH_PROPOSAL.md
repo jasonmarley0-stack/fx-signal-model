@@ -22,7 +22,7 @@ Pairs do not rescue frequency: seven USD pairs are worth 1.35–2.5 independent 
 | Effect documented, whole sample | ≈ 2.5 bp per window per day ≈ 2.7 pips on EURUSD ≈ 0.125 sd of a 6-hour move |
 | Effect documented, 2014–2019 | ≈ 0.6–1.2 bp ≈ 0.7–1.4 pips ≈ 0.03–0.06 sd, with the Tokyo reversal "notably smaller" |
 | Gross effect needed for PF 1.30 at 1–2 pip spread (σ ≈ 20–25 pips) | **2.7–5.1 pips ≈ 0.14–0.20 sd** |
-| Paper's own cost result | Negative returns and Sharpe at full quoted spreads; positive only at 50% of spreads; Sharpe 0.12–1.03 (not a PF) |
+| Paper's own cost result (published manuscript) | Client-market (liquidity-demanding) trade: cost-adjusted returns significantly negative; dealer liquidity provision: positive and strongly significant. The 2021 working paper had reported positive net returns at 50% of quoted spreads (Sharpe 0.12–1.03, not a PF); not verified in the published text |
 
 The documented effect is about 1–2× too small to deliver PF ≥ 1.30 on the whole-sample average and about 2–7× too small on the 2014–2019 subsample. Historical power is not the issue (the 54-month sample would have ESS of roughly 2,600–6,800 and could detect the documented effect); the issue is that the effect that can be detected is not the effect that is commercially sufficient. Two facts could change this verdict, and neither needs a backtest: (a) the published full text's per-pair magnitudes after 2019, and (b) observed retail spreads by time of day at the execution venue (requires the deferred A0–A2 authorisations). If spreads were at or below about 0.3–0.5 pips and the post-2019 effect matched the full-sample magnitude, F1 would sit at about the threshold on the whole-sample magnitude and below it on the 2014–2019 magnitude.
 
@@ -31,13 +31,13 @@ The documented effect is about 1–2× too small to deliver PF ≥ 1.30 on the w
 * **F2 local-hours depreciation, F3 morning-to-NY continuation:** already screened (SS-1, SS-2); not re-proposed.
 * **F4 month-end hedging flows:** about 12 events a year; ESS 500 would take 21–83 years.
 * **F5 announcement surprises:** literature-supported, but needs point-in-time consensus data, one-minute data and release-time spreads, none of which we have or may acquire.
-* **F6 generic H1/H4 trend or reversal rules:** high frequency but the literature is against it after costs and warns about data snooping; any new rule in this family would be manufactured, not evidence-led.
+* **F6 generic H1/H4 trend or reversal rules:** high frequency; the literature is mixed (intraday rules: no excess return after costs, Neely–Weller; daily rules: substantial predictability in Hsu–Taylor–Wang, cost treatment unverified) and repeatedly warns about data snooping; any new rule in this family would be manufactured, not evidence-led.
 * **F7 round-number clustering:** literature-supported but dated; needs M5/M15 history for the sample window, which is not stored.
 * **F8 volatility expansion, F9 session-open breakout:** speculative (no primary support found); not recommended.
 * **F10 cross-currency lead-lag:** sub-minute; infeasible at H1 and retail latency.
 * **F11 currency momentum:** monthly; infeasible on frequency (RS-1 already weekly).
 
-Literature-supported: F1, F2, F4, F5, F7, F11 (with limits above). Speculative: F3, F8, F9. Literature against: F6, F10.
+Literature-supported: F1, F2, F4, F5, F7, F11 (with limits above). Speculative: F3, F8, F9. Literature mixed or against: F6 (mixed), F10 (against for tradability).
 
 ## 5. Options
 | Option | What it is | Cost | Chance it produces a qualifiable strategy (my judgement) | Recommendation |
