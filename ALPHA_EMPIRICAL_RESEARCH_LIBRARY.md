@@ -63,6 +63,8 @@ Paywalled journal versions could not be read. Where a working-paper version was 
 | L37 | A trend factor for the cross-section of cryptocurrency returns (Fieberg, Liedtke, Poddig, Walker, Zaremba, *JFQA* 2025) | Crypto | FT-a |
 | L38 | Beat the market: an effective intraday momentum strategy for SPY (Zarattini, Aziz, Barbon 2024 working paper) | Microstructure (commercial authors) | FT-a |
 | L39 | FCA rules on retail crypto exchange-traded notes and crypto derivatives (official statements, retrieved 2026-12-06) | Regulation | V (official) |
+| L40 | Intraday time-series momentum: global evidence and links to market characteristics (Li, Sakkas, Urquhart) | Microstructure | FT-a |
+| L41 | Volatility-managed portfolios (Moreira, Muir, *Journal of Finance* 2017) | Volatility / allocation (pro side) | FT-a |
 
 ## 3. Entries
 
@@ -202,10 +204,10 @@ Hsu et al.: 45 years, 30 currencies, 21,000+ rules, stepwise data-snooping test;
 * **Question.** Does the first half-hour return predict the last half-hour return?
 * **Markets/period.** S&P 500 ETF 1993–2013; the pattern is significant in all 11 ETFs tested (alternative indices such as the Dow, Nasdaq and Russell 2000) and in two international index futures.
 * **Effect.** Predictive R² 1.6%; the effect is stronger on volatile, high-volume, recession and major-news days. Sign-timing strategy: 6.67% a year with 6.19% standard deviation (Sharpe 1.08) versus buy-and-hold Sharpe 0.29; certainty-equivalent gains about 6.4% a year for a risk-aversion-5 investor.
-* **Costs.** The authors state that the economic gain remains significant after accounting for transaction costs; magnitude n/r. Retail CFD costs not tested.
+* **Costs.** (Corrected 2026-12-06: magnitude found.) After decimalisation (from July 2001) and using the TAQ ask (bid) at 15:30 with no spread at the closing print, the first-half-hour timing strategy falls from about 6.93% to 4.46% a year (2.47 points lower; standard deviation about 6.1%); the combined predictor falls by 1.22 points to 4.30%; the proportional ETF spread stabilised near 1.2bp after 2005. No commission, impact or financing. Retail CFD costs not tested.
 * **Mechanism.** Informed trader behaviour (theory discussed in the paper).
 * **Replication.** L24 (60+ futures, 1974–2020).
-* **Persistence.** Post-2013 n/r.
+* **Persistence.** Post-2013 n/r in this paper; L40 extends the direction to 2017. The r12 predictor largely comes from the 2007-09 crisis; the r1 predictor is significant with or without it.
 * **Data.** Intraday ETF or futures data (paid).
 * **Limitations.** One daily trade per market; high correlation among the ETFs tested means few independent bets [I].
 
@@ -278,7 +280,23 @@ Across 14 optimisation models and seven datasets, none consistently beat the 1/N
 ### L39 — FCA rules on retail crypto ETNs and derivatives (official FCA statements, retrieved 2026-12-06) [V]
 * **Facts.** The FCA lifted its ban on retail access to crypto exchange-traded notes on **8 October 2025** (announced 1 August 2025). Retail access applies only to ETNs listed on the Official List and admitted to trading on a UK recognised investment exchange; they are categorised as Restricted Mass Market Investments, so firms must apply the Consumer Duty and appropriateness requirements; **no FSCS compensation cover**. The **ban on retail cryptoasset derivatives remains in place**. A 2026 FCA handbook notice (Handbook Notice 144) permits certain authorised funds to hold crypto ETNs up to 10% of scheme property from 28 September 2026.
 * **Sources.** fca.org.uk press releases "FCA to lift ban on crypto ETNs to support UK growth and competitiveness" and "FCA opens retail access to crypto ETNs", and Handbook Notice 144 (search results on the FCA domain; the page bodies were not read in full).
-* **Implication.** Crypto exposure for a UK retail account is limited to permitted ETNs; crypto CFDs, spread bets and futures are not available. This constrains R35/R36 strategies that need shorting or leverage.
+* **Implication (corrected 2026-12-06).** The ETN route is one of two retail routes: direct spot holdings with FCA-registered firms (under the promotions regime in force since 8 October 2023) also exist and are tracked as R53. Crypto CFDs, spread bets and futures remain unavailable to retail. The absence of shorting and derivatives, not a lack of access, constrains R35/R36 strategies that need shorting or leverage.
+
+### L40 — Intraday time-series momentum: global evidence and links to market characteristics (Li, Sakkas, Urquhart; accepted version retrieved 2026-12-06) [FT-a]
+* **Question.** Does the first-half-hour return predict the last half-hour return outside the US?
+* **Markets/period.** 16 MSCI developed-market indices, 5 October 2005 to 29 December 2017.
+* **Effect.** Positive predictive slope in 12 of 16 markets; positive alphas in 10 of 16 (2.66% a year UK to 7.45% Norway versus always-long); Sharpe above buy-and-hold in 14 of 16 and above always-long in 8 of 16, often not significant; out-of-sample R² positive in only 5 of 16 though the Clark-West test rejects in 10; the US first half-hour predicts other markets; limited global but stronger regional commonality.
+* **Costs.** Not the paper's focus; n/r.
+* **Replication.** Replicates direction and significance in most markets; not a re-test of the US numbers after 2013.
+* **Persistence.** Sample ends 2017.
+* **Limits.** Abstract, introduction and results passages read; markets are non-synchronised; commonality means markets are not independent bets (effective sample size in `ALPHA_R20_EFFECTIVE_SAMPLE_SCENARIOS.csv` uses assumed correlations).
+
+### L41 — Volatility-managed portfolios (Moreira, Muir, *Journal of Finance* 2017) [FT-a]
+* **Question.** Do portfolios that scale exposure by the inverse of previous-month realised variance earn alpha?
+* **Markets/period.** Market, value, momentum, profitability, ROE, investment and betting-against-beta factors, and currency carry; market sample monthly 1926 to 2015.
+* **Effect.** For the market portfolio an alpha of 4.9% a year, appraisal ratio 0.33 and a 25% rise in the buy-and-hold Sharpe ratio; the authors claim results hold under realistic costs and leverage limits.
+* **Contrast.** L36 finds real-time implementations do not systematically beat unmanaged portfolios; spanning-regression alphas (L41) and direct out-of-sample comparisons (L36) test different things [I]. Unresolved; R41 remains CONTESTED.
+* **Limits.** Abstract and introduction read; the cost and out-of-sample sections were found by keyword only.
 
 
 ## 4. Conflicting evidence and what I think explains it
@@ -291,7 +309,7 @@ Across 14 optimisation models and seven datasets, none consistently beat the 1/N
 | Pre-FOMC drift | L25 | L26 | Decay after publication; press-conference days; changed Fed communication |
 | FX technical rules | L22 (Hsu et al.) | L22 (Neely–Weller intraday) | Daily versus intraday; sample period; whether costs are applied |
 | FX liquidity-premium effects | L21 dealer gains | L21 demander net loss | Same pattern, opposite side of the trade |
-| Volatility-managed portfolios | Moreira–Muir (spanning-regression alphas; [S], not read) | L36 (real-time versions do not systematically beat unmanaged) | In-sample regression alpha versus implementable out-of-sample strategy; structural instability |
+| Volatility-managed portfolios | L41 Moreira–Muir (spanning-regression alphas; FT-a) | L36 (real-time versions do not systematically beat unmanaged) | In-sample regression alpha versus implementable out-of-sample strategy; structural instability |
 | Intraday momentum on the S&P 500 | L23, L24 (gross, multi-market) | L38's own unlevered result: Sharpe 0.61 and slightly below passive SPY, 2007–2024 | Different rules; the levered volatility-targeted variant is a separate claim by commercial authors |
 | Crypto cross-section | L31, L37 (positive, costs survived per authors) | None found; sample is short (2014/2015–2022) and one cycle | Absence of contrary studies is partly absence of long samples [I] |
 
@@ -312,7 +330,7 @@ An unobtained source is **not** evidence that an effect is absent. Each row stat
 | Hsu, Taylor, Wang (L22) | Paywall | Do daily FX technical rules survive realistic spreads and publication, given the contrary intraday evidence of Neely and Weller? | R06 |
 | Jacobs, Müller (L13), McLean–Pontiff (L10) | Paywall | Which anomalies persist outside the US after publication at costs achievable by a retail investor? | R13, R14 |
 | Han, Kang, Ryu (time-series momentum in equity indices) [B: title recalled, not retrieved] | Not retrieved | Does country-index time-series momentum persist after 2010 net of ETF costs? | R03, R04 |
-| Moreira, Muir (volatility-managed portfolios) [S] | Not retrieved | Do their spanning-regression results survive the real-time critique of L36? | R41 |
+| Moreira, Muir (volatility-managed portfolios) | Retrieved 2026-12-06 as L41 (abstract and introduction read) | Do their spanning-regression results survive the real-time critique of L36? Cost and out-of-sample sections not read in full | R41 |
 | COT/positioning studies, FX order-flow studies (Evans–Lyons type) | Not retrieved; an attempted NBER download returned the wrong paper | Does positioning or order flow predict returns at retail-achievable horizons after costs? | R22, R32 |
 
 ## 7. Backlog research areas (literature only; no engineering authorised)
@@ -339,3 +357,6 @@ An unobtained source is **not** evidence that an effect is absent. Each row stat
 | Databento | from about USD 0.50 per GB (vendor page) versus about USD 2 per GB (third-party comparison) | S | Licence for retained historical use unclear |
 | Norgate Data futures | USD 270 a year in one listing versus USD 30 a month in another | S | Official futures page blocked; unresolved |
 | Free research data licences (checked 2026-12-06) | See `ALPHA_R02_DATA_READINESS_REPORT.md` §2 | V (official pages) | Several free sources state no licence at all |
+
+## 9. Revision note (2026-12-06)
+Added L40 and L41; corrected L23 (net-of-cost result found; persistence note) and L39 (the 'ETN only' implication was wrong: direct spot access also exists, tracked as R53). Not retrieved: the HLWZ follow-up on intraday momentum and Limkriangkrai et al. (publisher pages blocked); the Asia-Pacific 2023 intraday paper is abstract-level only.

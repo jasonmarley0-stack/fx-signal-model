@@ -1,0 +1,109 @@
+{
+  "spec_id": "R02-DRAFT-2",
+  "supersedes": "R02-DRAFT-1 (alpha_phase0a/portfolio_lab/r02_specification_draft.json, sha256 7fe004227dcd3f22349d9a46523d06799f39ca14746c76488da59dd0269cb79e, preserved unchanged)",
+  "status": "DRAFT_NOT_FROZEN_AWAITING_MANAGEMENT_APPROVAL",
+  "spec_sha256": null,
+  "created": "2026-12-06",
+  "register_id": "R02",
+  "data_accessed": false,
+  "management_decisions_applied": {
+    "D1_option_A": "criteria retained; INCONCLUSIVE does not justify changing thresholds or repeating the experiment on the same segment",
+    "primary_universe": "P_US only; findings are not extrapolated to global diversified futures or other portfolio strategies",
+    "variants": "exactly two: V1_MA10 and V2_SIGN12",
+    "segments": "E to 2006-12; P 2007-01 to 2022-12; Z 2023-01 to 2026-11 separately controlled, explicit management release required"
+  },
+  "trial_declaration": {"variants_in_one_study": ["V1_MA10", "V2_SIGN12"], "trials_declared": 2, "robustness_neighbours": "reported only, cannot change a classification"},
+  "variants": {
+    "V1_MA10": "Invested in an asset for month t+1 if its month-end total-return index at t is above the simple mean of the last 10 month-end levels including t; otherwise the weight is held in cash. Source: Faber (2007; updates 2009, 2013).",
+    "V2_SIGN12": "Invested for month t+1 if the compounded 12-month asset total return to month-end t exceeds the compounded 12-month cash return. Source: Moskowitz, Ooi, Pedersen (2012)."
+  },
+  "universe": {
+    "P_US": {"assets": {"US_EQUITY_TR": 0.6, "US_10Y_GOV_TR": 0.4}, "cash": "US 1-month Treasury bill total return", "reference_60_40_equals_matched_passive": true,
+             "not_extrapolable_to": ["global diversified futures", "multi-asset portfolios other than P_US", "other overlay rules"]}
+  },
+  "segments": [
+    {"name": "E", "start": "inception", "end": "2006-12", "role": "LITERATURE_EXPOSED", "use": "descriptive reproduction check only; never in a decision"},
+    {"name": "P", "start": "2007-01", "end": "2022-12", "role": "POST_PUBLICATION_DEVELOPMENT", "evaluation_months": 192,
+     "exposure_declaration": "Post-publication but NOT pristine out-of-sample evidence: Faber's 2009 and 2013 updates examined 2008-2012; the 2008-09, 2020 and 2022 episodes are known to the researcher; later trend studies examined overlapping periods. No R02-asset data had been opened in Project Alpha before this study."},
+    {"name": "Z", "start": "2023-01", "end": "2026-11", "role": "RESERVED_FINAL", "release": "explicit written management release only; no automatic read after P",
+     "availability_note": "As of 2026-12-06 the proposed US equity source lists monthly data only to 2026-09; the evaluation end is fixed at release as the last month for which every series is available"}
+  ],
+  "warmup": {"policy": "authorised read-only history used only to form signals, never in any performance statistic",
+             "minimum_months_before_window": 13, "derivation": "V2 with a one-month delay needs 12 monthly returns ending two month-ends before the first evaluated month; V1 needs 10 month-end levels",
+             "P_warmup_window": "2005-12 to 2006-12 (from segment E)", "Z_warmup_window": "2021-12 to 2022-12 (from segment P, already analysed)"},
+  "evaluation_dates_rule": "Every run (primary, doubled-cost, one-month-delay, block-length robustness, leave-one-episode-out) evaluates exactly the calendar months of the segment; lagged runs use extra authorised warm-up history, never a shorter window.",
+  "initial_state": {"rule": "Every portfolio (overlay, matched passive, 60/40 reference, 80/20 reference, exposure-matched blend, cash) starts the segment in 100% cash and trades into its first target weights at the first evaluated month under the same cost model.",
+                    "consequence": "Establishment turnover and half-spread cost are charged to every comparator in month 1; fund charges accrue on invested weight from month 1."},
+  "cost_model": {
+    "required_inputs": ["half_spread_bps_one_way per risky asset", "ter_bps_per_year per risky asset", "cost_scenario_record: source, date, basis"],
+    "validation": "every risky asset must have a finite, non-negative value for each input; any missing, NaN, infinite or negative value aborts the run; there are no defaults and no silent zeros",
+    "scenario_values_to_approve": {"half_spread_bps_one_way": {"US_EQUITY_TR": 5, "US_10Y_GOV_TR": 5}, "ter_bps_per_year": {"US_EQUITY_TR": 10, "US_10Y_GOV_TR": 10}, "status": "[A] pending verified fund and platform schedules"},
+    "stress": "transaction half-spreads doubled; fund charges unchanged"
+  },
+  "execution_regimes": {
+    "REGIME_I_idealised": {"definition": "signal formed from the month-end close is traded at that same close (lag 0, literature convention)", "status": "upper bound; not executable because the close is not known before it prints; proxy trading in the last minutes of the session is not modelled"},
+    "REGIME_X_conservative_proxy": {"definition": "one-month delay: signal at month-end t traded at month-end t+1", "status": "deliberately conservative proxy, NOT an estimate of executable performance"},
+    "executable_next_session": "requires daily total-return data; not authorised; any ADVANCE under REGIME_I must be reported as advancing on idealised timing",
+    "point_in_time": "every series carries known_from_days_after_month_end; the historical study uses vendor-revised files and states that revision history is not available"
+  },
+  "inference": {
+    "base_seed": 20261206,
+    "resamples_B": 5000,
+    "block_months_primary": 12,
+    "block_months_robustness": [6, 24],
+    "applies_to": ["excess return test", "drawdown reduction interval", "Sharpe difference interval", "CAGR and terminal-wealth intervals (descriptive)"],
+    "seed_offsets": {"excess": 0, "drawdown": 1, "sharpe": 2, "cagr": 3, "robustness_block_6": 100, "robustness_block_24": 200},
+    "runtime_rule": "the runtime reads these values from the frozen specification; there are no function defaults for B, block length or seed; a mismatch between the specification and the runtime aborts the run and the executed values are echoed into the evidence manifest",
+    "decision_statistic": "annualised arithmetic excess return of overlay over matched passive (12 x mean monthly difference)"
+  },
+  "multiplicity": {
+    "family_NI": {"hypothesis": "H0: annualised excess <= -1pp (non-inferiority)", "tests": ["V1_MA10", "V2_SIGN12"], "method": "Holm", "alpha": 0.10, "criterion_3_passes_iff": "Holm-adjusted p <= 0.10; the unadjusted percentile bound is reported but is NOT a decision input"},
+    "family_NI_lower_tail": {"hypothesis": "H0: annualised excess >= -1pp", "tests": ["V1_MA10", "V2_SIGN12"], "method": "Holm", "alpha": 0.10, "use": "DO_NOT_ADVANCE if rejected (upper bound below -1pp)"},
+    "family_RE": {"hypothesis": "H0: annualised excess <= 0", "tests": ["V1_MA10", "V2_SIGN12"], "method": "Holm", "alpha": 0.10},
+    "family_RE_lower_tail": {"hypothesis": "H0: annualised excess >= 0", "tests": ["V1_MA10", "V2_SIGN12"], "method": "Holm", "alpha": 0.10},
+    "sensitivity_only": "Holm across all four primary tests, reported, not decisive",
+    "point_estimate_criteria": "drawdown, Sharpe and stress criteria are intersection conditions; no further adjustment"
+  },
+  "advancement_criteria_drawdown_overlay": {
+    "C1_dd_reduction_vs_matched_point_min": 0.25,
+    "C2_annualised_net_excess_point_min": -0.01,
+    "C3_noninferiority_holm_adjusted_p_max": 0.10,
+    "C4_net_sharpe_improved": true,
+    "C5_stress": {"doubled_transaction_costs_excess_point_min": -0.01, "one_month_delay_excess_point_min": -0.01},
+    "C6_concentration": {"in_each_episode_exclusion": {"excess_point_min": -0.01, "net_sharpe_improved": true, "dd_reduction_point_min": 0.15}}
+  },
+  "concentration_episodes": {
+    "rule": "boundaries fixed here by calendar and cycle dates, not by observing drawdowns; inclusive months; signals use full history; episode months are removed from the evaluated series and the remaining months are concatenated (artificial path: stated limitation)",
+    "GFC": {"start": "2007-12", "end": "2009-06", "basis": "US recession dates [B, verify against NBER before freeze]"},
+    "COVID": {"start": "2020-02", "end": "2020-04", "basis": "US recession dates [B, verify before freeze]"},
+    "RATES_2022": {"start": "2022-01", "end": "2022-12", "basis": "calendar year of the bond and equity joint drawdown (rule: calendar year; not selected from data)"},
+    "leave_one_asset_class_out": "not applicable in P_US (two risky assets); reported descriptively as overlay-on-equity-only and overlay-on-bond-only"
+  },
+  "classification": {
+    "ADVANCE": "C1-C6 all pass",
+    "DO_NOT_ADVANCE": "any of C1, C2, C4 fails (point estimates), or the lower-tail family rejects (Holm-adjusted p <= 0.10 that excess < -1pp)",
+    "INCONCLUSIVE": "C1, C2, C4 pass and the lower-tail family does not reject, but C3, C5 or C6 fails",
+    "meaning": "ADVANCE = permission to proceed to economic feasibility and independent validation; it is not commercial qualification and does not satisfy trade-based requirements",
+    "after_INCONCLUSIVE": "no threshold change; no repetition of the experiment on the same segment; Z is read only on explicit management release"
+  },
+  "return_enhancement_standard": {
+    "RE1_annualised_net_excess_point_min": 0.01,
+    "RE2_superiority_holm_adjusted_p_max": 0.10,
+    "RE3_net_sharpe_improved": true,
+    "RE4_stress": {"doubled_transaction_costs_excess_point_min": 0.0, "one_month_delay_excess_point_min": 0.0},
+    "RE5_concentration": {"in_each_episode_exclusion": {"excess_point_min": 0.0, "net_sharpe_improved": true}},
+    "RE6_max_drawdown_not_worse_than_matched": true,
+    "classification": {"ADVANCE_RE": "RE1-RE6 pass", "DO_NOT_ADVANCE_RE": "RE1 or RE3 or RE6 fails, or the RE lower-tail family rejects", "INCONCLUSIVE_RE": "otherwise"},
+    "status": "PROPOSED by Project Alpha; thresholds RE4-RE6 and the choice of separate families await management approval"
+  },
+  "required_reporting_every_portfolio": ["CAGR", "terminal value of an initial 1.00", "annualised arithmetic return", "annualised volatility", "net Sharpe over cash", "maximum drawdown on the month-end series (intramonth drawdown is not observable with monthly data)", "time under water", "worst 12-month return", "average invested fraction", "annual turnover", "costs and fees paid"],
+  "required_reporting_comparisons": ["overlay vs matched passive: excess (arithmetic), CAGR difference, terminal-wealth ratio, drawdown reduction", "exposure-matched static blend vs matched passive and vs overlay", "timing-attributable drawdown reduction = overlay reduction minus blend reduction", "flag PREDOMINANTLY_EXPOSURE if the blend reproduces more than 50% of the overlay's drawdown reduction (flag only, not a criterion; 50% is [A])"],
+  "access_controls": {
+    "frame_validation": "the study accepts only objects issued by the guard; every input frame's index, including warm-up, must lie inside authorised segments and authorised warm-up windows; evaluation months must equal the segment months",
+    "ledger": "persistent append-only ledger with file locking; authorisation, consumption, result hash, specification hash, code commit and input-data hash are recorded; reserved consumption is fail-closed (a started read counts as consumed)",
+    "reproduction": "a repeated analysis is allowed only as an explicitly recorded deterministic REPRODUCTION with identical specification hash, data hashes and code commit, and its output hash must equal the original; it is not new evidence",
+    "reserved_quarantine": "Z months are split from raw files by the acquisition runner into a separate sealed read-only file whose hash is recorded; no statistic is computed or logged by the runner; the lab cannot import the Z file without a release record"
+  },
+  "stop_conditions": ["series without licence-ledger entry", "price-return series without declared total-return construction", "month outside authorised segments or warm-up read", "specification hash mismatch", "missing or non-finite cost input", "runtime inference parameters differ from the specification"],
+  "approvals_required_before_execution": ["this version of the specification", "cost scenario values", "episode boundary dates after verification", "return-enhancement thresholds and families", "named acquisition manifest and licence assessment", "corrective engineering acceptance by independent verification", "release of any reserved segment (Z) in writing"]
+}

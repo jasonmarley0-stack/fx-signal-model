@@ -1,0 +1,40 @@
+# Codex Assignment: R02 portfolio_lab corrections and independent verification
+
+Date: 2026-12-06. Owner of the research specification and acceptance criteria: Project Alpha (`ALPHA_R02_PREREGISTERED_SPECIFICATION_V2.md`, `r02_specification_v2_draft.json`). Codex implements the corrections and independently challenges them. Scope is limited to `alpha_phase0a/portfolio_lab/` and its tests, on synthetic fixtures only. No data acquisition, no market data, no provider access, no production, V2/V3 or Observer change, no platform expansion.
+
+## Ground rules
+1. Work from the reproduced findings below; do not change specification thresholds. If a requirement looks wrong, raise it as a question to Project Alpha rather than altering behaviour.
+2. Every correction needs (a) a failing test written first that reproduces the finding, (b) the fix, (c) a mutation check showing the test fails when the fix is removed.
+3. The existing 341-test suite must keep passing; the original draft specification and its hash are unchanged.
+4. Independent verification (section 3) must be performed by someone who did not write the fix.
+
+## 1. Findings, requirements and acceptance tests
+| # | Finding (reproduced against the current code) | Requirement | Acceptance tests |
+|---|---|---|---|
+| E1 | `study.run_study(guard, spec_hash, segment_name, ...)` authorises by name and never inspects the frames or the evaluation window passed in | The study takes guard-issued objects only. Every input frame (returns, cash, signals source, warm-up) is checked: months must lie in authorised segments or in an explicitly authorised warm-up window; the evaluation index must equal the segment's months | Frame containing one month of Z while authorising P raises `SegmentAccessError`; frame that begins before the warm-up window raises; a shorter-than-segment evaluation window raises; positive control passes |
+| E2 | `SegmentGuard` authorisations and `_reserved_used` live in process memory | Persistent append-only ledger (JSON lines) with file locking (`fcntl`), written before the read (fail-closed). Records: segment, spec hash, code commit, data hashes, purpose, timestamp, outcome and result hash. Reserved segment: one analytical read only. A repeat is allowed only as `REPRODUCTION`, which must reference the original entry, with identical hashes, and the result hash must equal the original | Restart test (new process sees consumed state); two concurrent processes race for Z, exactly one succeeds; crash after authorisation still counts as consumed; reproduction with changed code hash is refused; reproduction with differing output hash fails and is recorded |
+| E3 | The lag-1 run in `study.run_variant` ends at `ov.net.index[-1]` and starts later, so the stress covers fewer months | Delay stress evaluates exactly the primary evaluation months, using extra warm-up history that the guard has authorised. Primary and stressed windows are asserted equal in the run record | Equality of evaluation index in primary and delayed runs; warm-up beyond the authorised window refuses; V2 delay run on fixture reproduces a hand-calculated month |
+| E4 | `classify` receives `excess_lb90`, an unadjusted percentile bound; `inference.holm_across_variants` is never called by classification | Classification consumes Holm-adjusted p-values from the specified families (see spec section 8): non-inferiority, its lower-tail counterpart, return-enhancement superiority and counterpart. Unadjusted bounds appear only in reports | A fixture where V1 is significant alone but not after Holm across two variants must give INCONCLUSIVE; the adjusted p equals a hand-computed Holm; DO_NOT_ADVANCE reachable only via the lower-tail family or C1/C2/C4 |
+| E5 | `drawdown_reduction_ci` defaults to block 24 and B=2000; `run_variant` defaults block 12, B=2000; the draft specification says B=5000 | `B`, block lengths and seeds come only from the frozen specification; the runtime has no defaults; the executed values and per-test seeds (specification offsets) are written to the evidence manifest; mismatch aborts | Changing B in code without changing the specification fails; the manifest echoes values; seeds reproduce bit-for-bit; block 6 and 24 robustness run from the same specification |
+| E6 | No concentration logic exists | Implement episode exclusion with boundaries taken from the specification (inclusive months), signals formed on full history, concatenated remaining months, and criterion C6 | Synthetic series in which a single episode supplies all the drawdown benefit: C6 fails, classification INCONCLUSIVE; series with benefit spread across episodes passes; boundary months inclusive; exclusion never alters signal history; overlapping episodes rejected |
+| E7 | First month uses `drift = w`, so no establishment cost | Every portfolio starts in 100% cash and pays turnover cost to reach month-1 weights; fund charges accrue from month 1; initial state is recorded in the output | Overlay, matched passive, 60/40, 80/20, exposure-matched blend and cash all show the same treatment; hand-calculated month-1 cost |
+| E8 | `cost.half_spread_bps.get(a, 0.0)` silently zero-fills | `CostModel` validation: every risky asset has finite, non-negative spread and fee; otherwise raise. No defaults | Missing key, NaN, inf, negative each raise; zero explicit value allowed; message names the asset |
+| E9 | Metrics lack CAGR, terminal value, month-end drawdown with intervals | Add to every portfolio and to paired comparisons per specification section 10, with bootstrap intervals (descriptive, not decisive) | Known-value tests (constant return series, one drawdown case); CAGR equals terminal value root |
+| E10 | The exposure-matched blend is not reported in `study` output | Report blend result, timing-attributable drawdown reduction and the `PREDOMINANTLY_EXPOSURE` flag (flag only) | Identity: overlay reduction = blend reduction + timing component; synthetic fixtures with pure exposure reduction flag correctly; pure timing skill does not |
+| E11 | Execution timing labels absent | Output carries `REGIME_I_idealised` / `REGIME_X_conservative_proxy` labels; an ADVANCE under regime I carries an idealised-timing notice | Label present on every result record |
+| E12 | No return-enhancement classification | Implement RE1–RE6 classification using the separate Holm families, separately from the drawdown classification | A drawdown ADVANCE with negative excess is not ADVANCE_RE; hand-built boundary cases for each RE criterion |
+
+## 2. Out of scope
+Data loaders, acquisition runner, bond construction, daily-data extension, Observer adapter, futures simulator, dashboards, parameter search. These stay conditional (`ALPHA_ENGINEERING_REQUIREMENTS_FOR_CODEX.md` §3).
+
+## 3. Independent verification tasks
+1. Re-implement `rules.py` (two signals), the simulator and the classification from the specification text alone; require exact agreement (to 1e-12) on the synthetic fixtures across at least 20 seeds.
+2. Mutation checks: remove each fix and confirm its tests fail; delete the guard check and confirm the frame-validation tests fail.
+3. Concurrency check for E2 with at least 8 parallel processes and an interrupted process.
+4. Reproduce the known-value cases for Holm, CAGR, drawdown and the attribution identity independently.
+5. Adversarial review: attempt to read Z months through every public entry point, including `simulate`, `variant_signals`, `attribution` and `power` helpers; report any unguarded path.
+6. Confirm no import of network or file-loading libraries in `portfolio_lab/`, and that no Gate document hash changed.
+7. Deliver a short written report (pass/fail per item, residual risks) to Project Alpha. Project Alpha accepts or rejects against the criteria above.
+
+## 4. Done means
+All E1–E12 tests pass; mutation checks fail as expected; independent re-implementation agrees; the full suite passes; the verification report is delivered. Only then can management be asked to approve the engineering controls.

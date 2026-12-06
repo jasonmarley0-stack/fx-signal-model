@@ -1,5 +1,7 @@
 # Project Alpha — Minimum Engineering Requirements for Codex
 
+> **Revision 2026-12-06:** the twelve source-review findings and the corrective requirements are reconciled in `ALPHA_CODEX_ASSIGNMENT_R02_PORTFOLIO_LAB.md` (E1–E12), which supersedes §2 items 1–2 and 6 and the known-limitations paragraph below. This document is otherwise unchanged.
+
 2026-12-06. This document lists the least engineering that the approved research needs, what has already been built (for independent review), and what is conditional on management gates. **No item beyond §1 is authorised.** Nothing here changes production code, V2/V3 (Signal IQ) behaviour, Observer, credentials or any frozen Gate document.
 
 ## 1. Already built for R02's authorised preparation (review requested)

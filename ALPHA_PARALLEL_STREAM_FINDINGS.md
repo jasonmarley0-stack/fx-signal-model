@@ -4,6 +4,8 @@
 
 **Standing cautions applied throughout.** (1) Returns earned by liquidity providers, institutional funds or leveraged futures portfolios are not equated with retail-achievable returns: each register row now carries `implementer_class_of_evidence`. (2) Correlations and design effects in the matrix are scenarios, not estimates. (3) Sharpe ratios, information ratios and benchmark-relative power are separate quantities (separate matrix columns; separate functions in `portfolio_lab`). (4) Prospective evidence adds implementation and economic information but has statistical limits; it cannot prove a weak edge.
 
+> **Revision 2026-12-06 (second delivery, management directive D5).** Streams C, D, E and F were revised in place after retrieving current official policy rates, the retail financing schedules, UK crypto regulation and the Dec 2026 index levels. Corrections to the first version: (1) **Stream F wrongly said UK retail access to crypto was limited to ETNs; direct spot access through FCA-registered firms exists and is treated separately**; (2) Stream E used an S&P 500 level of 6,500; the 8 Sep 2026 IG page level is about 7,401, which raises the break-even spread in points; (3) Stream D's financing conflict is largely resolved from IG's own charges page; (4) Stream C's Norgate price conflict is resolved. Stream E is now carried by the R20 priority deliverables (`ALPHA_R20_EMPIRICAL_REVIEW.md`, `ALPHA_R20_DATA_AND_EXECUTION_BUSINESS_CASE.md`).
+
 ---
 ## Stream A — Literature expansion
 **Done.** Added L35 (Georgopoulou–Wang time-series momentum across equity and commodity markets, 1969–2015), L36 (Cederburg et al., volatility-managed portfolios: contrary), L37 (Fieberg et al., crypto trend factor, 3,000+ coins, 2015–2022), L38 (Zarattini–Aziz–Barbon intraday momentum), L39 (FCA crypto ETN rules). Full text was retrieved and targeted passages read for these; all are tagged FT-a because I read abstracts and introductions plus targeted passages for the numbers cited.
@@ -17,44 +19,87 @@
 
 **Still to do (Stream A):** author-version full text of L04; Moreira–Muir; post-2018 crypto replication; data-snooping literature on calendar effects; trend in the 2010s beyond secondary sources.
 
+* *Revision 2026-12-06 (D5):* Added L40 (Li, Sakkas and Urquhart: intraday time-series momentum in 16 developed markets) and L41 (Moreira and Muir 2017, the pro side of the volatility-management contrast with L36: alpha 4.9% a year for the market portfolio, appraisal ratio 0.33, 25% increase in buy-and-hold Sharpe, monthly data 1926–2015, abstract and introduction read). Corrected L23 (Gao's net-of-cost result was found) and L39 (retail crypto access). Still unresolved: L04 full text, L36–L41 reconciliation of real-time versus in-sample volatility-management claims, and the abstract-only APAC 2023 intraday paper.
+
 ---
 ## Stream C — Multi-asset futures feasibility (not dependent on R02)
-**Retail route facts (S unless stated).** Micro index futures carry an exchange fee of about USD 0.35 a contract; an E-mini all-in cost is about USD 2.25 a contract. Futures carry no overnight funding but roll quarterly. Data: Norgate futures history listed at USD 270 a year in one source and USD 30 a month in another (official page blocked; unresolved); Databento from USD 0.50/GB on the vendor page against about USD 2/GB in a third-party comparison; retained-historical-use licence terms unclear.
+**Retail route facts (S unless stated).** Micro index futures carry an exchange fee of about USD 0.35 a contract; an E-mini all-in cost is about USD 2.25 a contract. Futures carry no overnight funding but roll quarterly. **Data (resolved):** Norgate futures history is USD 148.50 for 6 months or USD 270 for 12 months (the "USD 30 a month" figure is not the current price); Databento from USD 0.50/GB on the vendor page against about USD 2/GB in a third-party comparison; retained-historical-use licence terms still unclear. UK futures brokers and whether futures can sit in an ISA or SIPP: **unverified** (not researched this round; do not assume).
 
-**Granularity arithmetic [A, using an assumed S&P 500 level of 6,500 and a micro-contract multiplier of USD 5 per index point [B, to verify]]:** one micro S&P contract is about USD 32,500 of notional. A diversified trend portfolio holding even six such micro contracts is about USD 195,000 notional, so at capital below roughly £50,000 the futures route forces leverage or a handful of positions that fall well short of the 20–60 market diversification on which the published evidence rests. This is arithmetic from assumptions, not a finding about returns.
+**Granularity arithmetic [A; S&P 500 about 7,401 on the 8 Sep 2026 IG page, replacing the earlier 6,500; micro multiplier USD 5 per point [B, to verify]]:** one micro S&P contract is about USD 37,000 of notional. A diversified trend portfolio holding even six such micro contracts is about USD 222,000 notional, so at capital below roughly £50,000 the futures route forces leverage or a handful of positions that fall well short of the 20–60 market diversification on which the published evidence rests. This is arithmetic from assumptions, not a finding about returns.
 
 **Statistical position.** With an assumed effective 3.8–8.7 independent bets across 60 markets (a **scenario**, from the matrix), prospective proof remains infeasible: a benchmark-relative information ratio of 0.3 needs about 70 years for 80% power.
 
-**Finding.** Existence evidence is the strongest in the library (L01–L03, L35) but it is gross, institutional and statistically contested (L04, abstract-level). Net retail feasibility is **unestablished, not rejected**. Precise question: *after costs and for instruments a UK retail account can hold, does diversified multi-asset trend retain a positive risk-adjusted return since 2009, and does the L04 critique survive full-text reading?*
+**Finding.** Existence evidence is the strongest in the library (L01–L03, L35) but it is gross, institutional and statistically contested (L04, abstract-level). Net retail feasibility is **unestablished, not rejected**. Independent of R02 (D5). Precise question: *after costs and for instruments a UK retail account can hold, does diversified multi-asset trend retain a positive risk-adjusted return since 2009, and does the L04 critique survive full-text reading?*
 
-**Next (no purchase):** read L04; write a D6 business case only if R02's outcome or an independent reason justifies futures data (template below).
+**Next (no purchase):** read L04; verify UK futures brokers, minimum contract sizes, and ISA/SIPP eligibility; write a D6 business case only if an independent reason justifies futures data (template below).
 
 ---
 ## Stream D — FX carry and currency momentum economics
 **Published evidence.** Carry and currency momentum earn significant gross returns in the studies read (L18, L19, L20), with large drawdown and crash risk (L19) and costs that are significant for momentum (L18).
-**Retail financing arithmetic [S, conflicting].** UK CFD financing is the benchmark rate plus an admin fee; one IG schedule example uses 3.4% in total; another source gives an admin fee of 0.8–1.5% (basis unspecified, in conflict). Decision rule that does not depend on the conflict: a pair-direction is carry-positive on a CFD only if the interest differential exceeds the admin fee (and any spread-cost amortisation); at a 1.5% fee, any pair whose differential is smaller is carry-negative before spreads. I did **not** retrieve current G10 policy rates, so I cannot say which pairs currently clear the hurdle.
-**Finding.** Gross evidence supports the effect; for a retail CFD implementation the admin fee consumes an unknown share of the differential, which is exactly what Stream D's stop rule tests. **Status: open.** Precise question: *does any G10 pair-direction have a differential exceeding the retail admin fee plus spread by a margin that survives crash risk?* The ISA/SIPP wrappers probably do not permit FX CFDs [UNVERIFIED], so the wrapper question matters here.
-**Next:** retrieve published policy rates and the exact fee basis from the provider's schedule; compute pair-by-pair carry net of fee; read L18's cost section against retail spreads.
+
+**Current official policy rates (retrieved 2026-12-06; policy rates are proxies, not executable financing).**
+| Currency | Rate | Effective / decision | Basis |
+|---|---|---|---|
+| USD | 3.75%–4.00% target range (midpoint 3.875%) | 17 Sep 2026 | Federal Reserve page [V] |
+| EUR | 2.50% deposit facility | 16 Sep 2026 | ECB page [V] |
+| GBP | 4.00% Bank Rate | 5 Nov 2026 | Bank of England page [V] |
+| JPY | about 1.25% call-rate target | 18 Sep 2026 | BoJ statement via search result [S] |
+| CHF | 0% | 24 Sep 2026 | SNB assessment via search result [S] |
+| CAD | 2.50% | 28 Oct 2026 | Bank of Canada page [V] |
+| AUD | 4.85% | 4 Nov 2026 | RBA page [V] |
+| NOK | 4.5% | page dated 5 Nov 2026; change date not stated | Norges Bank page [V], date unclear |
+| NZD | 2.75% | October 2026 (held) | search result [S]; December decision pending |
+| SEK | 2.0% | from 11 Nov 2026 | search result of a press-release excerpt [S]; confirm on riksbank.se |
+
+**Executable financing differs from the policy rate.** A retail FX CFD does not pay the policy-rate differential. IG's overnight charge is a tom-next (interbank) rate for each currency plus or minus a value-date adjustment, then an admin fee: **1% for FX CFDs and 1.5% for FX spread bets** on IG's own charges page [S]; an older 0.8% article is superseded or contested. Index CFDs carry 3% (CFD) and 3.4% (spread bet). Whether the interbank leg tracks the policy rate closely, and how the provider converts it for each pair, was **not verified**; the next table is therefore a ceiling, not a forecast.
+
+**Policy-rate differential less 1% CFD admin fee, before spread, long the higher-yielding currency (illustrative, proxy rates):**
+| Pair | Differential % | After 1% fee % |
+|---|---|---|
+| AUD/CHF | 4.85 | 3.85 |
+| NOK/CHF | 4.50 | 3.50 |
+| GBP/CHF | 4.00 | 3.00 |
+| USD/CHF | 3.88 | 2.88 |
+| AUD/JPY | 3.60 | 2.60 |
+| NOK/JPY | 3.25 | 2.25 |
+| GBP/JPY | 2.75 | 1.75 |
+| NZD/CHF | 2.75 | 1.75 |
+| USD/JPY | 2.62 | 1.62 |
+| CAD/CHF, EUR/CHF | 2.50 | 1.50 |
+| SEK/CHF | 2.00 | 1.00 |
+| NZD/JPY | 1.50 | 0.50 |
+| CAD/JPY, EUR/JPY | 1.25 | 0.25 |
+| SEK/JPY | 0.75 | −0.25 |
+The short leg here is a funding currency (CHF, JPY), which is exactly where carry-crash risk concentrates (L19). The fee consumes roughly 1 percentage point of a 0.75–4.85 point gross differential: material for low-differential pairs, a fraction of the carry on the widest. The table says nothing about FX moves, spreads or drawdown, which dominate carry returns.
+
+**Finding.** The financing hurdle is now estimable and several pair-directions clear it on proxy rates; whether the carry survives crash risk and spread is untested. **Status: open.** Precise question: *do the widest-differential pair-directions earn net of the admin fee and spread across 2009–2026, and how severe are their drawdowns?* The ISA/SIPP wrappers probably do not permit FX CFDs [UNVERIFIED], so the wrapper question matters here.
+**Next:** retrieve the provider's tom-next convention for one pair; read L18's cost section against retail spreads; no data purchase proposed.
 
 ---
-## Stream E — Intraday index momentum economics
-**Arithmetic (gross edge from L23; costs S; index level assumed 6,500 [A]).**
+## Stream E — Intraday index momentum economics (now priority stream R20; see the R20 documents)
+**Revised arithmetic (gross edge from L23; IG UK average spreads 8 Sep 2026 [S]; index levels from the same pages).**
 | Quantity | Value |
 |---|---|
-| Published sign-timing edge, S&P 500 ETF 1993–2013 | 6.67% a year, about 2.65 bp a day over 252 days |
-| In index points at 6,500 | about 1.72 points a day |
-| IG US 500 CFD minimum spread [S] | 0.4–0.5 points ≈ 0.6–0.8 bp |
-| Cost-to-edge ratio at minimum spread | about 0.3 |
-| **Break-even spread** (edge fully absorbed) | **about 1.7 points, 3–4 times the quoted minimum** |
-Overnight financing does not apply (30-minute hold); no admin fee applies on a same-day position [B, verify]. The effect is linked to option market-maker gamma hedging (L24, 60+ futures, 1974–2020), giving an observable state variable.
-**Cautions.** The minimum spread is a floor, not a typical figure; spreads widen near the close and on volatile days, which are precisely the days where the effect is strongest [I]. Persistence after 2013 is **unverified**. L38's unlevered rule (a different strategy) had Sharpe 0.61 and slightly lagged passive SPY over 2007–2024, which tempers rather than supports expectations.
-**Finding.** On minimum spreads the published gross edge is not obviously consumed, so the desk arithmetic does **not** kill R20; the decisive missing facts are (i) post-2013 persistence and (ii) the realised spread distribution in the final half-hour. **Status: open (FEASIBILITY).** Precise question: *after 2013, is the first-half-hour/last-half-hour effect still present, and does its edge exceed the realised retail spread in the last 30 minutes?* Answering needs minute data (paid) or prospective spread measurement; a D6 business case is warranted only if this arithmetic is judged sufficient.
+| Published sign-timing edge, S&P 500 ETF 1993–2013, gross | 6.67% a year, about 2.65 bp a day over 252 days |
+| Published edge after transaction costs, 2001–2013 (Gao, section 5.2) | 4.46% a year (2.47 points lower) with ETF spread near 1.2 bp after 2005; no closing-auction spread |
+| In index points at about 7,401 | about 1.96 points a day |
+| IG US 500 average spread [S] | 0.4 points ≈ 0.54 bp of level |
+| Cost-to-edge ratio at the average spread | about 0.20 |
+| **Break-even spread (edge fully absorbed)** | **about 1.96 points, about 4.9 times the average quoted spread** |
+Correction: the first version used an index level of 6,500, which understated the point value of the edge and the break-even spread (1.7 points). Other markets (cost-to-edge at the full edge: Germany 40 0.21, FTSE 100 0.35, Australia 200 0.42, Japan 225 0.44, HS50 1.33) are in `ALPHA_R20_FEASIBILITY_ARITHMETIC.csv`. Overnight financing does not apply to the intended same-day hold; verify at the provider. The effect is linked to option market-maker gamma hedging (L24).
+**Cautions.** The spreads are averages, not the last-half-hour distribution; the retail trader cannot use the closing-auction price Gao et al. used. Persistence after 2013 for the original rule is unverified (Li et al. extend to 2017 in 16 developed markets; Baltussen et al. to 2020 with a different predictor). L38's unlevered rule is a different strategy (Sharpe 0.61).
+**Finding.** At the average spread the gross edge is not consumed in the US and German markets; at a halved edge net economics are marginal (US 500 net Sharpe about 0.32) and at a quarter they vanish. **Status: open (FEASIBILITY, priority).** Decisive facts: post-2013 persistence, and the realised retail spread in the last half-hour. A staged paid-data case is in `ALPHA_R20_DATA_AND_EXECUTION_BUSINESS_CASE.md`.
 
 ---
 ## Stream F — Crypto
-**Rules (V, official FCA pages, retrieved 2026-12-06):** retail access to crypto exchange-traded notes opened on 8 October 2025 for ETNs listed on a UK recognised investment exchange; they are restricted mass-market investments with appropriateness tests and no FSCS cover; **the ban on retail crypto derivatives remains**. A 2026 handbook notice lets certain authorised funds hold such ETNs up to 10% of scheme property from 28 September 2026.
-**Evidence.** Cross-sectional factors (L31: 1,707 coins, 2014–2018; L37: 3,000+ coins, 2015–2022, authors report cost survival and persistence in liquid coins) and Bitcoin momentum (L30). All samples are short and contain one or two boom–bust cycles; small illiquid coins drive cross-sectional counts; shorting and many-coin portfolios are not available to a UK retail account.
-**Finding.** The strategies the literature supports (long-short cross-sectional) are not accessible to a UK retail participant; a long/flat Bitcoin trend rule through an ETN is accessible in principle but untested here and subject to unverified ETN fees. **Status: open at literature level; implementation row R52.** Precise question: *does a long/flat time-series trend rule on Bitcoin, implemented through a UK-listed ETN with its fees and spreads, beat buy-and-hold on drawdown and net return across cycles after 2018?* Next: list UK-listed crypto ETNs, fees and wrapper eligibility.
+**Correction.** The first version said UK retail access was limited to ETNs. That was wrong. Two retail routes exist and are assessed separately:
+* **Direct spot cryptoassets** through firms registered with the FCA for money-laundering purposes (and authorised firms), under the **financial-promotions regime in force since 8 October 2023**: a 24-hour cooling-off before a first-time investor sees a firm's promotion, appropriateness tests (a firm must not let a customer proceed if the test is failed), client categorisation (a restricted-investor route limits high-risk investments to 10% of net assets) and risk warnings [S, FCA statements via search results; not read on the FCA pages in full]. Venue-specific restrictions (which coins, whether staking or margin is offered, withdrawal rules) were **not verified**. No FSCS cover [V, from the ETN pages; applies to cryptoassets generally, not confirmed for each venue].
+* **Qualifying ETNs** listed on a UK recognised investment exchange, open to retail since **8 October 2025** [V, FCA]: restricted mass-market investments with appropriateness tests. **Retail crypto derivatives (CFDs, spread bets, futures) remain banned** [V].
+* **Regime timeline [S, search results; FCA sources said to be consistent]:** final rules published 30 June 2026 (PS26/9 to PS26/12 and others); authorisation gateway opened 30 September 2026 and closes 28 February 2027 for firms wanting the saving provision; the full regime commences 25 October 2027. A 2026 handbook notice lets certain authorised funds hold qualifying ETNs up to 10% of scheme property from 28 September 2026 [V].
+* **Tax and wrappers [S].** Capital gains matching follows same-day, 30-day and Section 104 pool rules (HMRC Cryptoassets Manual); the annual exempt amount was not confirmed in this round. From 6 April 2026 crypto ETNs are reported to be reclassified as qualifying investments within the Innovative Finance ISA, with unresolved questions about existing stocks-and-shares ISA holdings; I could not confirm the position after April 2026. Do not assume ISA eligibility.
+
+**Evidence.** Cross-sectional factors (L31: 1,707 coins, 2014–2018; L37: 3,000+ coins, 2015–2022, authors report cost survival and persistence in liquid coins) and Bitcoin momentum (L30). All samples are short and contain one or two boom–bust cycles; small illiquid coins drive cross-sectional counts.
+**Finding.** Long-short cross-sectional strategies need shorting and many-coin portfolios, which neither retail route offers. A long/flat time-series trend rule on Bitcoin (or other liquid coins) is accessible both through spot and through ETNs, with different costs (exchange spread and fees versus ETN fee and tracking), custody and tax and regulatory treatments, none of which is yet quantified. **Status: open at literature level; implementation rows R52 (ETN) and R53 (direct spot).** Precise question: *does a long/flat Bitcoin trend rule beat buy-and-hold on drawdown and net return across cycles after 2018, and does the best retail route (spot or ETN) preserve it after real fees, spreads and tax?* Next: verify one FCA-registered venue's fee schedule and coin list, list UK-listed crypto ETNs and fees, confirm ISA position.
 
 ---
 ## Stream G — Volatility and derivatives
@@ -91,16 +136,16 @@ Coordination: the Observer architecture is the subject of an independent assessm
 | Approval | Explicit management approval before any purchase or account opening |
 
 ---
-## Prioritised next research actions
-1. **R02: management review of the specification and data-readiness report** (decisions in §10 of the specification and §6 of the readiness report). Nothing proceeds without it.
-2. **Stream D:** retrieve published policy rates and the provider fee basis; compute net carry by pair (no data purchase).
-3. **Stream A:** author-version full text of L04 (decides how seriously the trend literature's statistical base is taken); Moreira–Muir; post-2018 crypto replication; calendar-anomaly data-snooping literature.
-4. **Stream E:** decide whether post-2013 persistence evidence justifies a D6 case for minute data, or whether to collect closing-window spreads prospectively.
-5. **Stream F:** list UK crypto ETNs, fees and wrapper eligibility.
-6. **Stream G:** verify retail options access and tax; read the pro side of volatility management.
-7. **Stream C:** keep to documentation of retail routes until R02 or another result justifies futures data.
-8. **Specialist review requests** (legal/tax): data licences where none is stated; whether any pathway-B product is regulated; tax treatment of CFD, spread-bet and futures gains; ISA/SIPP instrument eligibility.
-9. **Capital (D5):** management to state which capital scenarios and wrappers are of interest; the matrix holds only arithmetic and verified tax facts.
+## Prioritised next research actions (revised 2026-12-06)
+1. **R02: management approval of the V2 specification, engineering controls and exact sources** (`ALPHA_R02_DECISION_REGISTER.md`). R02 is stopped before data acquisition and execution until then.
+2. **R20 (priority):** management decision on the Stage 0 protocol and a named Stage 1 data purchase (`ALPHA_R20_DATA_AND_EXECUTION_BUSINESS_CASE.md`). Independent of R02.
+3. **Stream C (independent of R02):** read L04; verify UK futures brokers, minimum contract sizes and ISA/SIPP eligibility; no data purchase.
+4. **Stream D:** verify one provider's tom-next convention; read L18's cost section; consider whether the widest-differential pair-directions justify any data study (free data only).
+5. **Stream F:** verify one FCA-registered venue's fee and coin list, list UK crypto ETNs and fees, confirm ISA position and the annual exempt amount.
+6. **Stream A:** author-version full text of L04; reconcile L36 and L41; post-2018 crypto replication; calendar-anomaly data-snooping literature; the unresolved HLWZ and Limkriangkrai sources.
+7. **Stream G:** verify retail options access and tax.
+8. **Specialist review requests** (legal/tax): data licences where none is stated (drafts in `ALPHA_R02_LICENCE_ASSESSMENT.md`); whether any pathway-B product is regulated; tax treatment of CFD, spread-bet and futures gains; ISA/SIPP instrument eligibility.
+9. **Capital (D6):** all seven scenarios and four wrappers are retained; management has made no capital or wrapper choice, and none is assumed.
 
 ## Limits
-Prices are indicative and conflict between sources; several UK retail facts (CFD tax treatment, ISA/SIPP eligibility of derivatives, platform fee schedules, current policy rates) are not verified. The break-even spread uses an assumed index level and an unverified minimum-spread quote. No effect described here has been tested by me.
+Prices are indicative and conflict between sources; several UK retail facts (CFD tax treatment, ISA/SIPP eligibility of derivatives, platform fee schedules, executable financing conventions) are not verified. Policy rates for JPY, CHF, NZD and SEK came from search results rather than the central bank's own page, and NOK's change date was not stated. IG spreads are average figures, not by session or at the last half-hour. The break-even spreads use index levels from 8 September 2026 pages. No effect described here has been tested by me.

@@ -1,0 +1,19 @@
+market,index_level_S,ig_avg_spread_points,spread_bp_of_level,edge_haircut,gross_edge_bp_per_day_scenario,cost_to_edge,net_edge_bp_per_day,net_sharpe_scenario,years_80pct_power_single_market,break_even_spread_points,spread_session_note
+US 500,7401.26,0.4,0.54,1.0,2.647,0.204,2.106,0.858,8.4,1.96,14:30-21:00 London: 0.4 (last half-hour 20:30-21:00)
+US 500,7401.26,0.4,0.54,0.5,1.323,0.408,0.783,0.319,60.9,0.98,14:30-21:00 London: 0.4 (last half-hour 20:30-21:00)
+US 500,7401.26,0.4,0.54,0.25,0.662,0.817,0.121,0.049,2537.0,0.49,14:30-21:00 London: 0.4 (last half-hour 20:30-21:00)
+Germany 40,25801.24,1.4,0.543,1.0,2.647,0.205,2.104,0.857,8.4,6.83,08:00-16:30 London: 1.4 (last half-hour 16:00-16:30)
+Germany 40,25801.24,1.4,0.543,0.5,1.323,0.41,0.781,0.318,61.2,3.41,08:00-16:30 London: 1.4 (last half-hour 16:00-16:30)
+Germany 40,25801.24,1.4,0.543,0.25,0.662,0.82,0.119,0.048,2630.0,1.71,08:00-16:30 London: 1.4 (last half-hour 16:00-16:30)
+FTSE 100,10924.1,1.0,0.915,1.0,2.647,0.346,1.731,0.705,12.4,2.89,08:00-16:30 London: 1 (last half-hour 16:00-16:30)
+FTSE 100,10924.1,1.0,0.915,0.5,1.323,0.692,0.408,0.166,224.1,1.45,08:00-16:30 London: 1 (last half-hour 16:00-16:30)
+FTSE 100,10924.1,1.0,0.915,0.25,0.662,1.383,-0.254,-0.103,inf,0.72,08:00-16:30 London: 1 (last half-hour 16:00-16:30)
+Japan 225,60632.73,7.0,1.154,1.0,2.647,0.436,1.492,0.608,16.8,16.05,00:30-21:15: 7 (spans the Tokyo close; wording of the table is broad)
+Japan 225,60632.73,7.0,1.154,0.5,1.323,0.872,0.169,0.069,1307.3,8.02,00:30-21:15: 7 (spans the Tokyo close; wording of the table is broad)
+Japan 225,60632.73,7.0,1.154,0.25,0.662,1.745,-0.493,-0.201,inf,4.01,00:30-21:15: 7 (spans the Tokyo close; wording of the table is broad)
+Hong Kong HS50,22663.35,8.0,3.53,1.0,2.647,1.334,-0.883,-0.36,inf,6.0,09:15-18:59 (GMT label on page): 8; HK close 16:00 HKT = 08:00 GMT: session label unclear
+Hong Kong HS50,22663.35,8.0,3.53,0.5,1.323,2.667,-2.207,-0.898,inf,3.0,09:15-18:59 (GMT label on page): 8; HK close 16:00 HKT = 08:00 GMT: session label unclear
+Hong Kong HS50,22663.35,8.0,3.53,0.25,0.662,5.335,-2.868,-1.168,inf,1.5,09:15-18:59 (GMT label on page): 8; HK close 16:00 HKT = 08:00 GMT: session label unclear
+Australia 200,9066.1,1.0,1.103,1.0,2.647,0.417,1.544,0.628,15.7,2.4,10:00-16:00 Sydney: 1 (last half-hour 15:30-16:00)
+Australia 200,9066.1,1.0,1.103,0.5,1.323,0.833,0.22,0.09,767.9,1.2,10:00-16:00 Sydney: 1 (last half-hour 15:30-16:00)
+Australia 200,9066.1,1.0,1.103,0.25,0.662,1.667,-0.441,-0.18,inf,0.6,10:00-16:00 Sydney: 1 (last half-hour 15:30-16:00)
